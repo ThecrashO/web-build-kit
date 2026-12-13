@@ -37,8 +37,9 @@ Look, don't guess:
 | Stage | Signs | Next skill |
 |---|---|---|
 | Idea | No code, no spec | `project-kickoff` |
-| Setup | Spec approved, no base app | `web-starter` |
-| Building | Milestones open | `add-feature` (then `test-changes`) |
+| Setup | Spec approved, no base app | `web-starter` (runs `design-system`) |
+| Building | Milestones open | `add-feature` (then `test-changes`, `ui-review`) |
+| Looks generic | Human unhappy with the UI, or screens inconsistent | `design-system`, then `ui-review` |
 | Drifted | Spec out of date, or code differs from it | `spec-maintainer` |
 | Quality | Milestone done, before merging big work | `verify`, then `test-review` |
 | Pre-launch | v1 features done | `audit`, then `launch-checklist` |

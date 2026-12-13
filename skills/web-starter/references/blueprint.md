@@ -8,6 +8,8 @@ in `app/[locale]/`.
 ├── AGENTS.md                 project rules (from project-kickoff)
 ├── CLAUDE.md                 one line: @AGENTS.md
 ├── PROJECT_SPEC.md
+├── DESIGN.md                 design system (from design-system)
+├── design/references/        screenshots the look is based on
 ├── README.md
 ├── .env.example
 ├── messages/
@@ -15,7 +17,9 @@ in `app/[locale]/`.
 │   └── my.json
 ├── app/
 │   ├── layout.tsx            fonts, providers, header, footer
+│   ├── globals.css           theme tokens from DESIGN.md
 │   ├── not-found.tsx
+│   ├── (dev)/design/page.tsx style guide, hidden in production
 │   ├── error.tsx
 │   ├── (marketing)/
 │   │   └── page.tsx          Home

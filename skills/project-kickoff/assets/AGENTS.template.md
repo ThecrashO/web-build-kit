@@ -6,6 +6,8 @@
 
 - `PROJECT_SPEC.md`: what we are building. Do not build anything under "Later" unless asked.
 - Follow the `stack-rules` skill for the stack, folder layout and code rules.
+- `DESIGN.md`: the design system. Use theme tokens only: no hex colors, no arbitrary Tailwind values such as
+  `text-[13px]`. Reuse components before adding new ones. Check changed screens with the `ui-review` skill.
 
 ## Commands
 

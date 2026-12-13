@@ -58,7 +58,7 @@ Say which one and why, in one line.
    `AGENTS.md` get the same rules.
 4. Save the approved spec as `PROJECT_SPEC.md` in the project root.
 5. Write a short `README.md`: what it is, stack, how to run it, folder layout.
-6. Check `.gitignore` covers `node_modules`, `.next`, `.env*` (but not `.env.example`) and test output. Remove
+6. Check `.gitignore` covers `node_modules`, `.next`, `.env*` (but not `.env.example`), test output and `.ui-review/`. Remove
    any nested Git repositories a generator created.
 7. `npm run build` must pass. Then `git init`, and make one clean first commit: `chore: initial project setup`.
 8. Ask the human: "Create a private GitHub repo for this and push it?" On yes:

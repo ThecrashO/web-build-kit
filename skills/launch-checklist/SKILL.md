@@ -29,6 +29,8 @@ and say how to check it.
 - [ ] Every link works; no 404s
 - [ ] Both languages: no missing translations, Myanmar text not clipped
 - [ ] Both themes: readable, nothing invisible in dark mode
+- [ ] A `ui-review` of every page has no open High findings
+- [ ] HUMAN: a usability test with 3 to 5 real people (see the `ui-review` skill) and its top problems fixed
 - [ ] A custom 404 page and error page exist (`app/not-found.tsx`, `app/error.tsx`)
 
 ## 3. Forms and flows

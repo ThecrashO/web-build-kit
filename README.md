@@ -11,10 +11,11 @@ Claude Code and many more.
 ## The workflow
 
 ```
-idea ─► project-kickoff ─► web-starter ─► add-feature ─┬─► test-changes
-                                              ▲         ├─► spec-maintainer
-                                              │         └─► verify (independent)
-                                              └── next feature
+idea ─► project-kickoff ─► design-system ─► web-starter ─► add-feature ─┬─► test-changes
+                                                                ▲         ├─► ui-review
+                                                                │         ├─► spec-maintainer
+                                                                │         └─► verify (independent)
+                                                                └── next feature
 v1 done ─► test-review ─► audit ─► launch-checklist ─► deploy ─► live (audit monthly)
 
 mentor: ask any time "where are we / what next?"
@@ -26,7 +27,9 @@ mentor: ask any time "where are we / what next?"
 |---|---|
 | [`mentor`](skills/mentor/SKILL.md) | Any time: where are we, what's next, explain this, is this right? |
 | [`project-kickoff`](skills/project-kickoff/SKILL.md) | You have an idea and no code. Questions → approved `PROJECT_SPEC.md` → project, Git, private GitHub repo. |
+| [`design-system`](skills/design-system/SKILL.md) | Before any UI, or when it looks generic: your references → `DESIGN.md`, theme tokens, style-guide page. |
 | [`web-starter`](skills/web-starter/SKILL.md) | Base app: layout, dark mode, English/Myanmar, login, forms, tests. |
+| [`ui-review`](skills/ui-review/SKILL.md) | After UI changes: screenshots at 3 sizes, both themes, both languages, checked against `DESIGN.md` and UX rules. |
 | [`stack-rules`](skills/stack-rules/SKILL.md) | Any time code is written. The fixed stack, layout, performance and language rules. |
 | [`add-feature`](skills/add-feature/SKILL.md) | Building a feature: branch → plan → data → server → UI → tests → review → merge. |
 | [`test-changes`](skills/test-changes/SKILL.md) | After changing code: a few high-value tests, run only what's relevant. |

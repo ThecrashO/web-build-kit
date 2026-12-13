@@ -28,10 +28,11 @@ Website နဲ့ web app တွေကို AI coding agent နဲ့ ဆော
 ## လုပ်ငန်းစဉ်
 
 ```
-idea ─► project-kickoff ─► web-starter ─► add-feature ─┬─► test-changes
-                                              ▲         ├─► spec-maintainer
-                                              │         └─► verify
-                                              └── နောက် feature
+idea ─► project-kickoff ─► design-system ─► web-starter ─► add-feature ─┬─► test-changes
+                                                                ▲         ├─► ui-review
+                                                                │         ├─► spec-maintainer
+                                                                │         └─► verify
+                                                                └── နောက် feature
 v1 ပြီး ─► test-review ─► audit ─► launch-checklist ─► deploy ─► live (လစဉ် audit)
 
 mentor: "အခု ဘယ်အဆင့်ရောက်နေလဲ၊ နောက် ဘာလုပ်ရမလဲ" မေးချင်တိုင်း
@@ -43,7 +44,9 @@ mentor: "အခု ဘယ်အဆင့်ရောက်နေလဲ၊ နေ
 |---|---|
 | `mentor` | ဘယ်အချိန်မဆို — ဘယ်အဆင့်ရောက်နေလဲ၊ နောက်ဘာလုပ်ရမလဲ၊ ရှင်းပြပါ၊ ဒါမှန်လား |
 | `project-kickoff` | Idea ရှိပြီး code မရှိသေးချိန်။ မေးခွန်းမေး → `PROJECT_SPEC.md` → project, Git, private GitHub repo |
+| `design-system` | UI မဆောက်ခင် (ဒါမှမဟုတ် UI ရိုးနေရင်) — သင်ကြိုက်တဲ့ reference ပုံတွေကနေ `DESIGN.md`, အရောင်, font, spacing, style guide စာမျက်နှာ |
 | `web-starter` | အခြေခံ app: layout, dark mode, English/မြန်မာ, login, form, test |
+| `ui-review` | UI ပြင်ပြီးတိုင်း — ဖုန်း/tablet/desktop အရွယ်၊ light/dark၊ en/my screenshot ရိုက်ပြီး `DESIGN.md` နဲ့ UX စည်းမျဉ်းအတိုင်း စစ် |
 | `stack-rules` | Code ရေးတိုင်း လိုက်နာရမယ့် tool, folder, performance, ဘာသာစကား စည်းမျဉ်း |
 | `add-feature` | Feature ဆောက်ချိန်: branch → plan → data → server → UI → test → review → merge |
 | `test-changes` | Code ပြင်ပြီးတိုင်း အရေးကြီးတဲ့ test အနည်းငယ် ရေးပြီး run |
@@ -57,6 +60,21 @@ mentor: "အခု ဘယ်အဆင့်ရောက်နေလဲ၊ နေ
 **သီးခြား (independent) စစ်ဆေးတဲ့ skill တွေ** (`verify`, `test-review`, `audit`) ကို code ရေးတဲ့ agent ကိုယ်တိုင်
 မဟုတ်ဘဲ တခြား agent၊ subagent ဒါမှမဟုတ် session အသစ်နဲ့ run ပါ။ ကိုယ်ရေးတဲ့ code ကို ကိုယ်တိုင်စစ်ရင် အမှား
 မမြင်တတ်တာ လူရော AI ရော အတူတူပါပဲ။
+
+## UI / UX ဒီဇိုင်း — AI အားနည်းတဲ့ အပိုင်း
+
+AI ရဲ့ UI ရိုးနေတာက ဒီဇိုင်း ဆုံးဖြတ်ချက်တွေ ဘယ်သူမှ မပေးထားလို့ပါ။ ဒါကြောင့် **သင်က ဆုံးဖြတ်၊ AI က တည်ဆောက်** ပါ:
+
+1. **UX ကို အရင်ဆုံးဖြတ်ပါ** — screen တစ်ခုချင်း: user ဘာကြောင့် ရောက်လာလဲ၊ အဓိက ခလုတ် တစ်ခုက ဘာလဲ၊ data မရှိရင်/load နေရင်/error ဖြစ်ရင် ဘာပြမလဲ (`add-feature` plan ထဲမှာ ပါပြီးသား)
+2. **Reference ပုံ ၃-၅ ပုံ ရွေးပါ** — ကြိုက်တဲ့ app/website screenshot တွေကို `design/references/` ထဲ ထည့်ပါ
+3. **`design-system` run ပါ** — `DESIGN.md` တစ်ကြိမ် သတ်မှတ်ပြီးရင် screen တိုင်း အဲဒါကို လိုက်တယ်
+4. **Feedback တိတိကျကျ ပေးပါ** — "မလှဘူး" မဟုတ်ဘဲ "card တွေကြား နေရာ ကျဉ်းတယ်၊ ခေါင်းစဉ် ပိုကြီးရမယ်"
+5. **`ui-review` နဲ့ screenshot အစစ်ကို စစ်ပါ**
+6. **လူအစစ် ၃-၅ ယောက်နဲ့ စမ်းပါ** — ဘာမှ မကူညီဘဲ သုံးတာကို ကြည့်ပါ (`skills/ui-review/references/usability-test.md`)
+
+သင်ကိုယ်တိုင် သင်ယူရမယ့် အခြေခံ ၆ ချက်: **Hierarchy** (အရေးကြီးတာ ပိုထင်ရှား), **Spacing** (နေရာလွတ် စည်းကမ်းရှိ),
+**Alignment** (တန်းညီ), **Contrast** (ဖတ်ရလွယ်), **Consistency** (တစ်ပုံစံတည်း), **Typography** (font size ၄-၅ မျိုးထက် မပို)။
+ကြိုက်တဲ့ website တွေကို "ဘာကြောင့် ဒီလိုလုပ်ထားလဲ" မေးရင်း လေ့လာပါ။
 
 ## MCP server များ
 

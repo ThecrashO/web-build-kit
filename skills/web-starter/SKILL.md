@@ -17,7 +17,8 @@ The target folder layout is in [references/blueprint.md](references/blueprint.md
 
 1. **Create** the project: `npx create-next-app@latest <folder> --yes`. Confirm it uses TypeScript, Tailwind CSS,
    ESLint and the App Router.
-2. **UI kit:** `npx shadcn@latest init` with defaults. Add only what the base needs: button, input, label, form,
+2. **UI kit:** `npx shadcn@latest init` with defaults. Then, if there is no `DESIGN.md` yet, run the
+   `design-system` skill now, before building any layout. Add only what the base needs: button, input, label, form,
    card, dropdown-menu, sheet (mobile menu), sonner (toasts).
 3. **Theme:** `next-themes` provider using the `class` attribute, defaulting to the system theme. Theme toggle in
    the header.
@@ -40,6 +41,6 @@ The target folder layout is in [references/blueprint.md](references/blueprint.md
 9. **Tests:** Vitest and Testing Library for unit and integration tests (`npm test`). Playwright for one smoke
    test (`npm run test:e2e`): the home page loads in both languages; for apps, sign up then log in.
 10. **Env:** `.env.example` with every variable name and no values.
-11. **Check:** `npm run build`, `npm run lint`, `npm test` and `npm run test:e2e` pass. Open the site at 375px and
-    1280px, in both themes and both languages.
+11. **Check:** `npm run build`, `npm run lint`, `npm test` and `npm run test:e2e` pass. Run the `ui-review`
+    skill on the base pages and fix its High findings.
 12. **Commit:** `chore: base setup`.

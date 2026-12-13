@@ -19,7 +19,8 @@ Use the agent's plan mode if it has one. Write 3 to 8 steps covering:
 - which spec requirements (FR numbers) this covers
 - data: tables, fields, indexes, RLS policies
 - server: reads and Server Actions, who may call them
-- UI: pages and components, with empty, loading and error states
+- UI: a short brief per screen: why the user comes here, the ONE primary action, what is shown first, and
+  the empty, loading and error states. Follow `DESIGN.md`.
 - tests to add
 - anything that will change the spec
 
@@ -38,6 +39,7 @@ then hand server and UI work to separate subagents in parallel.
   transactions, not only in code.
 
 **UI quality bar**
+- Use only `DESIGN.md` tokens and existing components: no hex colors, no arbitrary Tailwind values.
 - It should look like a polished commercial product, not a generated admin screen: clear visual hierarchy
   through spacing, type sizes and color; simple, but not plain.
 - Every list has a helpful empty state; every async action shows loading and errors; success is confirmed.
@@ -48,7 +50,8 @@ then hand server and UI work to separate subagents in parallel.
 ## 4. Test and check
 
 - Use the `test-changes` skill.
-- `npm run build`, `npm run lint`, `npm test` pass. Open the feature in a browser at phone width.
+- `npm run build`, `npm run lint`, `npm test` pass.
+- For any screen that changed, use the `ui-review` skill and fix its High findings.
 
 ## 5. Keep the spec true
 
