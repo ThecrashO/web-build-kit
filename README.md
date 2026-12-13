@@ -13,8 +13,7 @@ Claude Code and many more.
 If the human asks you to build a website or web app "with web-kit" or "using the web-kit repo as the guide", do
 this in the project folder (an empty folder for a new project):
 
-1. Get the skills. The repo is private, so this works only where the human has signed in to GitHub (`gh auth
-   status`); never ask them to paste a token.
+1. Get the skills (the repo is public; no sign-in needed). Never ask the human to paste a token.
 
    ```bash
    npx skills add ThecrashO/web-kit
