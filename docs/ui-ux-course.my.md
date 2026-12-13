@@ -306,7 +306,7 @@ brand ခံစားချက် ရပါတယ်။ (Error/success အရေ
 | # | ပြဿနာ | အကျိုးဆက် | ဖြေရှင်းနည်း |
 |---|---|---|---|
 | 1 | **Project အစစ်နဲ့ မစမ်းရသေး** | Skill တွေ တကယ် အလုပ်ဖြစ်လား မသေချာ | ပထမ project ဆောက်ပြီး `docs/lessons.md` မှာ မှတ် |
-| 2 | **Preset ၅ ခုက "AI default" font သုံး** (Inter, IBM Plex, Fraunces, Playfair) | Better Design စံနှုန်းအရ "AI လုပ်ထားတာ" လို့ ထင်ရနိုင် | Font ပြောင်းဖို့ လိုတယ် (နောက်အဆင့်) |
+| 2 | ~~Preset ၆ ခုက "AI default" font သုံး~~ **ပြင်ပြီး (v0.6.0)** | Hanken Grotesk, Public Sans, Bricolage Grotesque + Onest, Newsreader + Schibsted Grotesk, Archivo, Lora နဲ့ အစားထိုးပြီး build script က default font တွေကို ပိတ်ထား | — |
 | 3 | **Gallery က အရောင်/font ပဲ ပြ** | shadcn component အစစ်နဲ့ အနည်းငယ် ကွာနိုင် | Style guide စာမျက်နှာ (`/design`) မှာ အစစ်နဲ့ စစ် |
 | 4 | **Component kit မပါ** | Better Design လို install command တစ်ခုနဲ့ component အားလုံး မရ | shadcn/ui + preset CSS နဲ့ပဲ ဆောက် |
 | 5 | **မီးခိုးရောင်တွေ brand နဲ့ မရောရသေး** (preset အချို့) | နည်းနည်း အသက်မပါ | Preset ပြင်ရင် ထည့် |

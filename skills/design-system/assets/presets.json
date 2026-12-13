@@ -8,8 +8,8 @@
       "useFor": "SaaS products, startups, tools, most web apps when unsure",
       "avoidFor": "brands that must feel warm or playful",
       "fonts": {
-        "heading": "Inter",
-        "body": "Inter",
+        "heading": "Hanken Grotesk",
+        "body": "Hanken Grotesk",
         "myanmarHeading": "Noto Sans Myanmar",
         "myanmarBody": "Noto Sans Myanmar"
       },
@@ -51,7 +51,7 @@
         "input": "#334155",
         "ring": "#60a5fa"
       },
-      "description": "White surfaces on a white canvas with thin cool-grey borders, one confident blue for every action, 8px rounded rectangles and a single soft shadow for menus. Inter throughout, tabular numbers in tables.",
+      "description": "White surfaces on a white canvas with thin cool-grey borders, one confident blue for every action, 8px rounded rectangles and a single soft shadow for menus. Hanken Grotesk throughout, tabular numbers in tables.",
       "personality": [
         "light",
         "clean",
@@ -132,8 +132,8 @@
       "useFor": "finance, banking, insurance, legal, healthcare, government",
       "avoidFor": "playful or youth products",
       "fonts": {
-        "heading": "IBM Plex Sans",
-        "body": "IBM Plex Sans",
+        "heading": "Public Sans",
+        "body": "Public Sans",
         "myanmarHeading": "Noto Sans Myanmar",
         "myanmarBody": "Noto Sans Myanmar"
       },
@@ -175,7 +175,7 @@
         "input": "#2a4560",
         "ring": "#6fb1e6"
       },
-      "description": "Crisp white surfaces with hairline blue-grey borders and no decoration. Deep navy carries actions and links, small 6px corners, flat cards, numbers set in IBM Plex Sans with tabular figures.",
+      "description": "Crisp white surfaces with hairline blue-grey borders and no decoration. Deep navy carries actions and links, small 6px corners, flat cards, Public Sans with tabular figures for numbers.",
       "personality": [
         "serious",
         "precise",
@@ -194,8 +194,8 @@
       "useFor": "marketing landing pages, launches, creative tools, AI products",
       "avoidFor": "dense data screens, conservative audiences",
       "fonts": {
-        "heading": "Space Grotesk",
-        "body": "Inter",
+        "heading": "Bricolage Grotesque",
+        "body": "Onest",
         "myanmarHeading": "Noto Sans Myanmar",
         "myanmarBody": "Noto Sans Myanmar"
       },
@@ -237,7 +237,7 @@
         "input": "#3f3f46",
         "ring": "#a78bfa"
       },
-      "description": "High-contrast black and white with one electric violet. Large Space Grotesk headlines, 12px corners, near-flat cards on a faint grey, and thick focus rings. Made for big hero sections.",
+      "description": "High-contrast black and white with one electric violet. Large Bricolage Grotesque headlines over Onest body text, 12px corners, near-flat cards on a faint grey, and thick focus rings. Made for big hero sections.",
       "personality": [
         "bold",
         "high-contrast",
@@ -256,8 +256,8 @@
       "useFor": "blogs, magazines, portfolios, writers, architects, studios",
       "avoidFor": "dashboards and form-heavy apps",
       "fonts": {
-        "heading": "Fraunces",
-        "body": "Inter",
+        "heading": "Newsreader",
+        "body": "Schibsted Grotesk",
         "myanmarHeading": "Noto Serif Myanmar",
         "myanmarBody": "Noto Sans Myanmar"
       },
@@ -299,7 +299,7 @@
         "input": "#3d3d39",
         "ring": "#d4a64a"
       },
-      "description": "Off-white paper canvas, black ink actions and sharp 4px corners. Fraunces serif headlines over Inter body, wide margins, thin rules instead of boxes, and a muted gold focus ring.",
+      "description": "Off-white paper canvas, black ink actions and sharp 4px corners. Newsreader serif headlines over Schibsted Grotesk body, wide margins, thin rules instead of boxes, and a muted gold focus ring.",
       "personality": [
         "editorial",
         "elegant",
@@ -380,8 +380,8 @@
       "useFor": "admin panels, internal tools, dashboards, back offices, POS",
       "avoidFor": "marketing pages",
       "fonts": {
-        "heading": "Inter",
-        "body": "Inter",
+        "heading": "Archivo",
+        "body": "Archivo",
         "myanmarHeading": "Noto Sans Myanmar",
         "myanmarBody": "Noto Sans Myanmar"
       },
@@ -423,7 +423,7 @@
         "input": "#374151",
         "ring": "#818cf8"
       },
-      "description": "Dense neutral greys with indigo actions, 6px corners and 1px borders everywhere. Small controls, 40px table rows, sidebar navigation. Everything fits on one screen.",
+      "description": "Dense neutral greys with indigo actions, 6px corners and 1px borders everywhere. Small controls, 40px table rows, sidebar navigation. Archivo stays readable at small sizes. Everything fits on one screen.",
       "personality": [
         "dense",
         "efficient",
@@ -504,7 +504,7 @@
       "useFor": "Myanmar restaurants, tourism, culture, crafts, religious and community sites",
       "avoidFor": "tech products and dense apps",
       "fonts": {
-        "heading": "Playfair Display",
+        "heading": "Lora",
         "body": "DM Sans",
         "myanmarHeading": "Noto Serif Myanmar",
         "myanmarBody": "Padauk"
@@ -547,7 +547,7 @@
         "input": "#55392d",
         "ring": "#e9b949"
       },
-      "description": "Warm parchment canvas, deep maroon actions and gold accents, like lacquerware. Playfair Display headings, DM Sans body, 8px corners and thin gold-tinted borders.",
+      "description": "Warm parchment canvas, deep maroon actions and gold accents, like lacquerware. Lora headings, DM Sans body, 8px corners and thin gold-tinted borders.",
       "personality": [
         "traditional",
         "rich",

@@ -34,6 +34,9 @@ const MM_FONTS = {
   "Noto Serif Myanmar": { weights: "400;600;700", style: "serif with stroke contrast", bestFor: "headings on editorial, cultural and premium sites" },
   Padauk: { weights: "400;700", style: "traditional book style, very readable", bestFor: "long reading, education, religious and community sites" },
 };
+// Fonts that make a page look AI-generated because every agent defaults to them. Not allowed in presets.
+const DEFAULT_FONTS = ["Inter", "Roboto", "Open Sans", "Lato", "IBM Plex Sans", "IBM Plex Serif", "IBM Plex Mono",
+  "Instrument Serif", "JetBrains Mono", "Fraunces", "Playfair Display", "Cormorant", "Cormorant Garamond"];
 const SHAPES = { pill: "pill buttons", rounded: "rounded buttons", square: "square buttons" };
 const SURFACES = {
   bordered: "cards with a thin border, no shadow",
@@ -59,6 +62,8 @@ for (const p of presets) {
     if (!p[k]) fail(`${p.id}: missing ${k}`);
   if (!Array.isArray(p.personality) || !p.personality.length) fail(`${p.id}: missing personality`);
   for (const k of ["heading", "body"]) if (!p.fonts?.[k]) fail(`${p.id}: missing fonts.${k}`);
+  for (const k of ["heading", "body"])
+    if (DEFAULT_FONTS.includes(p.fonts?.[k])) fail(`${p.id}: fonts.${k} "${p.fonts[k]}" is a generic AI default; pick a distinctive font`);
   for (const k of ["myanmarHeading", "myanmarBody"])
     if (!MM_FONTS[p.fonts?.[k]]) fail(`${p.id}: fonts.${k} must be one of ${Object.keys(MM_FONTS).join(", ")}`);
   if (!SHAPES[p.buttonShape]) fail(`${p.id}: buttonShape must be ${Object.keys(SHAPES).join("|")}`);

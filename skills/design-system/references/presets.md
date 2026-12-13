@@ -7,15 +7,15 @@ A catalog of ready-made design systems. Every color pair is checked for contrast
 
 | Preset | Personality | Use for | Avoid for | Fonts | Myanmar fonts | Shape | Density |
 |---|---|---|---|---|---|---|---|
-| `clean-saas` | light, clean, modern, neutral, trustworthy, versatile | SaaS products, startups, tools, most web apps when unsure | brands that must feel warm or playful | Inter | Noto Sans Myanmar | 0.5rem, rounded buttons, bordered cards | balanced |
+| `clean-saas` | light, clean, modern, neutral, trustworthy, versatile | SaaS products, startups, tools, most web apps when unsure | brands that must feel warm or playful | Hanken Grotesk | Noto Sans Myanmar | 0.5rem, rounded buttons, bordered cards | balanced |
 | `warm-friendly` | warm, friendly, soft, rounded, welcoming, playful | consumer apps, food, education, community, small local businesses | finance, legal, enterprise tools | Nunito + DM Sans | Padauk | 1rem, pill buttons, soft-shadow cards | airy |
-| `trust-finance` | serious, precise, stable, corporate, calm, flat | finance, banking, insurance, legal, healthcare, government | playful or youth products | IBM Plex Sans | Noto Sans Myanmar | 0.375rem, rounded buttons, bordered cards | balanced |
-| `bold-startup` | bold, high-contrast, energetic, confident, modern, marketing | marketing landing pages, launches, creative tools, AI products | dense data screens, conservative audiences | Space Grotesk + Inter | Noto Sans Myanmar | 0.75rem, rounded buttons, flat cards | airy |
-| `editorial` | editorial, elegant, serif, quiet, content-first, paper | blogs, magazines, portfolios, writers, architects, studios | dashboards and form-heavy apps | Fraunces + Inter | Noto Serif Myanmar + Noto Sans Myanmar | 0.25rem, square buttons, flat cards | airy |
+| `trust-finance` | serious, precise, stable, corporate, calm, flat | finance, banking, insurance, legal, healthcare, government | playful or youth products | Public Sans | Noto Sans Myanmar | 0.375rem, rounded buttons, bordered cards | balanced |
+| `bold-startup` | bold, high-contrast, energetic, confident, modern, marketing | marketing landing pages, launches, creative tools, AI products | dense data screens, conservative audiences | Bricolage Grotesque + Onest | Noto Sans Myanmar | 0.75rem, rounded buttons, flat cards | airy |
+| `editorial` | editorial, elegant, serif, quiet, content-first, paper | blogs, magazines, portfolios, writers, architects, studios | dashboards and form-heavy apps | Newsreader + Schibsted Grotesk | Noto Serif Myanmar + Noto Sans Myanmar | 0.25rem, square buttons, flat cards | airy |
 | `calm-wellness` | calm, soft, natural, green, restful, caring | clinics, wellness, yoga, spa, booking apps, non-profits | products that must feel fast or technical | Manrope | Noto Sans Myanmar | 1.25rem, pill buttons, soft-shadow cards | airy |
-| `compact-admin` | dense, efficient, neutral, quiet, technical, admin | admin panels, internal tools, dashboards, back offices, POS | marketing pages | Inter | Noto Sans Myanmar | 0.375rem, rounded buttons, bordered cards | compact |
+| `compact-admin` | dense, efficient, neutral, quiet, technical, admin | admin panels, internal tools, dashboards, back offices, POS | marketing pages | Archivo | Noto Sans Myanmar | 0.375rem, rounded buttons, bordered cards | compact |
 | `shop-retail` | fresh, retail, product-first, inviting, clean, commerce | online shops, fashion, beauty, product catalogs, marketplaces | tools where red could be mistaken for errors | Plus Jakarta Sans | Noto Sans Myanmar | 0.625rem, pill buttons, flat cards | balanced |
-| `myanmar-heritage` | traditional, rich, warm, cultural, elegant, maroon-and-gold | Myanmar restaurants, tourism, culture, crafts, religious and community sites | tech products and dense apps | Playfair Display + DM Sans | Noto Serif Myanmar + Padauk | 0.5rem, rounded buttons, bordered cards | airy |
+| `myanmar-heritage` | traditional, rich, warm, cultural, elegant, maroon-and-gold | Myanmar restaurants, tourism, culture, crafts, religious and community sites | tech products and dense apps | Lora + DM Sans | Noto Serif Myanmar + Padauk | 0.5rem, rounded buttons, bordered cards | airy |
 
 ## How to apply a preset
 
@@ -37,10 +37,10 @@ A catalog of ready-made design systems. Every color pair is checked for contrast
 
 ## Clean SaaS (`clean-saas`)
 
-White surfaces on a white canvas with thin cool-grey borders, one confident blue for every action, 8px rounded rectangles and a single soft shadow for menus. Inter throughout, tabular numbers in tables.
+White surfaces on a white canvas with thin cool-grey borders, one confident blue for every action, 8px rounded rectangles and a single soft shadow for menus. Hanken Grotesk throughout, tabular numbers in tables.
 
 **Personality:** light, clean, modern, neutral, trustworthy, versatile. **Use for:** SaaS products, startups, tools, most web apps when unsure. **Avoid for:** brands that must feel warm or playful.
-**Fonts:** headings Inter, body Inter. **Myanmar:** headings Noto Sans Myanmar, body Noto Sans Myanmar. **Radius:** 0.5rem.
+**Fonts:** headings Hanken Grotesk, body Hanken Grotesk. **Myanmar:** headings Noto Sans Myanmar, body Noto Sans Myanmar. **Radius:** 0.5rem.
 **Shape:** rounded buttons, cards with a thin border, no shadow. **Density:** balanced.
 
 ```css
@@ -161,10 +161,10 @@ Warm cream canvas with white cards that float on soft, wide shadows. Burnt-orang
 
 ## Trust & Finance (`trust-finance`)
 
-Crisp white surfaces with hairline blue-grey borders and no decoration. Deep navy carries actions and links, small 6px corners, flat cards, numbers set in IBM Plex Sans with tabular figures.
+Crisp white surfaces with hairline blue-grey borders and no decoration. Deep navy carries actions and links, small 6px corners, flat cards, Public Sans with tabular figures for numbers.
 
 **Personality:** serious, precise, stable, corporate, calm, flat. **Use for:** finance, banking, insurance, legal, healthcare, government. **Avoid for:** playful or youth products.
-**Fonts:** headings IBM Plex Sans, body IBM Plex Sans. **Myanmar:** headings Noto Sans Myanmar, body Noto Sans Myanmar. **Radius:** 0.375rem.
+**Fonts:** headings Public Sans, body Public Sans. **Myanmar:** headings Noto Sans Myanmar, body Noto Sans Myanmar. **Radius:** 0.375rem.
 **Shape:** rounded buttons, cards with a thin border, no shadow. **Density:** balanced.
 
 ```css
@@ -223,10 +223,10 @@ Crisp white surfaces with hairline blue-grey borders and no decoration. Deep nav
 
 ## Bold Startup (`bold-startup`)
 
-High-contrast black and white with one electric violet. Large Space Grotesk headlines, 12px corners, near-flat cards on a faint grey, and thick focus rings. Made for big hero sections.
+High-contrast black and white with one electric violet. Large Bricolage Grotesque headlines over Onest body text, 12px corners, near-flat cards on a faint grey, and thick focus rings. Made for big hero sections.
 
 **Personality:** bold, high-contrast, energetic, confident, modern, marketing. **Use for:** marketing landing pages, launches, creative tools, AI products. **Avoid for:** dense data screens, conservative audiences.
-**Fonts:** headings Space Grotesk, body Inter. **Myanmar:** headings Noto Sans Myanmar, body Noto Sans Myanmar. **Radius:** 0.75rem.
+**Fonts:** headings Bricolage Grotesque, body Onest. **Myanmar:** headings Noto Sans Myanmar, body Noto Sans Myanmar. **Radius:** 0.75rem.
 **Shape:** rounded buttons, flat cards on the muted color, no border or shadow. **Density:** airy.
 
 ```css
@@ -285,10 +285,10 @@ High-contrast black and white with one electric violet. Large Space Grotesk head
 
 ## Editorial (`editorial`)
 
-Off-white paper canvas, black ink actions and sharp 4px corners. Fraunces serif headlines over Inter body, wide margins, thin rules instead of boxes, and a muted gold focus ring.
+Off-white paper canvas, black ink actions and sharp 4px corners. Newsreader serif headlines over Schibsted Grotesk body, wide margins, thin rules instead of boxes, and a muted gold focus ring.
 
 **Personality:** editorial, elegant, serif, quiet, content-first, paper. **Use for:** blogs, magazines, portfolios, writers, architects, studios. **Avoid for:** dashboards and form-heavy apps.
-**Fonts:** headings Fraunces, body Inter. **Myanmar:** headings Noto Serif Myanmar, body Noto Sans Myanmar. **Radius:** 0.25rem.
+**Fonts:** headings Newsreader, body Schibsted Grotesk. **Myanmar:** headings Noto Serif Myanmar, body Noto Sans Myanmar. **Radius:** 0.25rem.
 **Shape:** square buttons, flat cards on the muted color, no border or shadow. **Density:** airy.
 
 ```css
@@ -409,10 +409,10 @@ Pale sage canvas, white cards on very soft shadows and large 20px corners. Fores
 
 ## Compact Admin (`compact-admin`)
 
-Dense neutral greys with indigo actions, 6px corners and 1px borders everywhere. Small controls, 40px table rows, sidebar navigation. Everything fits on one screen.
+Dense neutral greys with indigo actions, 6px corners and 1px borders everywhere. Small controls, 40px table rows, sidebar navigation. Archivo stays readable at small sizes. Everything fits on one screen.
 
 **Personality:** dense, efficient, neutral, quiet, technical, admin. **Use for:** admin panels, internal tools, dashboards, back offices, POS. **Avoid for:** marketing pages.
-**Fonts:** headings Inter, body Inter. **Myanmar:** headings Noto Sans Myanmar, body Noto Sans Myanmar. **Radius:** 0.375rem.
+**Fonts:** headings Archivo, body Archivo. **Myanmar:** headings Noto Sans Myanmar, body Noto Sans Myanmar. **Radius:** 0.375rem.
 **Shape:** rounded buttons, cards with a thin border, no shadow. **Density:** compact.
 
 ```css
@@ -533,10 +533,10 @@ Clean white stage for product photos, warm stone greys and rose-red actions. 10p
 
 ## Myanmar Heritage (`myanmar-heritage`)
 
-Warm parchment canvas, deep maroon actions and gold accents, like lacquerware. Playfair Display headings, DM Sans body, 8px corners and thin gold-tinted borders.
+Warm parchment canvas, deep maroon actions and gold accents, like lacquerware. Lora headings, DM Sans body, 8px corners and thin gold-tinted borders.
 
 **Personality:** traditional, rich, warm, cultural, elegant, maroon-and-gold. **Use for:** Myanmar restaurants, tourism, culture, crafts, religious and community sites. **Avoid for:** tech products and dense apps.
-**Fonts:** headings Playfair Display, body DM Sans. **Myanmar:** headings Noto Serif Myanmar, body Padauk. **Radius:** 0.5rem.
+**Fonts:** headings Lora, body DM Sans. **Myanmar:** headings Noto Serif Myanmar, body Padauk. **Radius:** 0.5rem.
 **Shape:** rounded buttons, cards with a thin border, no shadow. **Density:** airy.
 
 ```css

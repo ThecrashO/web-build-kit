@@ -30,9 +30,9 @@ browser falls through to the Myanmar font for Myanmar text.
 
 ```tsx
 // app/fonts.ts
-import { Inter, Noto_Sans_Myanmar, Noto_Serif_Myanmar } from "next/font/google";
+import { Hanken_Grotesk, Noto_Sans_Myanmar, Noto_Serif_Myanmar } from "next/font/google";
 
-export const inter = Inter({ subsets: ["latin"], variable: "--font-latin" });
+export const latin = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-latin" }); // the preset's Latin font
 export const mmSans = Noto_Sans_Myanmar({
   subsets: ["myanmar"], weight: ["400", "700"], variable: "--font-mm", display: "swap",
 });

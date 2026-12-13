@@ -31,6 +31,8 @@ plugin do not load them. `CLAUDE.md` only points to this file.
   `node scripts/build-design-presets.mjs`. It rebuilds `references/presets.md` and `assets/gallery.html` and
   refuses to write if any color pair fails its contrast check. Never edit the two generated files by hand.
 - Presets are our own. Don't copy another product's design system, screenshots or brand.
+- No generic AI-default fonts (Inter, Roboto, Open Sans, Lato, IBM Plex, Instrument Serif, Fraunces, Playfair
+  Display, Cormorant). The build script refuses them.
 
 ## plugin.json
 
