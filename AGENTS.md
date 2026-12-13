@@ -41,6 +41,11 @@ plugin do not load them. `CLAUDE.md` only points to this file.
 - Bump `version` when skills change: patch for wording fixes, minor for a new skill or step, major for a renamed
   or removed skill.
 
+## Checks
+
+Before every commit, run `node scripts/check-plugin.mjs` and fix what it reports. If presets changed, also run
+`node scripts/build-design-presets.mjs` and commit its output. GitHub Actions runs both on every push.
+
 ## Lessons loop
 
 When a row is added to `docs/lessons.md`, turn it into a rule in the skill it belongs to, and name that file in

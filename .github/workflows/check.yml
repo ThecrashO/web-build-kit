@@ -1,0 +1,26 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Plugin rules, skills, links, mcp.json, secrets
+        run: node scripts/check-plugin.mjs
+      - name: Design presets pass contrast checks
+        run: node scripts/build-design-presets.mjs
+      - name: Generated preset files are up to date
+        run: |
+          git diff --exit-code -- skills/design-system/references/presets.md skills/design-system/assets/gallery.html \
+            || (echo "Run node scripts/build-design-presets.mjs and commit the result." && exit 1)

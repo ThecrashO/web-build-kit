@@ -132,6 +132,10 @@ GitHub URL with that agent's plugin installer.
 When an agent makes the same mistake twice, add a row to [`docs/lessons.md`](docs/lessons.md) and turn it into a
 rule in the matching skill. Bump `version` in `plugin.json` when skills change.
 
+Before committing, run `node scripts/check-plugin.mjs`. It checks `plugin.json`, every skill's name,
+description and length, links between files, `mcp.json`, and secrets. GitHub Actions runs it on every push,
+along with the preset contrast checks ([`.github/workflows/check.yml`](.github/workflows/check.yml)).
+
 ## Credits
 
 The workflow (spec-first planning, starter skills, spec maintenance, independent test, verify and audit
