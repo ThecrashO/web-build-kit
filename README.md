@@ -49,7 +49,7 @@ No need to search online for a look. The `design-system` skill ships a catalog:
 
 | | |
 |---|---|
-| [Gallery](skills/design-system/assets/gallery.html) | Download and open in a browser: 9 presets with search, personality tags, typography, components and sample screens in light and dark, English and Myanmar |
+| [Gallery](skills/design-system/assets/gallery.html) | Download and open in a browser: a sidebar of 9 presets with search, personality tags, typography, components and sample screens in light and dark, English and Myanmar, one page at a time with tabs, plus Myanmar font and size pages |
 | [Presets](skills/design-system/references/presets.md) | Clean SaaS, Warm & Friendly, Trust & Finance, Bold Startup, Editorial, Calm Wellness, Compact Admin, Shop & Retail, Myanmar Heritage: colors, fonts, shapes, CSS, contrast results |
 | [Page patterns](skills/design-system/references/patterns.md) | Landing, pricing, dashboard, list, detail, form, settings, sign in, onboarding, booking/checkout, and the states every screen needs |
 | [Inspiration](skills/design-system/references/inspiration.md) | Outside resources, only when nothing above fits |

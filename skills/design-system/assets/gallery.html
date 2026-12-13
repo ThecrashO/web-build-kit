@@ -16,8 +16,27 @@
 .t-myanmar-heritage{--radius:0.5rem;--btn-radius:var(--radius);--pad:24px;--font-h:'Lora','Noto Serif Myanmar',system-ui,sans-serif;--font-b:'DM Sans','Padauk',system-ui,sans-serif;--background:#fdf8ee;--foreground:#2a1410;--card:#fffdf8;--card-foreground:#2a1410;--primary:#8a1c1c;--primary-foreground:#fdf8ee;--secondary:#f5e9cf;--secondary-foreground:#2a1410;--muted:#f3ead8;--muted-foreground:#6b4f3a;--accent:#f6e3b0;--accent-foreground:#5c3f00;--destructive:#b42318;--border:#e8d9bb;--input:#d4bf95;--ring:#8a1c1c}.t-myanmar-heritage.dark,.t-myanmar-heritage .dark{--background:#1a0f0c;--foreground:#f6ead6;--card:#24150f;--card-foreground:#f6ead6;--primary:#e9b949;--primary-foreground:#1a0f0c;--secondary:#33201a;--secondary-foreground:#f6ead6;--muted:#33201a;--muted-foreground:#c4ab8e;--accent:#4a1f1a;--accent-foreground:#f3d2c8;--destructive:#f97066;--border:#3a261e;--input:#55392d;--ring:#e9b949}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,sans-serif;background:#f6f6f7;color:#18181b}
-.wrap{max-width:1200px;margin:auto;padding:0 24px}
-header.top{padding:40px 0 16px}header.top h1{font-size:32px;margin:0 0 8px}header.top p{margin:4px 0;color:#52525b;max-width:720px}
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:hidden;background:#fff;border-right:1px solid #e4e4e7;padding:20px 12px 24px;display:flex;flex-direction:column;gap:14px}
+.brand{padding:0 8px}.brand b{display:block;font-size:17px}.brand span{font-size:13px;color:#71717a}
+.side input{height:36px;border:1px solid #d4d4d8;border-radius:8px;padding:0 10px;font:inherit;font-size:14px;margin:0 4px}
+.side nav{display:flex;flex-direction:column;gap:1px}
+.side .grp{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a1a1aa;margin:14px 8px 6px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;color:#3f3f46;text-decoration:none;font-size:14px}
+.side nav a:hover{background:#f4f4f5}.side nav a.on{background:#18181b;color:#fff}
+.side nav a i{width:12px;height:12px;border-radius:4px;flex-shrink:0;border:1px solid rgba(0,0,0,.1)}
+.side .count{margin-left:auto;font-size:12px;color:#a1a1aa}.side nav a.on .count{color:#d4d4d8}
+.howto{margin-top:auto;font-size:12px;line-height:1.5;color:#52525b;background:#f6f6f7;border-radius:10px;padding:12px}.howto p{margin:4px 0 0}
+.howto code{font-size:11px;word-break:break-word}
+.app>div{min-width:0}.topbar{display:none}.scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:20}
+.main{padding:36px 44px 72px;max-width:1180px;width:100%}
+.view>header h1,.view>h1{font-size:30px;margin:0 0 8px}.lead{color:#52525b;margin:0 0 16px;max-width:720px;line-height:1.6}
+@media(max-width:860px){.app{grid-template-columns:1fr}
+  .side{position:fixed;inset:0 auto 0 0;width:280px;z-index:30;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.15)}
+  body.open .side{transform:none}body.open .scrim{display:block}
+  .topbar{display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e4e4e7;padding:10px 16px}
+  .topbar button{height:36px;border:1px solid #d4d4d8;background:#fff;border-radius:8px;padding:0 12px;font:inherit;cursor:pointer}
+  .main{padding:24px 16px 56px}.main .facts{grid-template-columns:1fr 1fr}.main .stage{padding:16px}}
 .find{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0}
 .find input{flex:1;min-width:220px;height:40px;border:1px solid #d4d4d8;border-radius:8px;padding:0 12px;font:inherit}
 .find button{height:32px;border:1px solid #d4d4d8;background:#fff;border-radius:999px;padding:0 12px;cursor:pointer;font:inherit;font-size:13px}
@@ -30,13 +49,20 @@ header.top{padding:40px 0 16px}header.top h1{font-size:32px;margin:0 0 8px}heade
 .thumb .strip span{width:44px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.08)}
 .pinfo{padding:14px 16px 16px}.pinfo h3{margin:0 0 6px;font-size:16px}.pinfo p{margin:0 0 10px;font-size:13px;color:#52525b;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:4px}.chips span{font-size:11px;padding:2px 8px;border-radius:999px;background:#f4f4f5;color:#3f3f46}
-.detail{max-width:1200px;margin:0 auto 64px;padding:32px 24px;border-top:1px solid #e4e4e7}
+.crumb{font-size:13px;color:#71717a;margin:0}.crumb a{color:#71717a}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:#e4e4e7;border:1px solid #e4e4e7;border-radius:12px;overflow:hidden;margin:20px 0}
+.facts div{background:#fff;padding:10px 14px}.facts dt{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#a1a1aa}.facts dd{margin:2px 0 0;font-size:13px;color:#3f3f46;line-height:1.5}
+.dtabs{display:flex;gap:4px;border-bottom:1px solid #e4e4e7;margin:8px 0 20px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.dtabs button{border:0;background:none;padding:10px 14px;font:inherit;font-size:14px;color:#71717a;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.dtabs button.on{color:#18181b;border-bottom-color:#18181b;font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:16px;border-top:1px solid #e4e4e7}
+.pager a{font-size:14px;color:#3f3f46;text-decoration:none;padding:8px 12px;border:1px solid #e4e4e7;border-radius:8px;background:#fff}.pager a:hover{background:#f4f4f5}
 .dhead{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}.dhead h2{margin:8px 0;font-size:28px}.dhead h2 code{font-size:14px;color:#71717a}
 .dhead p{color:#3f3f46;max-width:720px;margin:6px 0 10px}.dhead .meta{font-size:13px;color:#52525b;line-height:1.7}
 .back{font-size:13px;color:#52525b}.modes{display:flex;border:1px solid #d4d4d8;border-radius:999px;padding:3px;background:#fff;flex-shrink:0}
 .modes button{border:0;background:none;padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}.modes button.on{background:#18181b;color:#fff}
 .detail h4{margin:28px 0 10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#71717a}
-.stage{background:var(--background);color:var(--foreground);font-family:var(--font-b);border-radius:16px;padding:8px 24px 24px;border:1px solid var(--border);margin-top:16px}
+.stage{background:var(--background);color:var(--foreground);font-family:var(--font-b);border-radius:16px;padding:24px;border:1px solid var(--border)}
 .stage h4{color:var(--muted-foreground)}
 .type .d{font:700 48px/1.1 var(--font-h)}.type .h1{font:700 32px/1.2 var(--font-h);margin-top:8px}.type .h2{font:600 24px/1.3 var(--font-h);margin-top:8px}
 .type p{max-width:640px;line-height:1.6}.mm{font-family:var(--font-b);line-height:1.7;font-size:.94em}.mmh{line-height:1.5 !important;margin-top:12px;font-size:22px !important;font-weight:600 !important}
@@ -83,15 +109,14 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
 .seg{display:flex;gap:6px}.seg span{flex:1;text-align:center;padding:8px 0;border:1px solid var(--input);border-radius:var(--btn-radius);font-size:14px}
 .seg span.on{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
 .summary{border:1px solid var(--primary) !important}
-@media(max-width:760px){.hero,.screen.app{grid-template-columns:1fr}.screen.app aside{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--border)}.kpis{grid-template-columns:1fr}}
+@media(max-width:760px){.screen .nav{flex-wrap:wrap;gap:10px 14px}.hero,.screen.app{grid-template-columns:1fr}.screen.app aside{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--border)}.kpis{grid-template-columns:1fr}}
 .palette{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.palette{grid-template-columns:1fr}}
 .palette h4{margin:0 0 8px}.swgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 .sw{display:flex;align-items:center;gap:8px;font-size:12px;background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:6px}
 .sw span{width:26px;height:26px;border-radius:6px;border:1px solid rgba(0,0,0,.12);flex-shrink:0}.sw b{font-weight:600;flex:1}.sw code{color:#71717a}
 .use{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:16px}.use p{margin:0 0 8px}
 .use pre{background:#18181b;color:#e4e4e7;padding:14px;border-radius:8px;overflow:auto;font-size:12px}
-.hide{display:none}
-.mmfonts{padding:8px 0 48px}.mmfonts h2{font-size:24px;margin:0 0 6px}.mmfonts .lead{color:#52525b;margin:0 0 16px;max-width:720px}
+.hide{display:none !important}
 .mmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .mmcard{background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:18px;line-height:1.7}
 .mmname{font:600 15px system-ui,sans-serif}.mmmeta{font:12px/1.5 system-ui,sans-serif;color:#71717a;margin-bottom:8px}
@@ -101,33 +126,60 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
 .mmsize .tag{font:600 12px/1.5 system-ui,sans-serif;color:#71717a;margin-bottom:6px}
 .mmbest{font:13px/1.5 system-ui,sans-serif;color:#3f3f46;border-top:1px solid #f4f4f5;padding-top:10px;margin-top:10px}
 </style></head><body>
-<div class="wrap" id="top">
-<header class="top"><h1>Design presets</h1>
-<p>9 ready-made design systems for web-kit projects. Each has its own colors, fonts, shapes and density, in light and dark, with English and Myanmar text. Every color pair passes contrast checks.</p>
-<p>Open one to see its typography, components and sample screens. Then tell your agent the preset id. <a href="#myanmar-fonts">Compare Myanmar fonts ↓</a></p></header>
-<div class="find"><input id="q" placeholder="Search: calm, bold, shop, clinic, dashboard…">
-<button data-tag="calm">calm</button><button data-tag="bold">bold</button><button data-tag="warm">warm</button><button data-tag="serious">serious</button><button data-tag="dense">dense</button><button data-tag="elegant">elegant</button></div>
-<div class="grid" id="grid"><a class="pcard t-clean-saas" href="#clean-saas">
+<div class="app">
+<aside class="side" id="side" aria-label="Design library">
+  <div class="brand"><b>web-kit</b><span>Design library</span></div>
+  <input id="q" type="search" placeholder="Search presets…" aria-label="Search presets">
+  <nav>
+    <p class="grp">Browse</p>
+    <a href="#all">All presets <span class="count">9</span></a>
+    <p class="grp">Myanmar</p>
+    <a href="#myanmar-fonts">Myanmar fonts</a>
+    <a href="#myanmar-size">Myanmar size</a>
+    <p class="grp">Presets</p>
+    <a class="pl" href="#clean-saas" data-search="clean saas clean-saas saas products, startups, tools, most web apps when unsure clear, modern, trustworthy light clean modern neutral trustworthy versatile"><i style="background:#2563eb"></i>Clean SaaS</a>
+    <a class="pl" href="#warm-friendly" data-search="warm &amp; friendly warm-friendly consumer apps, food, education, community, small local businesses welcoming, human, approachable warm friendly soft rounded welcoming playful"><i style="background:#c2410c"></i>Warm & Friendly</a>
+    <a class="pl" href="#trust-finance" data-search="trust &amp; finance trust-finance finance, banking, insurance, legal, healthcare, government serious, stable, precise serious precise stable corporate calm flat"><i style="background:#0f4c81"></i>Trust & Finance</a>
+    <a class="pl" href="#bold-startup" data-search="bold startup bold-startup marketing landing pages, launches, creative tools, ai products confident, energetic, high-contrast bold high-contrast energetic confident modern marketing"><i style="background:#6d28d9"></i>Bold Startup</a>
+    <a class="pl" href="#editorial" data-search="editorial editorial blogs, magazines, portfolios, writers, architects, studios elegant, calm, content-first editorial elegant serif quiet content-first paper"><i style="background:#1a1a1a"></i>Editorial</a>
+    <a class="pl" href="#calm-wellness" data-search="calm wellness calm-wellness clinics, wellness, yoga, spa, booking apps, non-profits soft, restful, caring calm soft natural green restful caring"><i style="background:#2f6b4f"></i>Calm Wellness</a>
+    <a class="pl" href="#compact-admin" data-search="compact admin compact-admin admin panels, internal tools, dashboards, back offices, pos efficient, quiet, dense dense efficient neutral quiet technical admin"><i style="background:#4338ca"></i>Compact Admin</a>
+    <a class="pl" href="#shop-retail" data-search="shop &amp; retail shop-retail online shops, fashion, beauty, product catalogs, marketplaces fresh, inviting, product-first fresh retail product-first inviting clean commerce"><i style="background:#be123c"></i>Shop & Retail</a>
+    <a class="pl" href="#myanmar-heritage" data-search="myanmar heritage myanmar-heritage myanmar restaurants, tourism, culture, crafts, religious and community sites rich, traditional, warm traditional rich warm cultural elegant maroon-and-gold"><i style="background:#8a1c1c"></i>Myanmar Heritage</a>
+  </nav>
+  <div class="howto"><b>How to use</b><p>Pick a preset, then tell your agent: <code>Use the design-system skill with the &lt;id&gt; preset.</code></p></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div>
+<div class="topbar"><button id="menu" aria-controls="side" aria-expanded="false">☰ Menu</button><b>web-kit design library</b></div>
+<main class="main">
+<section class="view" id="all">
+<header><h1>Design presets</h1>
+<p class="lead">9 ready-made design systems for web-kit projects. Each has its own colors, fonts, shapes and density, in light and dark, with English and Myanmar text. Every color pair passes contrast checks.</p></header>
+<div class="find"><button data-tag="calm">calm</button><button data-tag="bold">bold</button><button data-tag="warm">warm</button><button data-tag="serious">serious</button><button data-tag="dense">dense</button><button data-tag="elegant">elegant</button></div>
+<div class="grid" id="grid"><a class="pcard t-clean-saas" href="#clean-saas" data-search="clean saas clean-saas saas products, startups, tools, most web apps when unsure clear, modern, trustworthy light clean modern neutral trustworthy versatile">
   <div class="thumb"><div class="aa">Aa</div><div class="strip"><span style="background:#2563eb"></span><span style="background:#eff6ff"></span><span style="background:#f1f5f9"></span><span style="background:#0f172a"></span><span style="background:#ffffff"></span></div><span class="btn primary sm">Button</span></div>
-  <div class="pinfo"><h3>Clean SaaS</h3><p>White surfaces on a white canvas with thin cool-grey borders, one confident blue for every action, 8px rounded rectangles and a single soft shadow for menus. Hanken Grotesk throughout, tabular numbers in tables.</p><div class="chips"><span>light</span><span>clean</span><span>modern</span><span>neutral</span><span>trustworthy</span><span>versatile</span></div></div></a><a class="pcard t-warm-friendly" href="#warm-friendly">
+  <div class="pinfo"><h3>Clean SaaS</h3><p>White surfaces on a white canvas with thin cool-grey borders, one confident blue for every action, 8px rounded rectangles and a single soft shadow for menus. Hanken Grotesk throughout, tabular numbers in tables.</p><div class="chips"><span>light</span><span>clean</span><span>modern</span><span>neutral</span><span>trustworthy</span><span>versatile</span></div></div></a><a class="pcard t-warm-friendly" href="#warm-friendly" data-search="warm &amp; friendly warm-friendly consumer apps, food, education, community, small local businesses welcoming, human, approachable warm friendly soft rounded welcoming playful">
   <div class="thumb"><div class="aa">Aa</div><div class="strip"><span style="background:#c2410c"></span><span style="background:#ffedd5"></span><span style="background:#fdeedc"></span><span style="background:#2b1d12"></span><span style="background:#fffaf3"></span></div><span class="btn primary sm">Button</span></div>
-  <div class="pinfo"><h3>Warm & Friendly</h3><p>Warm cream canvas with white cards that float on soft, wide shadows. Burnt-orange actions, generous 16px corners and pill-shaped buttons. Rounded Nunito headings over DM Sans body text.</p><div class="chips"><span>warm</span><span>friendly</span><span>soft</span><span>rounded</span><span>welcoming</span><span>playful</span></div></div></a><a class="pcard t-trust-finance" href="#trust-finance">
+  <div class="pinfo"><h3>Warm & Friendly</h3><p>Warm cream canvas with white cards that float on soft, wide shadows. Burnt-orange actions, generous 16px corners and pill-shaped buttons. Rounded Nunito headings over DM Sans body text.</p><div class="chips"><span>warm</span><span>friendly</span><span>soft</span><span>rounded</span><span>welcoming</span><span>playful</span></div></div></a><a class="pcard t-trust-finance" href="#trust-finance" data-search="trust &amp; finance trust-finance finance, banking, insurance, legal, healthcare, government serious, stable, precise serious precise stable corporate calm flat">
   <div class="thumb"><div class="aa">Aa</div><div class="strip"><span style="background:#0f4c81"></span><span style="background:#e6f0f9"></span><span style="background:#eef3f8"></span><span style="background:#0b1f33"></span><span style="background:#ffffff"></span></div><span class="btn primary sm">Button</span></div>
-  <div class="pinfo"><h3>Trust & Finance</h3><p>Crisp white surfaces with hairline blue-grey borders and no decoration. Deep navy carries actions and links, small 6px corners, flat cards, Public Sans with tabular figures for numbers.</p><div class="chips"><span>serious</span><span>precise</span><span>stable</span><span>corporate</span><span>calm</span><span>flat</span></div></div></a><a class="pcard t-bold-startup" href="#bold-startup">
+  <div class="pinfo"><h3>Trust & Finance</h3><p>Crisp white surfaces with hairline blue-grey borders and no decoration. Deep navy carries actions and links, small 6px corners, flat cards, Public Sans with tabular figures for numbers.</p><div class="chips"><span>serious</span><span>precise</span><span>stable</span><span>corporate</span><span>calm</span><span>flat</span></div></div></a><a class="pcard t-bold-startup" href="#bold-startup" data-search="bold startup bold-startup marketing landing pages, launches, creative tools, ai products confident, energetic, high-contrast bold high-contrast energetic confident modern marketing">
   <div class="thumb"><div class="aa">Aa</div><div class="strip"><span style="background:#6d28d9"></span><span style="background:#ede9fe"></span><span style="background:#f4f4f5"></span><span style="background:#09090b"></span><span style="background:#ffffff"></span></div><span class="btn primary sm">Button</span></div>
-  <div class="pinfo"><h3>Bold Startup</h3><p>High-contrast black and white with one electric violet. Large Bricolage Grotesque headlines over Onest body text, 12px corners, near-flat cards on a faint grey, and thick focus rings. Made for big hero sections.</p><div class="chips"><span>bold</span><span>high-contrast</span><span>energetic</span><span>confident</span><span>modern</span><span>marketing</span></div></div></a><a class="pcard t-editorial" href="#editorial">
+  <div class="pinfo"><h3>Bold Startup</h3><p>High-contrast black and white with one electric violet. Large Bricolage Grotesque headlines over Onest body text, 12px corners, near-flat cards on a faint grey, and thick focus rings. Made for big hero sections.</p><div class="chips"><span>bold</span><span>high-contrast</span><span>energetic</span><span>confident</span><span>modern</span><span>marketing</span></div></div></a><a class="pcard t-editorial" href="#editorial" data-search="editorial editorial blogs, magazines, portfolios, writers, architects, studios elegant, calm, content-first editorial elegant serif quiet content-first paper">
   <div class="thumb"><div class="aa">Aa</div><div class="strip"><span style="background:#1a1a1a"></span><span style="background:#f3e9d8"></span><span style="background:#f0eee8"></span><span style="background:#1a1a1a"></span><span style="background:#fbfaf7"></span></div><span class="btn primary sm">Button</span></div>
-  <div class="pinfo"><h3>Editorial</h3><p>Off-white paper canvas, black ink actions and sharp 4px corners. Newsreader serif headlines over Schibsted Grotesk body, wide margins, thin rules instead of boxes, and a muted gold focus ring.</p><div class="chips"><span>editorial</span><span>elegant</span><span>serif</span><span>quiet</span><span>content-first</span><span>paper</span></div></div></a><a class="pcard t-calm-wellness" href="#calm-wellness">
+  <div class="pinfo"><h3>Editorial</h3><p>Off-white paper canvas, black ink actions and sharp 4px corners. Newsreader serif headlines over Schibsted Grotesk body, wide margins, thin rules instead of boxes, and a muted gold focus ring.</p><div class="chips"><span>editorial</span><span>elegant</span><span>serif</span><span>quiet</span><span>content-first</span><span>paper</span></div></div></a><a class="pcard t-calm-wellness" href="#calm-wellness" data-search="calm wellness calm-wellness clinics, wellness, yoga, spa, booking apps, non-profits soft, restful, caring calm soft natural green restful caring">
   <div class="thumb"><div class="aa">Aa</div><div class="strip"><span style="background:#2f6b4f"></span><span style="background:#e1efe6"></span><span style="background:#e8f0ea"></span><span style="background:#17261c"></span><span style="background:#f7faf7"></span></div><span class="btn primary sm">Button</span></div>
-  <div class="pinfo"><h3>Calm Wellness</h3><p>Pale sage canvas, white cards on very soft shadows and large 20px corners. Forest green actions in pill buttons, Manrope throughout, lots of breathing room.</p><div class="chips"><span>calm</span><span>soft</span><span>natural</span><span>green</span><span>restful</span><span>caring</span></div></div></a><a class="pcard t-compact-admin" href="#compact-admin">
+  <div class="pinfo"><h3>Calm Wellness</h3><p>Pale sage canvas, white cards on very soft shadows and large 20px corners. Forest green actions in pill buttons, Manrope throughout, lots of breathing room.</p><div class="chips"><span>calm</span><span>soft</span><span>natural</span><span>green</span><span>restful</span><span>caring</span></div></div></a><a class="pcard t-compact-admin" href="#compact-admin" data-search="compact admin compact-admin admin panels, internal tools, dashboards, back offices, pos efficient, quiet, dense dense efficient neutral quiet technical admin">
   <div class="thumb"><div class="aa">Aa</div><div class="strip"><span style="background:#4338ca"></span><span style="background:#eef2ff"></span><span style="background:#f3f4f6"></span><span style="background:#111827"></span><span style="background:#ffffff"></span></div><span class="btn primary sm">Button</span></div>
-  <div class="pinfo"><h3>Compact Admin</h3><p>Dense neutral greys with indigo actions, 6px corners and 1px borders everywhere. Small controls, 40px table rows, sidebar navigation. Archivo stays readable at small sizes. Everything fits on one screen.</p><div class="chips"><span>dense</span><span>efficient</span><span>neutral</span><span>quiet</span><span>technical</span><span>admin</span></div></div></a><a class="pcard t-shop-retail" href="#shop-retail">
+  <div class="pinfo"><h3>Compact Admin</h3><p>Dense neutral greys with indigo actions, 6px corners and 1px borders everywhere. Small controls, 40px table rows, sidebar navigation. Archivo stays readable at small sizes. Everything fits on one screen.</p><div class="chips"><span>dense</span><span>efficient</span><span>neutral</span><span>quiet</span><span>technical</span><span>admin</span></div></div></a><a class="pcard t-shop-retail" href="#shop-retail" data-search="shop &amp; retail shop-retail online shops, fashion, beauty, product catalogs, marketplaces fresh, inviting, product-first fresh retail product-first inviting clean commerce">
   <div class="thumb"><div class="aa">Aa</div><div class="strip"><span style="background:#be123c"></span><span style="background:#fff1f2"></span><span style="background:#f5f5f4"></span><span style="background:#1c1917"></span><span style="background:#ffffff"></span></div><span class="btn primary sm">Button</span></div>
-  <div class="pinfo"><h3>Shop & Retail</h3><p>Clean white stage for product photos, warm stone greys and rose-red actions. 10px corners, flat product cards with no border, and pill-shaped filter chips. Plus Jakarta Sans throughout.</p><div class="chips"><span>fresh</span><span>retail</span><span>product-first</span><span>inviting</span><span>clean</span><span>commerce</span></div></div></a><a class="pcard t-myanmar-heritage" href="#myanmar-heritage">
+  <div class="pinfo"><h3>Shop & Retail</h3><p>Clean white stage for product photos, warm stone greys and rose-red actions. 10px corners, flat product cards with no border, and pill-shaped filter chips. Plus Jakarta Sans throughout.</p><div class="chips"><span>fresh</span><span>retail</span><span>product-first</span><span>inviting</span><span>clean</span><span>commerce</span></div></div></a><a class="pcard t-myanmar-heritage" href="#myanmar-heritage" data-search="myanmar heritage myanmar-heritage myanmar restaurants, tourism, culture, crafts, religious and community sites rich, traditional, warm traditional rich warm cultural elegant maroon-and-gold">
   <div class="thumb"><div class="aa">Aa</div><div class="strip"><span style="background:#8a1c1c"></span><span style="background:#f6e3b0"></span><span style="background:#f5e9cf"></span><span style="background:#2a1410"></span><span style="background:#fdf8ee"></span></div><span class="btn primary sm">Button</span></div>
   <div class="pinfo"><h3>Myanmar Heritage</h3><p>Warm parchment canvas, deep maroon actions and gold accents, like lacquerware. Lora headings, DM Sans body, 8px corners and thin gold-tinted borders.</p><div class="chips"><span>traditional</span><span>rich</span><span>warm</span><span>cultural</span><span>elegant</span><span>maroon-and-gold</span></div></div></a></div>
-<section class="mmfonts" id="myanmar-fonts"><h2>Myanmar fonts</h2>
-<p class="lead">Three Unicode Myanmar fonts that load from Google Fonts with <code>next/font/google</code>. Each preset picks one for headings and one for body text; any preset can switch.</p>
+<p class="lead" id="none" hidden>No preset matches. Clear the search or pick another tag.</p>
+</section>
+<section class="view hide" id="myanmar-fonts"><h1>Myanmar fonts</h1>
+<p class="lead">Three Unicode Myanmar fonts that load from Google Fonts with <code>next/font/google</code>, plus Pyidaungsu. Each preset picks one for headings and one for body text; any preset can switch.</p>
 <div class="mmgrid"><div class="mmcard" style="font-family:'Noto Sans Myanmar',system-ui">
 <div class="mmname">Noto Sans Myanmar</div><div class="mmmeta">clean sans · weights 400, 600, 700</div>
 <div class="mmhead">ကြိုဆိုပါတယ်</div>
@@ -151,21 +203,24 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
 <p style="font-weight:600">ယခုပဲ မှာယူပါ</p>
 <div class="mmbest"><b>Pyidaungsu:</b> the official standard font; host the file and load it with <code>next/font/local</code>. <b>Myanmar Text</b> (Windows) and <b>Myanmar Sangam MN</b> (Apple) are only fallbacks.</div></div>
 </div>
-<h2 style="margin-top:32px">Myanmar size</h2>
+</section>
+<section class="view hide" id="myanmar-size"><h1>Myanmar size</h1>
 <p class="lead">At the same size, Myanmar looks bigger and heavier than English. Set it a little smaller: 94% is the default (token <code>--mm-scale</code>), between 88% and 100%; that gives the 15px body text Myanmar news and telecom sites use. Line-height 1.7. Myanmar body never goes under 14px, and form fields stay at 16px.</p>
 <div class="mmsize"><div class="mmcard"><div class="tag">100% · same size as English (looks bigger)</div><p class="en">Book a table in seconds. Fri 18 Dec · 2 guests</p><p style="font-size:16.0px">စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူပါ။ သောကြာ ၁၈ ဒီဇင်ဘာ · ၂ ယောက်</p></div><div class="mmcard"><div class="tag">94% · default</div><p class="en">Book a table in seconds. Fri 18 Dec · 2 guests</p><p style="font-size:15px">စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူပါ။ သောကြာ ၁၈ ဒီဇင်ဘာ · ၂ ယောက်</p></div><div class="mmcard"><div class="tag">88% · smallest allowed</div><p class="en">Book a table in seconds. Fri 18 Dec · 2 guests</p><p style="font-size:14.1px">စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူပါ။ သောကြာ ၁၈ ဒီဇင်ဘာ · ၂ ယောက်</p></div></div></section>
-</div>
-<section class="detail t-clean-saas" id="clean-saas" data-search="clean saas clean-saas saas products, startups, tools, most web apps when unsure light clean modern neutral trustworthy versatile">
+<section class="view detail t-clean-saas hide" id="clean-saas">
   <div class="dhead">
-    <div><a class="back" href="#top">← All presets</a><h2>Clean SaaS <code>clean-saas</code></h2><p>White surfaces on a white canvas with thin cool-grey borders, one confident blue for every action, 8px rounded rectangles and a single soft shadow for menus. Hanken Grotesk throughout, tabular numbers in tables.</p>
-    <div class="chips"><span>light</span><span>clean</span><span>modern</span><span>neutral</span><span>trustworthy</span><span>versatile</span></div>
-    <p class="meta"><b>Use for:</b> SaaS products, startups, tools, most web apps when unsure<br><b>Avoid for:</b> brands that must feel warm or playful<br><b>Fonts:</b> Hanken Grotesk · <b>Myanmar:</b> Noto Sans Myanmar · <b>Radius:</b> 0.5rem · <b>Buttons:</b> rounded · <b>Cards:</b> bordered · <b>Density:</b> balanced</p></div>
+    <div><p class="crumb"><a href="#all">Presets</a> / Clean SaaS</p><h2>Clean SaaS <code>clean-saas</code></h2><p>White surfaces on a white canvas with thin cool-grey borders, one confident blue for every action, 8px rounded rectangles and a single soft shadow for menus. Hanken Grotesk throughout, tabular numbers in tables.</p>
+    <div class="chips"><span>light</span><span>clean</span><span>modern</span><span>neutral</span><span>trustworthy</span><span>versatile</span></div></div>
     <div class="modes"><button data-mode="light" class="on">Light</button><button data-mode="dark">Dark</button></div>
   </div>
-  <div class="stage s-bordered">
-    <h4>Typography</h4>
-    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
-    <h4>Components</h4>
+  <dl class="facts">
+    <div><dt>Use for</dt><dd>SaaS products, startups, tools, most web apps when unsure</dd></div><div><dt>Avoid for</dt><dd>brands that must feel warm or playful</dd></div>
+    <div><dt>Fonts</dt><dd>Hanken Grotesk</dd></div><div><dt>Myanmar</dt><dd>Noto Sans Myanmar</dd></div>
+    <div><dt>Shape</dt><dd>radius 0.5rem · rounded buttons · bordered cards</dd></div><div><dt>Density</dt><dd>balanced</dd></div>
+  </dl>
+  <div class="dtabs" role="tablist"><button role="tab" data-tab="type" class="on">Typography</button><button role="tab" data-tab="components">Components</button><button role="tab" data-tab="screens">Screens</button><button role="tab" data-tab="colors">Colors</button><button role="tab" data-tab="code">Use it</button></div>
+  <div class="panel" data-panel="type"><div class="stage s-bordered"><div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — 94% အရွယ်၊ စာကြောင်းအမြင့် 1.7 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div></div></div>
+  <div class="panel hide" data-panel="components"><div class="stage s-bordered">
 <div class="ui-row"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn outline">Outline</button><button class="btn ghost">Ghost</button><button class="btn destructive">Delete</button><button class="btn primary sm">Small</button></div>
 <div class="ui-cols">
   <div class="card">
@@ -179,8 +234,8 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
     <div class="line"><span>SMS reminders</span><i class="switch"></i></div>
     <div class="ui-row"><span class="badge">Confirmed</span><span class="badge soft">Pending</span><span class="badge danger">Cancelled</span></div>
   </div>
-</div>
-    <h4>Showcase</h4>
+</div></div></div>
+  <div class="panel hide" data-panel="screens"><div class="stage s-bordered">
 <div class="screen">
   <div class="nav"><b class="logo">● Brand</b><span>Menu</span><span>About</span><span>Contact</span><button class="btn primary sm">Book a table</button></div>
   <div class="hero">
@@ -211,12 +266,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
       <div class="ui-row" style="justify-content:space-between;margin-top:16px"><button class="btn ghost">Back</button><button class="btn primary">Continue</button></div></div>
     <div class="card summary"><small class="muted">Your booking</small><div class="big sm">Fri 18 Dec · 19:00</div><p class="muted">2 guests · Window table</p><p class="mm">အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်</p></div>
   </div>
-</div>
-  </div>
-  <h4>Palette</h4><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#ffffff"></span><b>background</b><code>#ffffff</code></div><div class="sw"><span style="background:#0f172a"></span><b>foreground</b><code>#0f172a</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#0f172a"></span><b>card-foreground</b><code>#0f172a</code></div><div class="sw"><span style="background:#2563eb"></span><b>primary</b><code>#2563eb</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#f1f5f9"></span><b>secondary</b><code>#f1f5f9</code></div><div class="sw"><span style="background:#0f172a"></span><b>secondary-foreground</b><code>#0f172a</code></div><div class="sw"><span style="background:#f1f5f9"></span><b>muted</b><code>#f1f5f9</code></div><div class="sw"><span style="background:#475569"></span><b>muted-foreground</b><code>#475569</code></div><div class="sw"><span style="background:#eff6ff"></span><b>accent</b><code>#eff6ff</code></div><div class="sw"><span style="background:#1e3a8a"></span><b>accent-foreground</b><code>#1e3a8a</code></div><div class="sw"><span style="background:#dc2626"></span><b>destructive</b><code>#dc2626</code></div><div class="sw"><span style="background:#e2e8f0"></span><b>border</b><code>#e2e8f0</code></div><div class="sw"><span style="background:#cbd5e1"></span><b>input</b><code>#cbd5e1</code></div><div class="sw"><span style="background:#2563eb"></span><b>ring</b><code>#2563eb</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#0b1120"></span><b>background</b><code>#0b1120</code></div><div class="sw"><span style="background:#f1f5f9"></span><b>foreground</b><code>#f1f5f9</code></div><div class="sw"><span style="background:#111827"></span><b>card</b><code>#111827</code></div><div class="sw"><span style="background:#f1f5f9"></span><b>card-foreground</b><code>#f1f5f9</code></div><div class="sw"><span style="background:#60a5fa"></span><b>primary</b><code>#60a5fa</code></div><div class="sw"><span style="background:#0b1120"></span><b>primary-foreground</b><code>#0b1120</code></div><div class="sw"><span style="background:#1e293b"></span><b>secondary</b><code>#1e293b</code></div><div class="sw"><span style="background:#f1f5f9"></span><b>secondary-foreground</b><code>#f1f5f9</code></div><div class="sw"><span style="background:#1e293b"></span><b>muted</b><code>#1e293b</code></div><div class="sw"><span style="background:#94a3b8"></span><b>muted-foreground</b><code>#94a3b8</code></div><div class="sw"><span style="background:#172554"></span><b>accent</b><code>#172554</code></div><div class="sw"><span style="background:#dbeafe"></span><b>accent-foreground</b><code>#dbeafe</code></div><div class="sw"><span style="background:#f87171"></span><b>destructive</b><code>#f87171</code></div><div class="sw"><span style="background:#1e293b"></span><b>border</b><code>#1e293b</code></div><div class="sw"><span style="background:#334155"></span><b>input</b><code>#334155</code></div><div class="sw"><span style="background:#60a5fa"></span><b>ring</b><code>#60a5fa</code></div></div></div></div>
-  <h4>Use it</h4>
-  <div class="use"><p>Tell your agent: <code>Use the design-system skill with the clean-saas preset.</code></p>
-  <details><summary>CSS tokens</summary><pre>:root {
+</div></div></div>
+  <div class="panel hide" data-panel="colors"><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#ffffff"></span><b>background</b><code>#ffffff</code></div><div class="sw"><span style="background:#0f172a"></span><b>foreground</b><code>#0f172a</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#0f172a"></span><b>card-foreground</b><code>#0f172a</code></div><div class="sw"><span style="background:#2563eb"></span><b>primary</b><code>#2563eb</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#f1f5f9"></span><b>secondary</b><code>#f1f5f9</code></div><div class="sw"><span style="background:#0f172a"></span><b>secondary-foreground</b><code>#0f172a</code></div><div class="sw"><span style="background:#f1f5f9"></span><b>muted</b><code>#f1f5f9</code></div><div class="sw"><span style="background:#475569"></span><b>muted-foreground</b><code>#475569</code></div><div class="sw"><span style="background:#eff6ff"></span><b>accent</b><code>#eff6ff</code></div><div class="sw"><span style="background:#1e3a8a"></span><b>accent-foreground</b><code>#1e3a8a</code></div><div class="sw"><span style="background:#dc2626"></span><b>destructive</b><code>#dc2626</code></div><div class="sw"><span style="background:#e2e8f0"></span><b>border</b><code>#e2e8f0</code></div><div class="sw"><span style="background:#cbd5e1"></span><b>input</b><code>#cbd5e1</code></div><div class="sw"><span style="background:#2563eb"></span><b>ring</b><code>#2563eb</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#0b1120"></span><b>background</b><code>#0b1120</code></div><div class="sw"><span style="background:#f1f5f9"></span><b>foreground</b><code>#f1f5f9</code></div><div class="sw"><span style="background:#111827"></span><b>card</b><code>#111827</code></div><div class="sw"><span style="background:#f1f5f9"></span><b>card-foreground</b><code>#f1f5f9</code></div><div class="sw"><span style="background:#60a5fa"></span><b>primary</b><code>#60a5fa</code></div><div class="sw"><span style="background:#0b1120"></span><b>primary-foreground</b><code>#0b1120</code></div><div class="sw"><span style="background:#1e293b"></span><b>secondary</b><code>#1e293b</code></div><div class="sw"><span style="background:#f1f5f9"></span><b>secondary-foreground</b><code>#f1f5f9</code></div><div class="sw"><span style="background:#1e293b"></span><b>muted</b><code>#1e293b</code></div><div class="sw"><span style="background:#94a3b8"></span><b>muted-foreground</b><code>#94a3b8</code></div><div class="sw"><span style="background:#172554"></span><b>accent</b><code>#172554</code></div><div class="sw"><span style="background:#dbeafe"></span><b>accent-foreground</b><code>#dbeafe</code></div><div class="sw"><span style="background:#f87171"></span><b>destructive</b><code>#f87171</code></div><div class="sw"><span style="background:#1e293b"></span><b>border</b><code>#1e293b</code></div><div class="sw"><span style="background:#334155"></span><b>input</b><code>#334155</code></div><div class="sw"><span style="background:#60a5fa"></span><b>ring</b><code>#60a5fa</code></div></div></div></div></div>
+  <div class="panel hide" data-panel="code"><div class="use"><p>Tell your agent: <code>Use the design-system skill with the clean-saas preset.</code></p><pre>:root {
   --radius: 0.5rem;
   --background: #ffffff;
   --foreground: #0f172a;
@@ -252,19 +304,23 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
   --border: #1e293b;
   --input: #334155;
   --ring: #60a5fa;
-}</pre></details></div>
+}</pre></div></div>
+  <nav class="pager"><a href="#myanmar-heritage">← Myanmar Heritage</a><a href="#warm-friendly">Warm & Friendly →</a></nav>
 </section>
-<section class="detail t-warm-friendly" id="warm-friendly" data-search="warm &amp; friendly warm-friendly consumer apps, food, education, community, small local businesses warm friendly soft rounded welcoming playful">
+<section class="view detail t-warm-friendly hide" id="warm-friendly">
   <div class="dhead">
-    <div><a class="back" href="#top">← All presets</a><h2>Warm & Friendly <code>warm-friendly</code></h2><p>Warm cream canvas with white cards that float on soft, wide shadows. Burnt-orange actions, generous 16px corners and pill-shaped buttons. Rounded Nunito headings over DM Sans body text.</p>
-    <div class="chips"><span>warm</span><span>friendly</span><span>soft</span><span>rounded</span><span>welcoming</span><span>playful</span></div>
-    <p class="meta"><b>Use for:</b> consumer apps, food, education, community, small local businesses<br><b>Avoid for:</b> finance, legal, enterprise tools<br><b>Fonts:</b> Nunito + DM Sans · <b>Myanmar:</b> Padauk · <b>Radius:</b> 1rem · <b>Buttons:</b> pill · <b>Cards:</b> soft-shadow · <b>Density:</b> airy</p></div>
+    <div><p class="crumb"><a href="#all">Presets</a> / Warm & Friendly</p><h2>Warm & Friendly <code>warm-friendly</code></h2><p>Warm cream canvas with white cards that float on soft, wide shadows. Burnt-orange actions, generous 16px corners and pill-shaped buttons. Rounded Nunito headings over DM Sans body text.</p>
+    <div class="chips"><span>warm</span><span>friendly</span><span>soft</span><span>rounded</span><span>welcoming</span><span>playful</span></div></div>
     <div class="modes"><button data-mode="light" class="on">Light</button><button data-mode="dark">Dark</button></div>
   </div>
-  <div class="stage s-soft-shadow">
-    <h4>Typography</h4>
-    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
-    <h4>Components</h4>
+  <dl class="facts">
+    <div><dt>Use for</dt><dd>consumer apps, food, education, community, small local businesses</dd></div><div><dt>Avoid for</dt><dd>finance, legal, enterprise tools</dd></div>
+    <div><dt>Fonts</dt><dd>Nunito + DM Sans</dd></div><div><dt>Myanmar</dt><dd>Padauk</dd></div>
+    <div><dt>Shape</dt><dd>radius 1rem · pill buttons · soft-shadow cards</dd></div><div><dt>Density</dt><dd>airy</dd></div>
+  </dl>
+  <div class="dtabs" role="tablist"><button role="tab" data-tab="type" class="on">Typography</button><button role="tab" data-tab="components">Components</button><button role="tab" data-tab="screens">Screens</button><button role="tab" data-tab="colors">Colors</button><button role="tab" data-tab="code">Use it</button></div>
+  <div class="panel" data-panel="type"><div class="stage s-soft-shadow"><div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — 94% အရွယ်၊ စာကြောင်းအမြင့် 1.7 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div></div></div>
+  <div class="panel hide" data-panel="components"><div class="stage s-soft-shadow">
 <div class="ui-row"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn outline">Outline</button><button class="btn ghost">Ghost</button><button class="btn destructive">Delete</button><button class="btn primary sm">Small</button></div>
 <div class="ui-cols">
   <div class="card">
@@ -278,8 +334,8 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
     <div class="line"><span>SMS reminders</span><i class="switch"></i></div>
     <div class="ui-row"><span class="badge">Confirmed</span><span class="badge soft">Pending</span><span class="badge danger">Cancelled</span></div>
   </div>
-</div>
-    <h4>Showcase</h4>
+</div></div></div>
+  <div class="panel hide" data-panel="screens"><div class="stage s-soft-shadow">
 <div class="screen">
   <div class="nav"><b class="logo">● Brand</b><span>Menu</span><span>About</span><span>Contact</span><button class="btn primary sm">Book a table</button></div>
   <div class="hero">
@@ -310,12 +366,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
       <div class="ui-row" style="justify-content:space-between;margin-top:16px"><button class="btn ghost">Back</button><button class="btn primary">Continue</button></div></div>
     <div class="card summary"><small class="muted">Your booking</small><div class="big sm">Fri 18 Dec · 19:00</div><p class="muted">2 guests · Window table</p><p class="mm">အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်</p></div>
   </div>
-</div>
-  </div>
-  <h4>Palette</h4><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#fffaf3"></span><b>background</b><code>#fffaf3</code></div><div class="sw"><span style="background:#2b1d12"></span><b>foreground</b><code>#2b1d12</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#2b1d12"></span><b>card-foreground</b><code>#2b1d12</code></div><div class="sw"><span style="background:#c2410c"></span><b>primary</b><code>#c2410c</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#fdeedc"></span><b>secondary</b><code>#fdeedc</code></div><div class="sw"><span style="background:#2b1d12"></span><b>secondary-foreground</b><code>#2b1d12</code></div><div class="sw"><span style="background:#f6ece0"></span><b>muted</b><code>#f6ece0</code></div><div class="sw"><span style="background:#6b5442"></span><b>muted-foreground</b><code>#6b5442</code></div><div class="sw"><span style="background:#ffedd5"></span><b>accent</b><code>#ffedd5</code></div><div class="sw"><span style="background:#7c2d12"></span><b>accent-foreground</b><code>#7c2d12</code></div><div class="sw"><span style="background:#b91c1c"></span><b>destructive</b><code>#b91c1c</code></div><div class="sw"><span style="background:#eadccb"></span><b>border</b><code>#eadccb</code></div><div class="sw"><span style="background:#d9c4ac"></span><b>input</b><code>#d9c4ac</code></div><div class="sw"><span style="background:#c2410c"></span><b>ring</b><code>#c2410c</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#1c140d"></span><b>background</b><code>#1c140d</code></div><div class="sw"><span style="background:#fbefe2"></span><b>foreground</b><code>#fbefe2</code></div><div class="sw"><span style="background:#261b12"></span><b>card</b><code>#261b12</code></div><div class="sw"><span style="background:#fbefe2"></span><b>card-foreground</b><code>#fbefe2</code></div><div class="sw"><span style="background:#fb923c"></span><b>primary</b><code>#fb923c</code></div><div class="sw"><span style="background:#1c140d"></span><b>primary-foreground</b><code>#1c140d</code></div><div class="sw"><span style="background:#33251a"></span><b>secondary</b><code>#33251a</code></div><div class="sw"><span style="background:#fbefe2"></span><b>secondary-foreground</b><code>#fbefe2</code></div><div class="sw"><span style="background:#33251a"></span><b>muted</b><code>#33251a</code></div><div class="sw"><span style="background:#c9b29b"></span><b>muted-foreground</b><code>#c9b29b</code></div><div class="sw"><span style="background:#3d2a1a"></span><b>accent</b><code>#3d2a1a</code></div><div class="sw"><span style="background:#fed7aa"></span><b>accent-foreground</b><code>#fed7aa</code></div><div class="sw"><span style="background:#f87171"></span><b>destructive</b><code>#f87171</code></div><div class="sw"><span style="background:#3d2d20"></span><b>border</b><code>#3d2d20</code></div><div class="sw"><span style="background:#57412e"></span><b>input</b><code>#57412e</code></div><div class="sw"><span style="background:#fb923c"></span><b>ring</b><code>#fb923c</code></div></div></div></div>
-  <h4>Use it</h4>
-  <div class="use"><p>Tell your agent: <code>Use the design-system skill with the warm-friendly preset.</code></p>
-  <details><summary>CSS tokens</summary><pre>:root {
+</div></div></div>
+  <div class="panel hide" data-panel="colors"><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#fffaf3"></span><b>background</b><code>#fffaf3</code></div><div class="sw"><span style="background:#2b1d12"></span><b>foreground</b><code>#2b1d12</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#2b1d12"></span><b>card-foreground</b><code>#2b1d12</code></div><div class="sw"><span style="background:#c2410c"></span><b>primary</b><code>#c2410c</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#fdeedc"></span><b>secondary</b><code>#fdeedc</code></div><div class="sw"><span style="background:#2b1d12"></span><b>secondary-foreground</b><code>#2b1d12</code></div><div class="sw"><span style="background:#f6ece0"></span><b>muted</b><code>#f6ece0</code></div><div class="sw"><span style="background:#6b5442"></span><b>muted-foreground</b><code>#6b5442</code></div><div class="sw"><span style="background:#ffedd5"></span><b>accent</b><code>#ffedd5</code></div><div class="sw"><span style="background:#7c2d12"></span><b>accent-foreground</b><code>#7c2d12</code></div><div class="sw"><span style="background:#b91c1c"></span><b>destructive</b><code>#b91c1c</code></div><div class="sw"><span style="background:#eadccb"></span><b>border</b><code>#eadccb</code></div><div class="sw"><span style="background:#d9c4ac"></span><b>input</b><code>#d9c4ac</code></div><div class="sw"><span style="background:#c2410c"></span><b>ring</b><code>#c2410c</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#1c140d"></span><b>background</b><code>#1c140d</code></div><div class="sw"><span style="background:#fbefe2"></span><b>foreground</b><code>#fbefe2</code></div><div class="sw"><span style="background:#261b12"></span><b>card</b><code>#261b12</code></div><div class="sw"><span style="background:#fbefe2"></span><b>card-foreground</b><code>#fbefe2</code></div><div class="sw"><span style="background:#fb923c"></span><b>primary</b><code>#fb923c</code></div><div class="sw"><span style="background:#1c140d"></span><b>primary-foreground</b><code>#1c140d</code></div><div class="sw"><span style="background:#33251a"></span><b>secondary</b><code>#33251a</code></div><div class="sw"><span style="background:#fbefe2"></span><b>secondary-foreground</b><code>#fbefe2</code></div><div class="sw"><span style="background:#33251a"></span><b>muted</b><code>#33251a</code></div><div class="sw"><span style="background:#c9b29b"></span><b>muted-foreground</b><code>#c9b29b</code></div><div class="sw"><span style="background:#3d2a1a"></span><b>accent</b><code>#3d2a1a</code></div><div class="sw"><span style="background:#fed7aa"></span><b>accent-foreground</b><code>#fed7aa</code></div><div class="sw"><span style="background:#f87171"></span><b>destructive</b><code>#f87171</code></div><div class="sw"><span style="background:#3d2d20"></span><b>border</b><code>#3d2d20</code></div><div class="sw"><span style="background:#57412e"></span><b>input</b><code>#57412e</code></div><div class="sw"><span style="background:#fb923c"></span><b>ring</b><code>#fb923c</code></div></div></div></div></div>
+  <div class="panel hide" data-panel="code"><div class="use"><p>Tell your agent: <code>Use the design-system skill with the warm-friendly preset.</code></p><pre>:root {
   --radius: 1rem;
   --background: #fffaf3;
   --foreground: #2b1d12;
@@ -351,19 +404,23 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
   --border: #3d2d20;
   --input: #57412e;
   --ring: #fb923c;
-}</pre></details></div>
+}</pre></div></div>
+  <nav class="pager"><a href="#clean-saas">← Clean SaaS</a><a href="#trust-finance">Trust & Finance →</a></nav>
 </section>
-<section class="detail t-trust-finance" id="trust-finance" data-search="trust &amp; finance trust-finance finance, banking, insurance, legal, healthcare, government serious precise stable corporate calm flat">
+<section class="view detail t-trust-finance hide" id="trust-finance">
   <div class="dhead">
-    <div><a class="back" href="#top">← All presets</a><h2>Trust & Finance <code>trust-finance</code></h2><p>Crisp white surfaces with hairline blue-grey borders and no decoration. Deep navy carries actions and links, small 6px corners, flat cards, Public Sans with tabular figures for numbers.</p>
-    <div class="chips"><span>serious</span><span>precise</span><span>stable</span><span>corporate</span><span>calm</span><span>flat</span></div>
-    <p class="meta"><b>Use for:</b> finance, banking, insurance, legal, healthcare, government<br><b>Avoid for:</b> playful or youth products<br><b>Fonts:</b> Public Sans · <b>Myanmar:</b> Noto Sans Myanmar · <b>Radius:</b> 0.375rem · <b>Buttons:</b> rounded · <b>Cards:</b> bordered · <b>Density:</b> balanced</p></div>
+    <div><p class="crumb"><a href="#all">Presets</a> / Trust & Finance</p><h2>Trust & Finance <code>trust-finance</code></h2><p>Crisp white surfaces with hairline blue-grey borders and no decoration. Deep navy carries actions and links, small 6px corners, flat cards, Public Sans with tabular figures for numbers.</p>
+    <div class="chips"><span>serious</span><span>precise</span><span>stable</span><span>corporate</span><span>calm</span><span>flat</span></div></div>
     <div class="modes"><button data-mode="light" class="on">Light</button><button data-mode="dark">Dark</button></div>
   </div>
-  <div class="stage s-bordered">
-    <h4>Typography</h4>
-    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
-    <h4>Components</h4>
+  <dl class="facts">
+    <div><dt>Use for</dt><dd>finance, banking, insurance, legal, healthcare, government</dd></div><div><dt>Avoid for</dt><dd>playful or youth products</dd></div>
+    <div><dt>Fonts</dt><dd>Public Sans</dd></div><div><dt>Myanmar</dt><dd>Noto Sans Myanmar</dd></div>
+    <div><dt>Shape</dt><dd>radius 0.375rem · rounded buttons · bordered cards</dd></div><div><dt>Density</dt><dd>balanced</dd></div>
+  </dl>
+  <div class="dtabs" role="tablist"><button role="tab" data-tab="type" class="on">Typography</button><button role="tab" data-tab="components">Components</button><button role="tab" data-tab="screens">Screens</button><button role="tab" data-tab="colors">Colors</button><button role="tab" data-tab="code">Use it</button></div>
+  <div class="panel" data-panel="type"><div class="stage s-bordered"><div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — 94% အရွယ်၊ စာကြောင်းအမြင့် 1.7 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div></div></div>
+  <div class="panel hide" data-panel="components"><div class="stage s-bordered">
 <div class="ui-row"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn outline">Outline</button><button class="btn ghost">Ghost</button><button class="btn destructive">Delete</button><button class="btn primary sm">Small</button></div>
 <div class="ui-cols">
   <div class="card">
@@ -377,8 +434,8 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
     <div class="line"><span>SMS reminders</span><i class="switch"></i></div>
     <div class="ui-row"><span class="badge">Confirmed</span><span class="badge soft">Pending</span><span class="badge danger">Cancelled</span></div>
   </div>
-</div>
-    <h4>Showcase</h4>
+</div></div></div>
+  <div class="panel hide" data-panel="screens"><div class="stage s-bordered">
 <div class="screen">
   <div class="nav"><b class="logo">● Brand</b><span>Menu</span><span>About</span><span>Contact</span><button class="btn primary sm">Book a table</button></div>
   <div class="hero">
@@ -409,12 +466,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
       <div class="ui-row" style="justify-content:space-between;margin-top:16px"><button class="btn ghost">Back</button><button class="btn primary">Continue</button></div></div>
     <div class="card summary"><small class="muted">Your booking</small><div class="big sm">Fri 18 Dec · 19:00</div><p class="muted">2 guests · Window table</p><p class="mm">အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်</p></div>
   </div>
-</div>
-  </div>
-  <h4>Palette</h4><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#ffffff"></span><b>background</b><code>#ffffff</code></div><div class="sw"><span style="background:#0b1f33"></span><b>foreground</b><code>#0b1f33</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#0b1f33"></span><b>card-foreground</b><code>#0b1f33</code></div><div class="sw"><span style="background:#0f4c81"></span><b>primary</b><code>#0f4c81</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#eef3f8"></span><b>secondary</b><code>#eef3f8</code></div><div class="sw"><span style="background:#0b1f33"></span><b>secondary-foreground</b><code>#0b1f33</code></div><div class="sw"><span style="background:#f2f5f8"></span><b>muted</b><code>#f2f5f8</code></div><div class="sw"><span style="background:#4a5b6c"></span><b>muted-foreground</b><code>#4a5b6c</code></div><div class="sw"><span style="background:#e6f0f9"></span><b>accent</b><code>#e6f0f9</code></div><div class="sw"><span style="background:#0f4c81"></span><b>accent-foreground</b><code>#0f4c81</code></div><div class="sw"><span style="background:#b42318"></span><b>destructive</b><code>#b42318</code></div><div class="sw"><span style="background:#dbe3eb"></span><b>border</b><code>#dbe3eb</code></div><div class="sw"><span style="background:#c3ced9"></span><b>input</b><code>#c3ced9</code></div><div class="sw"><span style="background:#0f4c81"></span><b>ring</b><code>#0f4c81</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#07131f"></span><b>background</b><code>#07131f</code></div><div class="sw"><span style="background:#e8eef4"></span><b>foreground</b><code>#e8eef4</code></div><div class="sw"><span style="background:#0d1d2d"></span><b>card</b><code>#0d1d2d</code></div><div class="sw"><span style="background:#e8eef4"></span><b>card-foreground</b><code>#e8eef4</code></div><div class="sw"><span style="background:#6fb1e6"></span><b>primary</b><code>#6fb1e6</code></div><div class="sw"><span style="background:#07131f"></span><b>primary-foreground</b><code>#07131f</code></div><div class="sw"><span style="background:#142739"></span><b>secondary</b><code>#142739</code></div><div class="sw"><span style="background:#e8eef4"></span><b>secondary-foreground</b><code>#e8eef4</code></div><div class="sw"><span style="background:#142739"></span><b>muted</b><code>#142739</code></div><div class="sw"><span style="background:#9fb0c1"></span><b>muted-foreground</b><code>#9fb0c1</code></div><div class="sw"><span style="background:#163150"></span><b>accent</b><code>#163150</code></div><div class="sw"><span style="background:#cfe4f6"></span><b>accent-foreground</b><code>#cfe4f6</code></div><div class="sw"><span style="background:#f97066"></span><b>destructive</b><code>#f97066</code></div><div class="sw"><span style="background:#1b3047"></span><b>border</b><code>#1b3047</code></div><div class="sw"><span style="background:#2a4560"></span><b>input</b><code>#2a4560</code></div><div class="sw"><span style="background:#6fb1e6"></span><b>ring</b><code>#6fb1e6</code></div></div></div></div>
-  <h4>Use it</h4>
-  <div class="use"><p>Tell your agent: <code>Use the design-system skill with the trust-finance preset.</code></p>
-  <details><summary>CSS tokens</summary><pre>:root {
+</div></div></div>
+  <div class="panel hide" data-panel="colors"><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#ffffff"></span><b>background</b><code>#ffffff</code></div><div class="sw"><span style="background:#0b1f33"></span><b>foreground</b><code>#0b1f33</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#0b1f33"></span><b>card-foreground</b><code>#0b1f33</code></div><div class="sw"><span style="background:#0f4c81"></span><b>primary</b><code>#0f4c81</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#eef3f8"></span><b>secondary</b><code>#eef3f8</code></div><div class="sw"><span style="background:#0b1f33"></span><b>secondary-foreground</b><code>#0b1f33</code></div><div class="sw"><span style="background:#f2f5f8"></span><b>muted</b><code>#f2f5f8</code></div><div class="sw"><span style="background:#4a5b6c"></span><b>muted-foreground</b><code>#4a5b6c</code></div><div class="sw"><span style="background:#e6f0f9"></span><b>accent</b><code>#e6f0f9</code></div><div class="sw"><span style="background:#0f4c81"></span><b>accent-foreground</b><code>#0f4c81</code></div><div class="sw"><span style="background:#b42318"></span><b>destructive</b><code>#b42318</code></div><div class="sw"><span style="background:#dbe3eb"></span><b>border</b><code>#dbe3eb</code></div><div class="sw"><span style="background:#c3ced9"></span><b>input</b><code>#c3ced9</code></div><div class="sw"><span style="background:#0f4c81"></span><b>ring</b><code>#0f4c81</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#07131f"></span><b>background</b><code>#07131f</code></div><div class="sw"><span style="background:#e8eef4"></span><b>foreground</b><code>#e8eef4</code></div><div class="sw"><span style="background:#0d1d2d"></span><b>card</b><code>#0d1d2d</code></div><div class="sw"><span style="background:#e8eef4"></span><b>card-foreground</b><code>#e8eef4</code></div><div class="sw"><span style="background:#6fb1e6"></span><b>primary</b><code>#6fb1e6</code></div><div class="sw"><span style="background:#07131f"></span><b>primary-foreground</b><code>#07131f</code></div><div class="sw"><span style="background:#142739"></span><b>secondary</b><code>#142739</code></div><div class="sw"><span style="background:#e8eef4"></span><b>secondary-foreground</b><code>#e8eef4</code></div><div class="sw"><span style="background:#142739"></span><b>muted</b><code>#142739</code></div><div class="sw"><span style="background:#9fb0c1"></span><b>muted-foreground</b><code>#9fb0c1</code></div><div class="sw"><span style="background:#163150"></span><b>accent</b><code>#163150</code></div><div class="sw"><span style="background:#cfe4f6"></span><b>accent-foreground</b><code>#cfe4f6</code></div><div class="sw"><span style="background:#f97066"></span><b>destructive</b><code>#f97066</code></div><div class="sw"><span style="background:#1b3047"></span><b>border</b><code>#1b3047</code></div><div class="sw"><span style="background:#2a4560"></span><b>input</b><code>#2a4560</code></div><div class="sw"><span style="background:#6fb1e6"></span><b>ring</b><code>#6fb1e6</code></div></div></div></div></div>
+  <div class="panel hide" data-panel="code"><div class="use"><p>Tell your agent: <code>Use the design-system skill with the trust-finance preset.</code></p><pre>:root {
   --radius: 0.375rem;
   --background: #ffffff;
   --foreground: #0b1f33;
@@ -450,19 +504,23 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
   --border: #1b3047;
   --input: #2a4560;
   --ring: #6fb1e6;
-}</pre></details></div>
+}</pre></div></div>
+  <nav class="pager"><a href="#warm-friendly">← Warm & Friendly</a><a href="#bold-startup">Bold Startup →</a></nav>
 </section>
-<section class="detail t-bold-startup" id="bold-startup" data-search="bold startup bold-startup marketing landing pages, launches, creative tools, ai products bold high-contrast energetic confident modern marketing">
+<section class="view detail t-bold-startup hide" id="bold-startup">
   <div class="dhead">
-    <div><a class="back" href="#top">← All presets</a><h2>Bold Startup <code>bold-startup</code></h2><p>High-contrast black and white with one electric violet. Large Bricolage Grotesque headlines over Onest body text, 12px corners, near-flat cards on a faint grey, and thick focus rings. Made for big hero sections.</p>
-    <div class="chips"><span>bold</span><span>high-contrast</span><span>energetic</span><span>confident</span><span>modern</span><span>marketing</span></div>
-    <p class="meta"><b>Use for:</b> marketing landing pages, launches, creative tools, AI products<br><b>Avoid for:</b> dense data screens, conservative audiences<br><b>Fonts:</b> Bricolage Grotesque + Onest · <b>Myanmar:</b> Noto Sans Myanmar · <b>Radius:</b> 0.75rem · <b>Buttons:</b> rounded · <b>Cards:</b> flat · <b>Density:</b> airy</p></div>
+    <div><p class="crumb"><a href="#all">Presets</a> / Bold Startup</p><h2>Bold Startup <code>bold-startup</code></h2><p>High-contrast black and white with one electric violet. Large Bricolage Grotesque headlines over Onest body text, 12px corners, near-flat cards on a faint grey, and thick focus rings. Made for big hero sections.</p>
+    <div class="chips"><span>bold</span><span>high-contrast</span><span>energetic</span><span>confident</span><span>modern</span><span>marketing</span></div></div>
     <div class="modes"><button data-mode="light" class="on">Light</button><button data-mode="dark">Dark</button></div>
   </div>
-  <div class="stage s-flat">
-    <h4>Typography</h4>
-    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
-    <h4>Components</h4>
+  <dl class="facts">
+    <div><dt>Use for</dt><dd>marketing landing pages, launches, creative tools, AI products</dd></div><div><dt>Avoid for</dt><dd>dense data screens, conservative audiences</dd></div>
+    <div><dt>Fonts</dt><dd>Bricolage Grotesque + Onest</dd></div><div><dt>Myanmar</dt><dd>Noto Sans Myanmar</dd></div>
+    <div><dt>Shape</dt><dd>radius 0.75rem · rounded buttons · flat cards</dd></div><div><dt>Density</dt><dd>airy</dd></div>
+  </dl>
+  <div class="dtabs" role="tablist"><button role="tab" data-tab="type" class="on">Typography</button><button role="tab" data-tab="components">Components</button><button role="tab" data-tab="screens">Screens</button><button role="tab" data-tab="colors">Colors</button><button role="tab" data-tab="code">Use it</button></div>
+  <div class="panel" data-panel="type"><div class="stage s-flat"><div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — 94% အရွယ်၊ စာကြောင်းအမြင့် 1.7 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div></div></div>
+  <div class="panel hide" data-panel="components"><div class="stage s-flat">
 <div class="ui-row"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn outline">Outline</button><button class="btn ghost">Ghost</button><button class="btn destructive">Delete</button><button class="btn primary sm">Small</button></div>
 <div class="ui-cols">
   <div class="card">
@@ -476,8 +534,8 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
     <div class="line"><span>SMS reminders</span><i class="switch"></i></div>
     <div class="ui-row"><span class="badge">Confirmed</span><span class="badge soft">Pending</span><span class="badge danger">Cancelled</span></div>
   </div>
-</div>
-    <h4>Showcase</h4>
+</div></div></div>
+  <div class="panel hide" data-panel="screens"><div class="stage s-flat">
 <div class="screen">
   <div class="nav"><b class="logo">● Brand</b><span>Menu</span><span>About</span><span>Contact</span><button class="btn primary sm">Book a table</button></div>
   <div class="hero">
@@ -508,12 +566,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
       <div class="ui-row" style="justify-content:space-between;margin-top:16px"><button class="btn ghost">Back</button><button class="btn primary">Continue</button></div></div>
     <div class="card summary"><small class="muted">Your booking</small><div class="big sm">Fri 18 Dec · 19:00</div><p class="muted">2 guests · Window table</p><p class="mm">အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်</p></div>
   </div>
-</div>
-  </div>
-  <h4>Palette</h4><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#ffffff"></span><b>background</b><code>#ffffff</code></div><div class="sw"><span style="background:#09090b"></span><b>foreground</b><code>#09090b</code></div><div class="sw"><span style="background:#fafafa"></span><b>card</b><code>#fafafa</code></div><div class="sw"><span style="background:#09090b"></span><b>card-foreground</b><code>#09090b</code></div><div class="sw"><span style="background:#6d28d9"></span><b>primary</b><code>#6d28d9</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#f4f4f5"></span><b>secondary</b><code>#f4f4f5</code></div><div class="sw"><span style="background:#09090b"></span><b>secondary-foreground</b><code>#09090b</code></div><div class="sw"><span style="background:#f4f4f5"></span><b>muted</b><code>#f4f4f5</code></div><div class="sw"><span style="background:#52525b"></span><b>muted-foreground</b><code>#52525b</code></div><div class="sw"><span style="background:#ede9fe"></span><b>accent</b><code>#ede9fe</code></div><div class="sw"><span style="background:#4c1d95"></span><b>accent-foreground</b><code>#4c1d95</code></div><div class="sw"><span style="background:#dc2626"></span><b>destructive</b><code>#dc2626</code></div><div class="sw"><span style="background:#e4e4e7"></span><b>border</b><code>#e4e4e7</code></div><div class="sw"><span style="background:#d4d4d8"></span><b>input</b><code>#d4d4d8</code></div><div class="sw"><span style="background:#6d28d9"></span><b>ring</b><code>#6d28d9</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#09090b"></span><b>background</b><code>#09090b</code></div><div class="sw"><span style="background:#fafafa"></span><b>foreground</b><code>#fafafa</code></div><div class="sw"><span style="background:#18181b"></span><b>card</b><code>#18181b</code></div><div class="sw"><span style="background:#fafafa"></span><b>card-foreground</b><code>#fafafa</code></div><div class="sw"><span style="background:#a78bfa"></span><b>primary</b><code>#a78bfa</code></div><div class="sw"><span style="background:#09090b"></span><b>primary-foreground</b><code>#09090b</code></div><div class="sw"><span style="background:#27272a"></span><b>secondary</b><code>#27272a</code></div><div class="sw"><span style="background:#fafafa"></span><b>secondary-foreground</b><code>#fafafa</code></div><div class="sw"><span style="background:#27272a"></span><b>muted</b><code>#27272a</code></div><div class="sw"><span style="background:#a1a1aa"></span><b>muted-foreground</b><code>#a1a1aa</code></div><div class="sw"><span style="background:#2e1065"></span><b>accent</b><code>#2e1065</code></div><div class="sw"><span style="background:#ddd6fe"></span><b>accent-foreground</b><code>#ddd6fe</code></div><div class="sw"><span style="background:#f87171"></span><b>destructive</b><code>#f87171</code></div><div class="sw"><span style="background:#27272a"></span><b>border</b><code>#27272a</code></div><div class="sw"><span style="background:#3f3f46"></span><b>input</b><code>#3f3f46</code></div><div class="sw"><span style="background:#a78bfa"></span><b>ring</b><code>#a78bfa</code></div></div></div></div>
-  <h4>Use it</h4>
-  <div class="use"><p>Tell your agent: <code>Use the design-system skill with the bold-startup preset.</code></p>
-  <details><summary>CSS tokens</summary><pre>:root {
+</div></div></div>
+  <div class="panel hide" data-panel="colors"><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#ffffff"></span><b>background</b><code>#ffffff</code></div><div class="sw"><span style="background:#09090b"></span><b>foreground</b><code>#09090b</code></div><div class="sw"><span style="background:#fafafa"></span><b>card</b><code>#fafafa</code></div><div class="sw"><span style="background:#09090b"></span><b>card-foreground</b><code>#09090b</code></div><div class="sw"><span style="background:#6d28d9"></span><b>primary</b><code>#6d28d9</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#f4f4f5"></span><b>secondary</b><code>#f4f4f5</code></div><div class="sw"><span style="background:#09090b"></span><b>secondary-foreground</b><code>#09090b</code></div><div class="sw"><span style="background:#f4f4f5"></span><b>muted</b><code>#f4f4f5</code></div><div class="sw"><span style="background:#52525b"></span><b>muted-foreground</b><code>#52525b</code></div><div class="sw"><span style="background:#ede9fe"></span><b>accent</b><code>#ede9fe</code></div><div class="sw"><span style="background:#4c1d95"></span><b>accent-foreground</b><code>#4c1d95</code></div><div class="sw"><span style="background:#dc2626"></span><b>destructive</b><code>#dc2626</code></div><div class="sw"><span style="background:#e4e4e7"></span><b>border</b><code>#e4e4e7</code></div><div class="sw"><span style="background:#d4d4d8"></span><b>input</b><code>#d4d4d8</code></div><div class="sw"><span style="background:#6d28d9"></span><b>ring</b><code>#6d28d9</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#09090b"></span><b>background</b><code>#09090b</code></div><div class="sw"><span style="background:#fafafa"></span><b>foreground</b><code>#fafafa</code></div><div class="sw"><span style="background:#18181b"></span><b>card</b><code>#18181b</code></div><div class="sw"><span style="background:#fafafa"></span><b>card-foreground</b><code>#fafafa</code></div><div class="sw"><span style="background:#a78bfa"></span><b>primary</b><code>#a78bfa</code></div><div class="sw"><span style="background:#09090b"></span><b>primary-foreground</b><code>#09090b</code></div><div class="sw"><span style="background:#27272a"></span><b>secondary</b><code>#27272a</code></div><div class="sw"><span style="background:#fafafa"></span><b>secondary-foreground</b><code>#fafafa</code></div><div class="sw"><span style="background:#27272a"></span><b>muted</b><code>#27272a</code></div><div class="sw"><span style="background:#a1a1aa"></span><b>muted-foreground</b><code>#a1a1aa</code></div><div class="sw"><span style="background:#2e1065"></span><b>accent</b><code>#2e1065</code></div><div class="sw"><span style="background:#ddd6fe"></span><b>accent-foreground</b><code>#ddd6fe</code></div><div class="sw"><span style="background:#f87171"></span><b>destructive</b><code>#f87171</code></div><div class="sw"><span style="background:#27272a"></span><b>border</b><code>#27272a</code></div><div class="sw"><span style="background:#3f3f46"></span><b>input</b><code>#3f3f46</code></div><div class="sw"><span style="background:#a78bfa"></span><b>ring</b><code>#a78bfa</code></div></div></div></div></div>
+  <div class="panel hide" data-panel="code"><div class="use"><p>Tell your agent: <code>Use the design-system skill with the bold-startup preset.</code></p><pre>:root {
   --radius: 0.75rem;
   --background: #ffffff;
   --foreground: #09090b;
@@ -549,19 +604,23 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
   --border: #27272a;
   --input: #3f3f46;
   --ring: #a78bfa;
-}</pre></details></div>
+}</pre></div></div>
+  <nav class="pager"><a href="#trust-finance">← Trust & Finance</a><a href="#editorial">Editorial →</a></nav>
 </section>
-<section class="detail t-editorial" id="editorial" data-search="editorial editorial blogs, magazines, portfolios, writers, architects, studios editorial elegant serif quiet content-first paper">
+<section class="view detail t-editorial hide" id="editorial">
   <div class="dhead">
-    <div><a class="back" href="#top">← All presets</a><h2>Editorial <code>editorial</code></h2><p>Off-white paper canvas, black ink actions and sharp 4px corners. Newsreader serif headlines over Schibsted Grotesk body, wide margins, thin rules instead of boxes, and a muted gold focus ring.</p>
-    <div class="chips"><span>editorial</span><span>elegant</span><span>serif</span><span>quiet</span><span>content-first</span><span>paper</span></div>
-    <p class="meta"><b>Use for:</b> blogs, magazines, portfolios, writers, architects, studios<br><b>Avoid for:</b> dashboards and form-heavy apps<br><b>Fonts:</b> Newsreader + Schibsted Grotesk · <b>Myanmar:</b> Noto Serif Myanmar + Noto Sans Myanmar · <b>Radius:</b> 0.25rem · <b>Buttons:</b> square · <b>Cards:</b> flat · <b>Density:</b> airy</p></div>
+    <div><p class="crumb"><a href="#all">Presets</a> / Editorial</p><h2>Editorial <code>editorial</code></h2><p>Off-white paper canvas, black ink actions and sharp 4px corners. Newsreader serif headlines over Schibsted Grotesk body, wide margins, thin rules instead of boxes, and a muted gold focus ring.</p>
+    <div class="chips"><span>editorial</span><span>elegant</span><span>serif</span><span>quiet</span><span>content-first</span><span>paper</span></div></div>
     <div class="modes"><button data-mode="light" class="on">Light</button><button data-mode="dark">Dark</button></div>
   </div>
-  <div class="stage s-flat">
-    <h4>Typography</h4>
-    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
-    <h4>Components</h4>
+  <dl class="facts">
+    <div><dt>Use for</dt><dd>blogs, magazines, portfolios, writers, architects, studios</dd></div><div><dt>Avoid for</dt><dd>dashboards and form-heavy apps</dd></div>
+    <div><dt>Fonts</dt><dd>Newsreader + Schibsted Grotesk</dd></div><div><dt>Myanmar</dt><dd>Noto Serif Myanmar + Noto Sans Myanmar</dd></div>
+    <div><dt>Shape</dt><dd>radius 0.25rem · square buttons · flat cards</dd></div><div><dt>Density</dt><dd>airy</dd></div>
+  </dl>
+  <div class="dtabs" role="tablist"><button role="tab" data-tab="type" class="on">Typography</button><button role="tab" data-tab="components">Components</button><button role="tab" data-tab="screens">Screens</button><button role="tab" data-tab="colors">Colors</button><button role="tab" data-tab="code">Use it</button></div>
+  <div class="panel" data-panel="type"><div class="stage s-flat"><div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — 94% အရွယ်၊ စာကြောင်းအမြင့် 1.7 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div></div></div>
+  <div class="panel hide" data-panel="components"><div class="stage s-flat">
 <div class="ui-row"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn outline">Outline</button><button class="btn ghost">Ghost</button><button class="btn destructive">Delete</button><button class="btn primary sm">Small</button></div>
 <div class="ui-cols">
   <div class="card">
@@ -575,8 +634,8 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
     <div class="line"><span>SMS reminders</span><i class="switch"></i></div>
     <div class="ui-row"><span class="badge">Confirmed</span><span class="badge soft">Pending</span><span class="badge danger">Cancelled</span></div>
   </div>
-</div>
-    <h4>Showcase</h4>
+</div></div></div>
+  <div class="panel hide" data-panel="screens"><div class="stage s-flat">
 <div class="screen">
   <div class="nav"><b class="logo">● Brand</b><span>Menu</span><span>About</span><span>Contact</span><button class="btn primary sm">Book a table</button></div>
   <div class="hero">
@@ -607,12 +666,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
       <div class="ui-row" style="justify-content:space-between;margin-top:16px"><button class="btn ghost">Back</button><button class="btn primary">Continue</button></div></div>
     <div class="card summary"><small class="muted">Your booking</small><div class="big sm">Fri 18 Dec · 19:00</div><p class="muted">2 guests · Window table</p><p class="mm">အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်</p></div>
   </div>
-</div>
-  </div>
-  <h4>Palette</h4><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#fbfaf7"></span><b>background</b><code>#fbfaf7</code></div><div class="sw"><span style="background:#1a1a1a"></span><b>foreground</b><code>#1a1a1a</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#1a1a1a"></span><b>card-foreground</b><code>#1a1a1a</code></div><div class="sw"><span style="background:#1a1a1a"></span><b>primary</b><code>#1a1a1a</code></div><div class="sw"><span style="background:#fbfaf7"></span><b>primary-foreground</b><code>#fbfaf7</code></div><div class="sw"><span style="background:#f0eee8"></span><b>secondary</b><code>#f0eee8</code></div><div class="sw"><span style="background:#1a1a1a"></span><b>secondary-foreground</b><code>#1a1a1a</code></div><div class="sw"><span style="background:#f0eee8"></span><b>muted</b><code>#f0eee8</code></div><div class="sw"><span style="background:#5c5a55"></span><b>muted-foreground</b><code>#5c5a55</code></div><div class="sw"><span style="background:#f3e9d8"></span><b>accent</b><code>#f3e9d8</code></div><div class="sw"><span style="background:#6b3e00"></span><b>accent-foreground</b><code>#6b3e00</code></div><div class="sw"><span style="background:#b3261e"></span><b>destructive</b><code>#b3261e</code></div><div class="sw"><span style="background:#e3e0d8"></span><b>border</b><code>#e3e0d8</code></div><div class="sw"><span style="background:#cfcac0"></span><b>input</b><code>#cfcac0</code></div><div class="sw"><span style="background:#8a5a00"></span><b>ring</b><code>#8a5a00</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#141413"></span><b>background</b><code>#141413</code></div><div class="sw"><span style="background:#ecebe7"></span><b>foreground</b><code>#ecebe7</code></div><div class="sw"><span style="background:#1c1c1a"></span><b>card</b><code>#1c1c1a</code></div><div class="sw"><span style="background:#ecebe7"></span><b>card-foreground</b><code>#ecebe7</code></div><div class="sw"><span style="background:#ecebe7"></span><b>primary</b><code>#ecebe7</code></div><div class="sw"><span style="background:#141413"></span><b>primary-foreground</b><code>#141413</code></div><div class="sw"><span style="background:#262624"></span><b>secondary</b><code>#262624</code></div><div class="sw"><span style="background:#ecebe7"></span><b>secondary-foreground</b><code>#ecebe7</code></div><div class="sw"><span style="background:#262624"></span><b>muted</b><code>#262624</code></div><div class="sw"><span style="background:#a6a39b"></span><b>muted-foreground</b><code>#a6a39b</code></div><div class="sw"><span style="background:#2f2a20"></span><b>accent</b><code>#2f2a20</code></div><div class="sw"><span style="background:#f0d9a8"></span><b>accent-foreground</b><code>#f0d9a8</code></div><div class="sw"><span style="background:#f2766b"></span><b>destructive</b><code>#f2766b</code></div><div class="sw"><span style="background:#2c2c29"></span><b>border</b><code>#2c2c29</code></div><div class="sw"><span style="background:#3d3d39"></span><b>input</b><code>#3d3d39</code></div><div class="sw"><span style="background:#d4a64a"></span><b>ring</b><code>#d4a64a</code></div></div></div></div>
-  <h4>Use it</h4>
-  <div class="use"><p>Tell your agent: <code>Use the design-system skill with the editorial preset.</code></p>
-  <details><summary>CSS tokens</summary><pre>:root {
+</div></div></div>
+  <div class="panel hide" data-panel="colors"><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#fbfaf7"></span><b>background</b><code>#fbfaf7</code></div><div class="sw"><span style="background:#1a1a1a"></span><b>foreground</b><code>#1a1a1a</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#1a1a1a"></span><b>card-foreground</b><code>#1a1a1a</code></div><div class="sw"><span style="background:#1a1a1a"></span><b>primary</b><code>#1a1a1a</code></div><div class="sw"><span style="background:#fbfaf7"></span><b>primary-foreground</b><code>#fbfaf7</code></div><div class="sw"><span style="background:#f0eee8"></span><b>secondary</b><code>#f0eee8</code></div><div class="sw"><span style="background:#1a1a1a"></span><b>secondary-foreground</b><code>#1a1a1a</code></div><div class="sw"><span style="background:#f0eee8"></span><b>muted</b><code>#f0eee8</code></div><div class="sw"><span style="background:#5c5a55"></span><b>muted-foreground</b><code>#5c5a55</code></div><div class="sw"><span style="background:#f3e9d8"></span><b>accent</b><code>#f3e9d8</code></div><div class="sw"><span style="background:#6b3e00"></span><b>accent-foreground</b><code>#6b3e00</code></div><div class="sw"><span style="background:#b3261e"></span><b>destructive</b><code>#b3261e</code></div><div class="sw"><span style="background:#e3e0d8"></span><b>border</b><code>#e3e0d8</code></div><div class="sw"><span style="background:#cfcac0"></span><b>input</b><code>#cfcac0</code></div><div class="sw"><span style="background:#8a5a00"></span><b>ring</b><code>#8a5a00</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#141413"></span><b>background</b><code>#141413</code></div><div class="sw"><span style="background:#ecebe7"></span><b>foreground</b><code>#ecebe7</code></div><div class="sw"><span style="background:#1c1c1a"></span><b>card</b><code>#1c1c1a</code></div><div class="sw"><span style="background:#ecebe7"></span><b>card-foreground</b><code>#ecebe7</code></div><div class="sw"><span style="background:#ecebe7"></span><b>primary</b><code>#ecebe7</code></div><div class="sw"><span style="background:#141413"></span><b>primary-foreground</b><code>#141413</code></div><div class="sw"><span style="background:#262624"></span><b>secondary</b><code>#262624</code></div><div class="sw"><span style="background:#ecebe7"></span><b>secondary-foreground</b><code>#ecebe7</code></div><div class="sw"><span style="background:#262624"></span><b>muted</b><code>#262624</code></div><div class="sw"><span style="background:#a6a39b"></span><b>muted-foreground</b><code>#a6a39b</code></div><div class="sw"><span style="background:#2f2a20"></span><b>accent</b><code>#2f2a20</code></div><div class="sw"><span style="background:#f0d9a8"></span><b>accent-foreground</b><code>#f0d9a8</code></div><div class="sw"><span style="background:#f2766b"></span><b>destructive</b><code>#f2766b</code></div><div class="sw"><span style="background:#2c2c29"></span><b>border</b><code>#2c2c29</code></div><div class="sw"><span style="background:#3d3d39"></span><b>input</b><code>#3d3d39</code></div><div class="sw"><span style="background:#d4a64a"></span><b>ring</b><code>#d4a64a</code></div></div></div></div></div>
+  <div class="panel hide" data-panel="code"><div class="use"><p>Tell your agent: <code>Use the design-system skill with the editorial preset.</code></p><pre>:root {
   --radius: 0.25rem;
   --background: #fbfaf7;
   --foreground: #1a1a1a;
@@ -648,19 +704,23 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
   --border: #2c2c29;
   --input: #3d3d39;
   --ring: #d4a64a;
-}</pre></details></div>
+}</pre></div></div>
+  <nav class="pager"><a href="#bold-startup">← Bold Startup</a><a href="#calm-wellness">Calm Wellness →</a></nav>
 </section>
-<section class="detail t-calm-wellness" id="calm-wellness" data-search="calm wellness calm-wellness clinics, wellness, yoga, spa, booking apps, non-profits calm soft natural green restful caring">
+<section class="view detail t-calm-wellness hide" id="calm-wellness">
   <div class="dhead">
-    <div><a class="back" href="#top">← All presets</a><h2>Calm Wellness <code>calm-wellness</code></h2><p>Pale sage canvas, white cards on very soft shadows and large 20px corners. Forest green actions in pill buttons, Manrope throughout, lots of breathing room.</p>
-    <div class="chips"><span>calm</span><span>soft</span><span>natural</span><span>green</span><span>restful</span><span>caring</span></div>
-    <p class="meta"><b>Use for:</b> clinics, wellness, yoga, spa, booking apps, non-profits<br><b>Avoid for:</b> products that must feel fast or technical<br><b>Fonts:</b> Manrope · <b>Myanmar:</b> Noto Sans Myanmar · <b>Radius:</b> 1.25rem · <b>Buttons:</b> pill · <b>Cards:</b> soft-shadow · <b>Density:</b> airy</p></div>
+    <div><p class="crumb"><a href="#all">Presets</a> / Calm Wellness</p><h2>Calm Wellness <code>calm-wellness</code></h2><p>Pale sage canvas, white cards on very soft shadows and large 20px corners. Forest green actions in pill buttons, Manrope throughout, lots of breathing room.</p>
+    <div class="chips"><span>calm</span><span>soft</span><span>natural</span><span>green</span><span>restful</span><span>caring</span></div></div>
     <div class="modes"><button data-mode="light" class="on">Light</button><button data-mode="dark">Dark</button></div>
   </div>
-  <div class="stage s-soft-shadow">
-    <h4>Typography</h4>
-    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
-    <h4>Components</h4>
+  <dl class="facts">
+    <div><dt>Use for</dt><dd>clinics, wellness, yoga, spa, booking apps, non-profits</dd></div><div><dt>Avoid for</dt><dd>products that must feel fast or technical</dd></div>
+    <div><dt>Fonts</dt><dd>Manrope</dd></div><div><dt>Myanmar</dt><dd>Noto Sans Myanmar</dd></div>
+    <div><dt>Shape</dt><dd>radius 1.25rem · pill buttons · soft-shadow cards</dd></div><div><dt>Density</dt><dd>airy</dd></div>
+  </dl>
+  <div class="dtabs" role="tablist"><button role="tab" data-tab="type" class="on">Typography</button><button role="tab" data-tab="components">Components</button><button role="tab" data-tab="screens">Screens</button><button role="tab" data-tab="colors">Colors</button><button role="tab" data-tab="code">Use it</button></div>
+  <div class="panel" data-panel="type"><div class="stage s-soft-shadow"><div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — 94% အရွယ်၊ စာကြောင်းအမြင့် 1.7 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div></div></div>
+  <div class="panel hide" data-panel="components"><div class="stage s-soft-shadow">
 <div class="ui-row"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn outline">Outline</button><button class="btn ghost">Ghost</button><button class="btn destructive">Delete</button><button class="btn primary sm">Small</button></div>
 <div class="ui-cols">
   <div class="card">
@@ -674,8 +734,8 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
     <div class="line"><span>SMS reminders</span><i class="switch"></i></div>
     <div class="ui-row"><span class="badge">Confirmed</span><span class="badge soft">Pending</span><span class="badge danger">Cancelled</span></div>
   </div>
-</div>
-    <h4>Showcase</h4>
+</div></div></div>
+  <div class="panel hide" data-panel="screens"><div class="stage s-soft-shadow">
 <div class="screen">
   <div class="nav"><b class="logo">● Brand</b><span>Menu</span><span>About</span><span>Contact</span><button class="btn primary sm">Book a table</button></div>
   <div class="hero">
@@ -706,12 +766,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
       <div class="ui-row" style="justify-content:space-between;margin-top:16px"><button class="btn ghost">Back</button><button class="btn primary">Continue</button></div></div>
     <div class="card summary"><small class="muted">Your booking</small><div class="big sm">Fri 18 Dec · 19:00</div><p class="muted">2 guests · Window table</p><p class="mm">အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်</p></div>
   </div>
-</div>
-  </div>
-  <h4>Palette</h4><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#f7faf7"></span><b>background</b><code>#f7faf7</code></div><div class="sw"><span style="background:#17261c"></span><b>foreground</b><code>#17261c</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#17261c"></span><b>card-foreground</b><code>#17261c</code></div><div class="sw"><span style="background:#2f6b4f"></span><b>primary</b><code>#2f6b4f</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#e8f0ea"></span><b>secondary</b><code>#e8f0ea</code></div><div class="sw"><span style="background:#17261c"></span><b>secondary-foreground</b><code>#17261c</code></div><div class="sw"><span style="background:#edf3ee"></span><b>muted</b><code>#edf3ee</code></div><div class="sw"><span style="background:#52645a"></span><b>muted-foreground</b><code>#52645a</code></div><div class="sw"><span style="background:#e1efe6"></span><b>accent</b><code>#e1efe6</code></div><div class="sw"><span style="background:#1f4d37"></span><b>accent-foreground</b><code>#1f4d37</code></div><div class="sw"><span style="background:#b42318"></span><b>destructive</b><code>#b42318</code></div><div class="sw"><span style="background:#d7e3da"></span><b>border</b><code>#d7e3da</code></div><div class="sw"><span style="background:#bccdc1"></span><b>input</b><code>#bccdc1</code></div><div class="sw"><span style="background:#2f6b4f"></span><b>ring</b><code>#2f6b4f</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#0f1712"></span><b>background</b><code>#0f1712</code></div><div class="sw"><span style="background:#e6efe8"></span><b>foreground</b><code>#e6efe8</code></div><div class="sw"><span style="background:#15201a"></span><b>card</b><code>#15201a</code></div><div class="sw"><span style="background:#e6efe8"></span><b>card-foreground</b><code>#e6efe8</code></div><div class="sw"><span style="background:#7fc8a0"></span><b>primary</b><code>#7fc8a0</code></div><div class="sw"><span style="background:#0f1712"></span><b>primary-foreground</b><code>#0f1712</code></div><div class="sw"><span style="background:#1c2a22"></span><b>secondary</b><code>#1c2a22</code></div><div class="sw"><span style="background:#e6efe8"></span><b>secondary-foreground</b><code>#e6efe8</code></div><div class="sw"><span style="background:#1c2a22"></span><b>muted</b><code>#1c2a22</code></div><div class="sw"><span style="background:#9db3a5"></span><b>muted-foreground</b><code>#9db3a5</code></div><div class="sw"><span style="background:#1f3529"></span><b>accent</b><code>#1f3529</code></div><div class="sw"><span style="background:#c6ead4"></span><b>accent-foreground</b><code>#c6ead4</code></div><div class="sw"><span style="background:#f97066"></span><b>destructive</b><code>#f97066</code></div><div class="sw"><span style="background:#22322a"></span><b>border</b><code>#22322a</code></div><div class="sw"><span style="background:#33473b"></span><b>input</b><code>#33473b</code></div><div class="sw"><span style="background:#7fc8a0"></span><b>ring</b><code>#7fc8a0</code></div></div></div></div>
-  <h4>Use it</h4>
-  <div class="use"><p>Tell your agent: <code>Use the design-system skill with the calm-wellness preset.</code></p>
-  <details><summary>CSS tokens</summary><pre>:root {
+</div></div></div>
+  <div class="panel hide" data-panel="colors"><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#f7faf7"></span><b>background</b><code>#f7faf7</code></div><div class="sw"><span style="background:#17261c"></span><b>foreground</b><code>#17261c</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#17261c"></span><b>card-foreground</b><code>#17261c</code></div><div class="sw"><span style="background:#2f6b4f"></span><b>primary</b><code>#2f6b4f</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#e8f0ea"></span><b>secondary</b><code>#e8f0ea</code></div><div class="sw"><span style="background:#17261c"></span><b>secondary-foreground</b><code>#17261c</code></div><div class="sw"><span style="background:#edf3ee"></span><b>muted</b><code>#edf3ee</code></div><div class="sw"><span style="background:#52645a"></span><b>muted-foreground</b><code>#52645a</code></div><div class="sw"><span style="background:#e1efe6"></span><b>accent</b><code>#e1efe6</code></div><div class="sw"><span style="background:#1f4d37"></span><b>accent-foreground</b><code>#1f4d37</code></div><div class="sw"><span style="background:#b42318"></span><b>destructive</b><code>#b42318</code></div><div class="sw"><span style="background:#d7e3da"></span><b>border</b><code>#d7e3da</code></div><div class="sw"><span style="background:#bccdc1"></span><b>input</b><code>#bccdc1</code></div><div class="sw"><span style="background:#2f6b4f"></span><b>ring</b><code>#2f6b4f</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#0f1712"></span><b>background</b><code>#0f1712</code></div><div class="sw"><span style="background:#e6efe8"></span><b>foreground</b><code>#e6efe8</code></div><div class="sw"><span style="background:#15201a"></span><b>card</b><code>#15201a</code></div><div class="sw"><span style="background:#e6efe8"></span><b>card-foreground</b><code>#e6efe8</code></div><div class="sw"><span style="background:#7fc8a0"></span><b>primary</b><code>#7fc8a0</code></div><div class="sw"><span style="background:#0f1712"></span><b>primary-foreground</b><code>#0f1712</code></div><div class="sw"><span style="background:#1c2a22"></span><b>secondary</b><code>#1c2a22</code></div><div class="sw"><span style="background:#e6efe8"></span><b>secondary-foreground</b><code>#e6efe8</code></div><div class="sw"><span style="background:#1c2a22"></span><b>muted</b><code>#1c2a22</code></div><div class="sw"><span style="background:#9db3a5"></span><b>muted-foreground</b><code>#9db3a5</code></div><div class="sw"><span style="background:#1f3529"></span><b>accent</b><code>#1f3529</code></div><div class="sw"><span style="background:#c6ead4"></span><b>accent-foreground</b><code>#c6ead4</code></div><div class="sw"><span style="background:#f97066"></span><b>destructive</b><code>#f97066</code></div><div class="sw"><span style="background:#22322a"></span><b>border</b><code>#22322a</code></div><div class="sw"><span style="background:#33473b"></span><b>input</b><code>#33473b</code></div><div class="sw"><span style="background:#7fc8a0"></span><b>ring</b><code>#7fc8a0</code></div></div></div></div></div>
+  <div class="panel hide" data-panel="code"><div class="use"><p>Tell your agent: <code>Use the design-system skill with the calm-wellness preset.</code></p><pre>:root {
   --radius: 1.25rem;
   --background: #f7faf7;
   --foreground: #17261c;
@@ -747,19 +804,23 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
   --border: #22322a;
   --input: #33473b;
   --ring: #7fc8a0;
-}</pre></details></div>
+}</pre></div></div>
+  <nav class="pager"><a href="#editorial">← Editorial</a><a href="#compact-admin">Compact Admin →</a></nav>
 </section>
-<section class="detail t-compact-admin" id="compact-admin" data-search="compact admin compact-admin admin panels, internal tools, dashboards, back offices, pos dense efficient neutral quiet technical admin">
+<section class="view detail t-compact-admin hide" id="compact-admin">
   <div class="dhead">
-    <div><a class="back" href="#top">← All presets</a><h2>Compact Admin <code>compact-admin</code></h2><p>Dense neutral greys with indigo actions, 6px corners and 1px borders everywhere. Small controls, 40px table rows, sidebar navigation. Archivo stays readable at small sizes. Everything fits on one screen.</p>
-    <div class="chips"><span>dense</span><span>efficient</span><span>neutral</span><span>quiet</span><span>technical</span><span>admin</span></div>
-    <p class="meta"><b>Use for:</b> admin panels, internal tools, dashboards, back offices, POS<br><b>Avoid for:</b> marketing pages<br><b>Fonts:</b> Archivo · <b>Myanmar:</b> Noto Sans Myanmar · <b>Radius:</b> 0.375rem · <b>Buttons:</b> rounded · <b>Cards:</b> bordered · <b>Density:</b> compact</p></div>
+    <div><p class="crumb"><a href="#all">Presets</a> / Compact Admin</p><h2>Compact Admin <code>compact-admin</code></h2><p>Dense neutral greys with indigo actions, 6px corners and 1px borders everywhere. Small controls, 40px table rows, sidebar navigation. Archivo stays readable at small sizes. Everything fits on one screen.</p>
+    <div class="chips"><span>dense</span><span>efficient</span><span>neutral</span><span>quiet</span><span>technical</span><span>admin</span></div></div>
     <div class="modes"><button data-mode="light" class="on">Light</button><button data-mode="dark">Dark</button></div>
   </div>
-  <div class="stage s-bordered">
-    <h4>Typography</h4>
-    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
-    <h4>Components</h4>
+  <dl class="facts">
+    <div><dt>Use for</dt><dd>admin panels, internal tools, dashboards, back offices, POS</dd></div><div><dt>Avoid for</dt><dd>marketing pages</dd></div>
+    <div><dt>Fonts</dt><dd>Archivo</dd></div><div><dt>Myanmar</dt><dd>Noto Sans Myanmar</dd></div>
+    <div><dt>Shape</dt><dd>radius 0.375rem · rounded buttons · bordered cards</dd></div><div><dt>Density</dt><dd>compact</dd></div>
+  </dl>
+  <div class="dtabs" role="tablist"><button role="tab" data-tab="type" class="on">Typography</button><button role="tab" data-tab="components">Components</button><button role="tab" data-tab="screens">Screens</button><button role="tab" data-tab="colors">Colors</button><button role="tab" data-tab="code">Use it</button></div>
+  <div class="panel" data-panel="type"><div class="stage s-bordered"><div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — 94% အရွယ်၊ စာကြောင်းအမြင့် 1.7 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div></div></div>
+  <div class="panel hide" data-panel="components"><div class="stage s-bordered">
 <div class="ui-row"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn outline">Outline</button><button class="btn ghost">Ghost</button><button class="btn destructive">Delete</button><button class="btn primary sm">Small</button></div>
 <div class="ui-cols">
   <div class="card">
@@ -773,8 +834,8 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
     <div class="line"><span>SMS reminders</span><i class="switch"></i></div>
     <div class="ui-row"><span class="badge">Confirmed</span><span class="badge soft">Pending</span><span class="badge danger">Cancelled</span></div>
   </div>
-</div>
-    <h4>Showcase</h4>
+</div></div></div>
+  <div class="panel hide" data-panel="screens"><div class="stage s-bordered">
 <div class="screen">
   <div class="nav"><b class="logo">● Brand</b><span>Menu</span><span>About</span><span>Contact</span><button class="btn primary sm">Book a table</button></div>
   <div class="hero">
@@ -805,12 +866,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
       <div class="ui-row" style="justify-content:space-between;margin-top:16px"><button class="btn ghost">Back</button><button class="btn primary">Continue</button></div></div>
     <div class="card summary"><small class="muted">Your booking</small><div class="big sm">Fri 18 Dec · 19:00</div><p class="muted">2 guests · Window table</p><p class="mm">အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်</p></div>
   </div>
-</div>
-  </div>
-  <h4>Palette</h4><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#ffffff"></span><b>background</b><code>#ffffff</code></div><div class="sw"><span style="background:#111827"></span><b>foreground</b><code>#111827</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#111827"></span><b>card-foreground</b><code>#111827</code></div><div class="sw"><span style="background:#4338ca"></span><b>primary</b><code>#4338ca</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#f3f4f6"></span><b>secondary</b><code>#f3f4f6</code></div><div class="sw"><span style="background:#111827"></span><b>secondary-foreground</b><code>#111827</code></div><div class="sw"><span style="background:#f9fafb"></span><b>muted</b><code>#f9fafb</code></div><div class="sw"><span style="background:#4b5563"></span><b>muted-foreground</b><code>#4b5563</code></div><div class="sw"><span style="background:#eef2ff"></span><b>accent</b><code>#eef2ff</code></div><div class="sw"><span style="background:#3730a3"></span><b>accent-foreground</b><code>#3730a3</code></div><div class="sw"><span style="background:#dc2626"></span><b>destructive</b><code>#dc2626</code></div><div class="sw"><span style="background:#e5e7eb"></span><b>border</b><code>#e5e7eb</code></div><div class="sw"><span style="background:#d1d5db"></span><b>input</b><code>#d1d5db</code></div><div class="sw"><span style="background:#4f46e5"></span><b>ring</b><code>#4f46e5</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#0b0f19"></span><b>background</b><code>#0b0f19</code></div><div class="sw"><span style="background:#f3f4f6"></span><b>foreground</b><code>#f3f4f6</code></div><div class="sw"><span style="background:#111827"></span><b>card</b><code>#111827</code></div><div class="sw"><span style="background:#f3f4f6"></span><b>card-foreground</b><code>#f3f4f6</code></div><div class="sw"><span style="background:#818cf8"></span><b>primary</b><code>#818cf8</code></div><div class="sw"><span style="background:#0b0f19"></span><b>primary-foreground</b><code>#0b0f19</code></div><div class="sw"><span style="background:#1f2937"></span><b>secondary</b><code>#1f2937</code></div><div class="sw"><span style="background:#f3f4f6"></span><b>secondary-foreground</b><code>#f3f4f6</code></div><div class="sw"><span style="background:#1f2937"></span><b>muted</b><code>#1f2937</code></div><div class="sw"><span style="background:#9ca3af"></span><b>muted-foreground</b><code>#9ca3af</code></div><div class="sw"><span style="background:#1e1b4b"></span><b>accent</b><code>#1e1b4b</code></div><div class="sw"><span style="background:#c7d2fe"></span><b>accent-foreground</b><code>#c7d2fe</code></div><div class="sw"><span style="background:#f87171"></span><b>destructive</b><code>#f87171</code></div><div class="sw"><span style="background:#1f2937"></span><b>border</b><code>#1f2937</code></div><div class="sw"><span style="background:#374151"></span><b>input</b><code>#374151</code></div><div class="sw"><span style="background:#818cf8"></span><b>ring</b><code>#818cf8</code></div></div></div></div>
-  <h4>Use it</h4>
-  <div class="use"><p>Tell your agent: <code>Use the design-system skill with the compact-admin preset.</code></p>
-  <details><summary>CSS tokens</summary><pre>:root {
+</div></div></div>
+  <div class="panel hide" data-panel="colors"><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#ffffff"></span><b>background</b><code>#ffffff</code></div><div class="sw"><span style="background:#111827"></span><b>foreground</b><code>#111827</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#111827"></span><b>card-foreground</b><code>#111827</code></div><div class="sw"><span style="background:#4338ca"></span><b>primary</b><code>#4338ca</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#f3f4f6"></span><b>secondary</b><code>#f3f4f6</code></div><div class="sw"><span style="background:#111827"></span><b>secondary-foreground</b><code>#111827</code></div><div class="sw"><span style="background:#f9fafb"></span><b>muted</b><code>#f9fafb</code></div><div class="sw"><span style="background:#4b5563"></span><b>muted-foreground</b><code>#4b5563</code></div><div class="sw"><span style="background:#eef2ff"></span><b>accent</b><code>#eef2ff</code></div><div class="sw"><span style="background:#3730a3"></span><b>accent-foreground</b><code>#3730a3</code></div><div class="sw"><span style="background:#dc2626"></span><b>destructive</b><code>#dc2626</code></div><div class="sw"><span style="background:#e5e7eb"></span><b>border</b><code>#e5e7eb</code></div><div class="sw"><span style="background:#d1d5db"></span><b>input</b><code>#d1d5db</code></div><div class="sw"><span style="background:#4f46e5"></span><b>ring</b><code>#4f46e5</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#0b0f19"></span><b>background</b><code>#0b0f19</code></div><div class="sw"><span style="background:#f3f4f6"></span><b>foreground</b><code>#f3f4f6</code></div><div class="sw"><span style="background:#111827"></span><b>card</b><code>#111827</code></div><div class="sw"><span style="background:#f3f4f6"></span><b>card-foreground</b><code>#f3f4f6</code></div><div class="sw"><span style="background:#818cf8"></span><b>primary</b><code>#818cf8</code></div><div class="sw"><span style="background:#0b0f19"></span><b>primary-foreground</b><code>#0b0f19</code></div><div class="sw"><span style="background:#1f2937"></span><b>secondary</b><code>#1f2937</code></div><div class="sw"><span style="background:#f3f4f6"></span><b>secondary-foreground</b><code>#f3f4f6</code></div><div class="sw"><span style="background:#1f2937"></span><b>muted</b><code>#1f2937</code></div><div class="sw"><span style="background:#9ca3af"></span><b>muted-foreground</b><code>#9ca3af</code></div><div class="sw"><span style="background:#1e1b4b"></span><b>accent</b><code>#1e1b4b</code></div><div class="sw"><span style="background:#c7d2fe"></span><b>accent-foreground</b><code>#c7d2fe</code></div><div class="sw"><span style="background:#f87171"></span><b>destructive</b><code>#f87171</code></div><div class="sw"><span style="background:#1f2937"></span><b>border</b><code>#1f2937</code></div><div class="sw"><span style="background:#374151"></span><b>input</b><code>#374151</code></div><div class="sw"><span style="background:#818cf8"></span><b>ring</b><code>#818cf8</code></div></div></div></div></div>
+  <div class="panel hide" data-panel="code"><div class="use"><p>Tell your agent: <code>Use the design-system skill with the compact-admin preset.</code></p><pre>:root {
   --radius: 0.375rem;
   --background: #ffffff;
   --foreground: #111827;
@@ -846,19 +904,23 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
   --border: #1f2937;
   --input: #374151;
   --ring: #818cf8;
-}</pre></details></div>
+}</pre></div></div>
+  <nav class="pager"><a href="#calm-wellness">← Calm Wellness</a><a href="#shop-retail">Shop & Retail →</a></nav>
 </section>
-<section class="detail t-shop-retail" id="shop-retail" data-search="shop &amp; retail shop-retail online shops, fashion, beauty, product catalogs, marketplaces fresh retail product-first inviting clean commerce">
+<section class="view detail t-shop-retail hide" id="shop-retail">
   <div class="dhead">
-    <div><a class="back" href="#top">← All presets</a><h2>Shop & Retail <code>shop-retail</code></h2><p>Clean white stage for product photos, warm stone greys and rose-red actions. 10px corners, flat product cards with no border, and pill-shaped filter chips. Plus Jakarta Sans throughout.</p>
-    <div class="chips"><span>fresh</span><span>retail</span><span>product-first</span><span>inviting</span><span>clean</span><span>commerce</span></div>
-    <p class="meta"><b>Use for:</b> online shops, fashion, beauty, product catalogs, marketplaces<br><b>Avoid for:</b> tools where red could be mistaken for errors<br><b>Fonts:</b> Plus Jakarta Sans · <b>Myanmar:</b> Noto Sans Myanmar · <b>Radius:</b> 0.625rem · <b>Buttons:</b> pill · <b>Cards:</b> flat · <b>Density:</b> balanced</p></div>
+    <div><p class="crumb"><a href="#all">Presets</a> / Shop & Retail</p><h2>Shop & Retail <code>shop-retail</code></h2><p>Clean white stage for product photos, warm stone greys and rose-red actions. 10px corners, flat product cards with no border, and pill-shaped filter chips. Plus Jakarta Sans throughout.</p>
+    <div class="chips"><span>fresh</span><span>retail</span><span>product-first</span><span>inviting</span><span>clean</span><span>commerce</span></div></div>
     <div class="modes"><button data-mode="light" class="on">Light</button><button data-mode="dark">Dark</button></div>
   </div>
-  <div class="stage s-flat">
-    <h4>Typography</h4>
-    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
-    <h4>Components</h4>
+  <dl class="facts">
+    <div><dt>Use for</dt><dd>online shops, fashion, beauty, product catalogs, marketplaces</dd></div><div><dt>Avoid for</dt><dd>tools where red could be mistaken for errors</dd></div>
+    <div><dt>Fonts</dt><dd>Plus Jakarta Sans</dd></div><div><dt>Myanmar</dt><dd>Noto Sans Myanmar</dd></div>
+    <div><dt>Shape</dt><dd>radius 0.625rem · pill buttons · flat cards</dd></div><div><dt>Density</dt><dd>balanced</dd></div>
+  </dl>
+  <div class="dtabs" role="tablist"><button role="tab" data-tab="type" class="on">Typography</button><button role="tab" data-tab="components">Components</button><button role="tab" data-tab="screens">Screens</button><button role="tab" data-tab="colors">Colors</button><button role="tab" data-tab="code">Use it</button></div>
+  <div class="panel" data-panel="type"><div class="stage s-flat"><div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — 94% အရွယ်၊ စာကြောင်းအမြင့် 1.7 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div></div></div>
+  <div class="panel hide" data-panel="components"><div class="stage s-flat">
 <div class="ui-row"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn outline">Outline</button><button class="btn ghost">Ghost</button><button class="btn destructive">Delete</button><button class="btn primary sm">Small</button></div>
 <div class="ui-cols">
   <div class="card">
@@ -872,8 +934,8 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
     <div class="line"><span>SMS reminders</span><i class="switch"></i></div>
     <div class="ui-row"><span class="badge">Confirmed</span><span class="badge soft">Pending</span><span class="badge danger">Cancelled</span></div>
   </div>
-</div>
-    <h4>Showcase</h4>
+</div></div></div>
+  <div class="panel hide" data-panel="screens"><div class="stage s-flat">
 <div class="screen">
   <div class="nav"><b class="logo">● Brand</b><span>Menu</span><span>About</span><span>Contact</span><button class="btn primary sm">Book a table</button></div>
   <div class="hero">
@@ -904,12 +966,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
       <div class="ui-row" style="justify-content:space-between;margin-top:16px"><button class="btn ghost">Back</button><button class="btn primary">Continue</button></div></div>
     <div class="card summary"><small class="muted">Your booking</small><div class="big sm">Fri 18 Dec · 19:00</div><p class="muted">2 guests · Window table</p><p class="mm">အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်</p></div>
   </div>
-</div>
-  </div>
-  <h4>Palette</h4><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#ffffff"></span><b>background</b><code>#ffffff</code></div><div class="sw"><span style="background:#1c1917"></span><b>foreground</b><code>#1c1917</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#1c1917"></span><b>card-foreground</b><code>#1c1917</code></div><div class="sw"><span style="background:#be123c"></span><b>primary</b><code>#be123c</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#f5f5f4"></span><b>secondary</b><code>#f5f5f4</code></div><div class="sw"><span style="background:#1c1917"></span><b>secondary-foreground</b><code>#1c1917</code></div><div class="sw"><span style="background:#fafaf9"></span><b>muted</b><code>#fafaf9</code></div><div class="sw"><span style="background:#57534e"></span><b>muted-foreground</b><code>#57534e</code></div><div class="sw"><span style="background:#fff1f2"></span><b>accent</b><code>#fff1f2</code></div><div class="sw"><span style="background:#9f1239"></span><b>accent-foreground</b><code>#9f1239</code></div><div class="sw"><span style="background:#b91c1c"></span><b>destructive</b><code>#b91c1c</code></div><div class="sw"><span style="background:#e7e5e4"></span><b>border</b><code>#e7e5e4</code></div><div class="sw"><span style="background:#d6d3d1"></span><b>input</b><code>#d6d3d1</code></div><div class="sw"><span style="background:#be123c"></span><b>ring</b><code>#be123c</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#0c0a09"></span><b>background</b><code>#0c0a09</code></div><div class="sw"><span style="background:#fafaf9"></span><b>foreground</b><code>#fafaf9</code></div><div class="sw"><span style="background:#1c1917"></span><b>card</b><code>#1c1917</code></div><div class="sw"><span style="background:#fafaf9"></span><b>card-foreground</b><code>#fafaf9</code></div><div class="sw"><span style="background:#fb7185"></span><b>primary</b><code>#fb7185</code></div><div class="sw"><span style="background:#0c0a09"></span><b>primary-foreground</b><code>#0c0a09</code></div><div class="sw"><span style="background:#292524"></span><b>secondary</b><code>#292524</code></div><div class="sw"><span style="background:#fafaf9"></span><b>secondary-foreground</b><code>#fafaf9</code></div><div class="sw"><span style="background:#292524"></span><b>muted</b><code>#292524</code></div><div class="sw"><span style="background:#a8a29e"></span><b>muted-foreground</b><code>#a8a29e</code></div><div class="sw"><span style="background:#3f0d1a"></span><b>accent</b><code>#3f0d1a</code></div><div class="sw"><span style="background:#fecdd3"></span><b>accent-foreground</b><code>#fecdd3</code></div><div class="sw"><span style="background:#f87171"></span><b>destructive</b><code>#f87171</code></div><div class="sw"><span style="background:#292524"></span><b>border</b><code>#292524</code></div><div class="sw"><span style="background:#44403c"></span><b>input</b><code>#44403c</code></div><div class="sw"><span style="background:#fb7185"></span><b>ring</b><code>#fb7185</code></div></div></div></div>
-  <h4>Use it</h4>
-  <div class="use"><p>Tell your agent: <code>Use the design-system skill with the shop-retail preset.</code></p>
-  <details><summary>CSS tokens</summary><pre>:root {
+</div></div></div>
+  <div class="panel hide" data-panel="colors"><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#ffffff"></span><b>background</b><code>#ffffff</code></div><div class="sw"><span style="background:#1c1917"></span><b>foreground</b><code>#1c1917</code></div><div class="sw"><span style="background:#ffffff"></span><b>card</b><code>#ffffff</code></div><div class="sw"><span style="background:#1c1917"></span><b>card-foreground</b><code>#1c1917</code></div><div class="sw"><span style="background:#be123c"></span><b>primary</b><code>#be123c</code></div><div class="sw"><span style="background:#ffffff"></span><b>primary-foreground</b><code>#ffffff</code></div><div class="sw"><span style="background:#f5f5f4"></span><b>secondary</b><code>#f5f5f4</code></div><div class="sw"><span style="background:#1c1917"></span><b>secondary-foreground</b><code>#1c1917</code></div><div class="sw"><span style="background:#fafaf9"></span><b>muted</b><code>#fafaf9</code></div><div class="sw"><span style="background:#57534e"></span><b>muted-foreground</b><code>#57534e</code></div><div class="sw"><span style="background:#fff1f2"></span><b>accent</b><code>#fff1f2</code></div><div class="sw"><span style="background:#9f1239"></span><b>accent-foreground</b><code>#9f1239</code></div><div class="sw"><span style="background:#b91c1c"></span><b>destructive</b><code>#b91c1c</code></div><div class="sw"><span style="background:#e7e5e4"></span><b>border</b><code>#e7e5e4</code></div><div class="sw"><span style="background:#d6d3d1"></span><b>input</b><code>#d6d3d1</code></div><div class="sw"><span style="background:#be123c"></span><b>ring</b><code>#be123c</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#0c0a09"></span><b>background</b><code>#0c0a09</code></div><div class="sw"><span style="background:#fafaf9"></span><b>foreground</b><code>#fafaf9</code></div><div class="sw"><span style="background:#1c1917"></span><b>card</b><code>#1c1917</code></div><div class="sw"><span style="background:#fafaf9"></span><b>card-foreground</b><code>#fafaf9</code></div><div class="sw"><span style="background:#fb7185"></span><b>primary</b><code>#fb7185</code></div><div class="sw"><span style="background:#0c0a09"></span><b>primary-foreground</b><code>#0c0a09</code></div><div class="sw"><span style="background:#292524"></span><b>secondary</b><code>#292524</code></div><div class="sw"><span style="background:#fafaf9"></span><b>secondary-foreground</b><code>#fafaf9</code></div><div class="sw"><span style="background:#292524"></span><b>muted</b><code>#292524</code></div><div class="sw"><span style="background:#a8a29e"></span><b>muted-foreground</b><code>#a8a29e</code></div><div class="sw"><span style="background:#3f0d1a"></span><b>accent</b><code>#3f0d1a</code></div><div class="sw"><span style="background:#fecdd3"></span><b>accent-foreground</b><code>#fecdd3</code></div><div class="sw"><span style="background:#f87171"></span><b>destructive</b><code>#f87171</code></div><div class="sw"><span style="background:#292524"></span><b>border</b><code>#292524</code></div><div class="sw"><span style="background:#44403c"></span><b>input</b><code>#44403c</code></div><div class="sw"><span style="background:#fb7185"></span><b>ring</b><code>#fb7185</code></div></div></div></div></div>
+  <div class="panel hide" data-panel="code"><div class="use"><p>Tell your agent: <code>Use the design-system skill with the shop-retail preset.</code></p><pre>:root {
   --radius: 0.625rem;
   --background: #ffffff;
   --foreground: #1c1917;
@@ -945,19 +1004,23 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
   --border: #292524;
   --input: #44403c;
   --ring: #fb7185;
-}</pre></details></div>
+}</pre></div></div>
+  <nav class="pager"><a href="#compact-admin">← Compact Admin</a><a href="#myanmar-heritage">Myanmar Heritage →</a></nav>
 </section>
-<section class="detail t-myanmar-heritage" id="myanmar-heritage" data-search="myanmar heritage myanmar-heritage myanmar restaurants, tourism, culture, crafts, religious and community sites traditional rich warm cultural elegant maroon-and-gold">
+<section class="view detail t-myanmar-heritage hide" id="myanmar-heritage">
   <div class="dhead">
-    <div><a class="back" href="#top">← All presets</a><h2>Myanmar Heritage <code>myanmar-heritage</code></h2><p>Warm parchment canvas, deep maroon actions and gold accents, like lacquerware. Lora headings, DM Sans body, 8px corners and thin gold-tinted borders.</p>
-    <div class="chips"><span>traditional</span><span>rich</span><span>warm</span><span>cultural</span><span>elegant</span><span>maroon-and-gold</span></div>
-    <p class="meta"><b>Use for:</b> Myanmar restaurants, tourism, culture, crafts, religious and community sites<br><b>Avoid for:</b> tech products and dense apps<br><b>Fonts:</b> Lora + DM Sans · <b>Myanmar:</b> Noto Serif Myanmar + Padauk · <b>Radius:</b> 0.5rem · <b>Buttons:</b> rounded · <b>Cards:</b> bordered · <b>Density:</b> airy</p></div>
+    <div><p class="crumb"><a href="#all">Presets</a> / Myanmar Heritage</p><h2>Myanmar Heritage <code>myanmar-heritage</code></h2><p>Warm parchment canvas, deep maroon actions and gold accents, like lacquerware. Lora headings, DM Sans body, 8px corners and thin gold-tinted borders.</p>
+    <div class="chips"><span>traditional</span><span>rich</span><span>warm</span><span>cultural</span><span>elegant</span><span>maroon-and-gold</span></div></div>
     <div class="modes"><button data-mode="light" class="on">Light</button><button data-mode="dark">Dark</button></div>
   </div>
-  <div class="stage s-bordered">
-    <h4>Typography</h4>
-    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
-    <h4>Components</h4>
+  <dl class="facts">
+    <div><dt>Use for</dt><dd>Myanmar restaurants, tourism, culture, crafts, religious and community sites</dd></div><div><dt>Avoid for</dt><dd>tech products and dense apps</dd></div>
+    <div><dt>Fonts</dt><dd>Lora + DM Sans</dd></div><div><dt>Myanmar</dt><dd>Noto Serif Myanmar + Padauk</dd></div>
+    <div><dt>Shape</dt><dd>radius 0.5rem · rounded buttons · bordered cards</dd></div><div><dt>Density</dt><dd>airy</dd></div>
+  </dl>
+  <div class="dtabs" role="tablist"><button role="tab" data-tab="type" class="on">Typography</button><button role="tab" data-tab="components">Components</button><button role="tab" data-tab="screens">Screens</button><button role="tab" data-tab="colors">Colors</button><button role="tab" data-tab="code">Use it</button></div>
+  <div class="panel" data-panel="type"><div class="stage s-bordered"><div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — 94% အရွယ်၊ စာကြောင်းအမြင့် 1.7 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div></div></div>
+  <div class="panel hide" data-panel="components"><div class="stage s-bordered">
 <div class="ui-row"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn outline">Outline</button><button class="btn ghost">Ghost</button><button class="btn destructive">Delete</button><button class="btn primary sm">Small</button></div>
 <div class="ui-cols">
   <div class="card">
@@ -971,8 +1034,8 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
     <div class="line"><span>SMS reminders</span><i class="switch"></i></div>
     <div class="ui-row"><span class="badge">Confirmed</span><span class="badge soft">Pending</span><span class="badge danger">Cancelled</span></div>
   </div>
-</div>
-    <h4>Showcase</h4>
+</div></div></div>
+  <div class="panel hide" data-panel="screens"><div class="stage s-bordered">
 <div class="screen">
   <div class="nav"><b class="logo">● Brand</b><span>Menu</span><span>About</span><span>Contact</span><button class="btn primary sm">Book a table</button></div>
   <div class="hero">
@@ -1003,12 +1066,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
       <div class="ui-row" style="justify-content:space-between;margin-top:16px"><button class="btn ghost">Back</button><button class="btn primary">Continue</button></div></div>
     <div class="card summary"><small class="muted">Your booking</small><div class="big sm">Fri 18 Dec · 19:00</div><p class="muted">2 guests · Window table</p><p class="mm">အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်</p></div>
   </div>
-</div>
-  </div>
-  <h4>Palette</h4><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#fdf8ee"></span><b>background</b><code>#fdf8ee</code></div><div class="sw"><span style="background:#2a1410"></span><b>foreground</b><code>#2a1410</code></div><div class="sw"><span style="background:#fffdf8"></span><b>card</b><code>#fffdf8</code></div><div class="sw"><span style="background:#2a1410"></span><b>card-foreground</b><code>#2a1410</code></div><div class="sw"><span style="background:#8a1c1c"></span><b>primary</b><code>#8a1c1c</code></div><div class="sw"><span style="background:#fdf8ee"></span><b>primary-foreground</b><code>#fdf8ee</code></div><div class="sw"><span style="background:#f5e9cf"></span><b>secondary</b><code>#f5e9cf</code></div><div class="sw"><span style="background:#2a1410"></span><b>secondary-foreground</b><code>#2a1410</code></div><div class="sw"><span style="background:#f3ead8"></span><b>muted</b><code>#f3ead8</code></div><div class="sw"><span style="background:#6b4f3a"></span><b>muted-foreground</b><code>#6b4f3a</code></div><div class="sw"><span style="background:#f6e3b0"></span><b>accent</b><code>#f6e3b0</code></div><div class="sw"><span style="background:#5c3f00"></span><b>accent-foreground</b><code>#5c3f00</code></div><div class="sw"><span style="background:#b42318"></span><b>destructive</b><code>#b42318</code></div><div class="sw"><span style="background:#e8d9bb"></span><b>border</b><code>#e8d9bb</code></div><div class="sw"><span style="background:#d4bf95"></span><b>input</b><code>#d4bf95</code></div><div class="sw"><span style="background:#8a1c1c"></span><b>ring</b><code>#8a1c1c</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#1a0f0c"></span><b>background</b><code>#1a0f0c</code></div><div class="sw"><span style="background:#f6ead6"></span><b>foreground</b><code>#f6ead6</code></div><div class="sw"><span style="background:#24150f"></span><b>card</b><code>#24150f</code></div><div class="sw"><span style="background:#f6ead6"></span><b>card-foreground</b><code>#f6ead6</code></div><div class="sw"><span style="background:#e9b949"></span><b>primary</b><code>#e9b949</code></div><div class="sw"><span style="background:#1a0f0c"></span><b>primary-foreground</b><code>#1a0f0c</code></div><div class="sw"><span style="background:#33201a"></span><b>secondary</b><code>#33201a</code></div><div class="sw"><span style="background:#f6ead6"></span><b>secondary-foreground</b><code>#f6ead6</code></div><div class="sw"><span style="background:#33201a"></span><b>muted</b><code>#33201a</code></div><div class="sw"><span style="background:#c4ab8e"></span><b>muted-foreground</b><code>#c4ab8e</code></div><div class="sw"><span style="background:#4a1f1a"></span><b>accent</b><code>#4a1f1a</code></div><div class="sw"><span style="background:#f3d2c8"></span><b>accent-foreground</b><code>#f3d2c8</code></div><div class="sw"><span style="background:#f97066"></span><b>destructive</b><code>#f97066</code></div><div class="sw"><span style="background:#3a261e"></span><b>border</b><code>#3a261e</code></div><div class="sw"><span style="background:#55392d"></span><b>input</b><code>#55392d</code></div><div class="sw"><span style="background:#e9b949"></span><b>ring</b><code>#e9b949</code></div></div></div></div>
-  <h4>Use it</h4>
-  <div class="use"><p>Tell your agent: <code>Use the design-system skill with the myanmar-heritage preset.</code></p>
-  <details><summary>CSS tokens</summary><pre>:root {
+</div></div></div>
+  <div class="panel hide" data-panel="colors"><div class="palette"><div><h4>Light</h4><div class="swgrid"><div class="sw"><span style="background:#fdf8ee"></span><b>background</b><code>#fdf8ee</code></div><div class="sw"><span style="background:#2a1410"></span><b>foreground</b><code>#2a1410</code></div><div class="sw"><span style="background:#fffdf8"></span><b>card</b><code>#fffdf8</code></div><div class="sw"><span style="background:#2a1410"></span><b>card-foreground</b><code>#2a1410</code></div><div class="sw"><span style="background:#8a1c1c"></span><b>primary</b><code>#8a1c1c</code></div><div class="sw"><span style="background:#fdf8ee"></span><b>primary-foreground</b><code>#fdf8ee</code></div><div class="sw"><span style="background:#f5e9cf"></span><b>secondary</b><code>#f5e9cf</code></div><div class="sw"><span style="background:#2a1410"></span><b>secondary-foreground</b><code>#2a1410</code></div><div class="sw"><span style="background:#f3ead8"></span><b>muted</b><code>#f3ead8</code></div><div class="sw"><span style="background:#6b4f3a"></span><b>muted-foreground</b><code>#6b4f3a</code></div><div class="sw"><span style="background:#f6e3b0"></span><b>accent</b><code>#f6e3b0</code></div><div class="sw"><span style="background:#5c3f00"></span><b>accent-foreground</b><code>#5c3f00</code></div><div class="sw"><span style="background:#b42318"></span><b>destructive</b><code>#b42318</code></div><div class="sw"><span style="background:#e8d9bb"></span><b>border</b><code>#e8d9bb</code></div><div class="sw"><span style="background:#d4bf95"></span><b>input</b><code>#d4bf95</code></div><div class="sw"><span style="background:#8a1c1c"></span><b>ring</b><code>#8a1c1c</code></div></div></div><div><h4>Dark</h4><div class="swgrid"><div class="sw"><span style="background:#1a0f0c"></span><b>background</b><code>#1a0f0c</code></div><div class="sw"><span style="background:#f6ead6"></span><b>foreground</b><code>#f6ead6</code></div><div class="sw"><span style="background:#24150f"></span><b>card</b><code>#24150f</code></div><div class="sw"><span style="background:#f6ead6"></span><b>card-foreground</b><code>#f6ead6</code></div><div class="sw"><span style="background:#e9b949"></span><b>primary</b><code>#e9b949</code></div><div class="sw"><span style="background:#1a0f0c"></span><b>primary-foreground</b><code>#1a0f0c</code></div><div class="sw"><span style="background:#33201a"></span><b>secondary</b><code>#33201a</code></div><div class="sw"><span style="background:#f6ead6"></span><b>secondary-foreground</b><code>#f6ead6</code></div><div class="sw"><span style="background:#33201a"></span><b>muted</b><code>#33201a</code></div><div class="sw"><span style="background:#c4ab8e"></span><b>muted-foreground</b><code>#c4ab8e</code></div><div class="sw"><span style="background:#4a1f1a"></span><b>accent</b><code>#4a1f1a</code></div><div class="sw"><span style="background:#f3d2c8"></span><b>accent-foreground</b><code>#f3d2c8</code></div><div class="sw"><span style="background:#f97066"></span><b>destructive</b><code>#f97066</code></div><div class="sw"><span style="background:#3a261e"></span><b>border</b><code>#3a261e</code></div><div class="sw"><span style="background:#55392d"></span><b>input</b><code>#55392d</code></div><div class="sw"><span style="background:#e9b949"></span><b>ring</b><code>#e9b949</code></div></div></div></div></div>
+  <div class="panel hide" data-panel="code"><div class="use"><p>Tell your agent: <code>Use the design-system skill with the myanmar-heritage preset.</code></p><pre>:root {
   --radius: 0.5rem;
   --background: #fdf8ee;
   --foreground: #2a1410;
@@ -1044,19 +1104,38 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
   --border: #3a261e;
   --input: #55392d;
   --ring: #e9b949;
-}</pre></details></div>
+}</pre></div></div>
+  <nav class="pager"><a href="#shop-retail">← Shop & Retail</a><a href="#clean-saas">Clean SaaS →</a></nav>
 </section>
+</main></div></div>
 <script>
+function show(){var id=decodeURIComponent(location.hash.slice(1))||"all",v=document.getElementById(id);
+  if(!v||!v.classList.contains("view")){id="all";v=document.getElementById("all");}
+  document.querySelectorAll(".view").forEach(function(x){x.classList.toggle("hide",x!==v)});
+  document.querySelectorAll(".side nav a").forEach(function(a){var on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  document.title=(id==="all"?"Design presets":v.querySelector("h1,h2").firstChild.textContent.trim())+" · web-kit";
+  setMenu(false);window.scrollTo(0,0);}
+function setMenu(o){document.body.classList.toggle("open",o);document.getElementById("menu").setAttribute("aria-expanded",o)}
+document.getElementById("menu").onclick=function(){setMenu(!document.body.classList.contains("open"))};
+document.getElementById("scrim").onclick=function(){setMenu(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")setMenu(false)});
+window.addEventListener("hashchange",show);
 document.querySelectorAll(".detail").forEach(function(d){
-  d.querySelectorAll(".modes button").forEach(function(b){
-    b.onclick=function(){d.querySelectorAll(".modes button").forEach(function(x){x.classList.toggle("on",x===b)});
-      d.querySelector(".stage").classList.toggle("dark",b.dataset.mode==="dark")};});});
+  d.querySelectorAll(".modes button").forEach(function(b){b.onclick=function(){
+    d.querySelectorAll(".modes button").forEach(function(x){x.classList.toggle("on",x===b)});
+    d.querySelectorAll(".stage").forEach(function(st){st.classList.toggle("dark",b.dataset.mode==="dark")});};});
+  d.querySelectorAll(".dtabs button").forEach(function(b){b.onclick=function(){
+    d.querySelectorAll(".dtabs button").forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});
+    d.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("hide",p.dataset.panel!==b.dataset.tab)});};});});
 var q=document.getElementById("q"),tag="";
-function filter(){var s=(q.value+" "+tag).trim().toLowerCase().split(/\s+/).filter(Boolean);
-  document.querySelectorAll(".pcard").forEach(function(c){var d=document.getElementById(c.getAttribute("href").slice(1)).dataset.search;
-    var ok=s.every(function(w){return d.indexOf(w)>=0});c.classList.toggle("hide",!ok)});}
-q.oninput=filter;
+function filter(){var s=(q.value+" "+tag).trim().toLowerCase().split(/\s+/).filter(Boolean),n=0;
+  function ok(el){return s.every(function(w){return el.dataset.search.indexOf(w)>=0})}
+  document.querySelectorAll(".pcard").forEach(function(c){var m=ok(c);c.classList.toggle("hide",!m);if(m)n++});
+  document.querySelectorAll(".pl").forEach(function(a){a.classList.toggle("hide",!ok(a))});
+  document.getElementById("none").hidden=n>0;}
+q.oninput=function(){filter();if(q.value&&location.hash&&location.hash!=="#all")location.hash="all";};
 document.querySelectorAll(".find button").forEach(function(b){b.onclick=function(){tag=tag===b.dataset.tag?"":b.dataset.tag;
   document.querySelectorAll(".find button").forEach(function(x){x.classList.toggle("on",x.dataset.tag===tag)});filter();};});
+show();
 </script>
 </body></html>

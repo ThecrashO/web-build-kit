@@ -78,7 +78,7 @@ AI ရဲ့ UI ရိုးနေတာက ဒီဇိုင်း ဆုံ�
 
 | ဖိုင် | ဘာပါလဲ |
 |---|---|
-| `skills/design-system/assets/gallery.html` | Browser မှာဖွင့်ကြည့်ရန် — preset ၉ မျိုး၊ ရှာဖွေရန်၊ personality tag၊ font၊ ခလုတ်/form/card၊ နမူနာ screen (website, dashboard, booking) ကို light/dark၊ English/မြန်မာ နဲ့ |
+| `skills/design-system/assets/gallery.html` | Browser မှာဖွင့်ကြည့်ရန် — ဘယ်ဘက် sidebar မှာ preset ၉ မျိုး၊ စာမျက်နှာ တစ်ခုချင်း tab တွေနဲ့ ကြည့်ရ၊ ရှာဖွေရန်၊ personality tag၊ font၊ ခလုတ်/form/card၊ နမူနာ screen (website, dashboard, booking) ကို light/dark၊ English/မြန်မာ နဲ့ |
 | `references/presets.md` | Preset ၉ မျိုး: Clean SaaS, Warm & Friendly, Trust & Finance, Bold Startup, Editorial, Calm Wellness, Compact Admin, Shop & Retail, **Myanmar Heritage** — အရောင်, font, ပုံသဏ္ဌာန်, CSS, contrast စစ်ဆေးချက် |
 | `references/patterns.md` | Landing, pricing, dashboard, list, detail, form, settings, login, onboarding, booking/checkout စာမျက်နှာ ပုံစံများ (wireframe နဲ့) |
 | `references/inspiration.md` | ဒီထဲမှာ မကိုက်မှသာ ကြည့်ရန် အပြင်က resource များ |
