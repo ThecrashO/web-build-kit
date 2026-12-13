@@ -29,7 +29,7 @@ The target folder layout is in [references/blueprint.md](references/blueprint.md
 5. **Myanmar font:** load the Myanmar fonts that `DESIGN.md` names (default Noto Sans Myanmar) through
    `next/font/google` with the `myanmar` subset, placed after the Latin font in each font stack, as the
    `design-system` skill's `references/myanmar-fonts.md` shows. Set `<html lang>` from the locale and give
-   Myanmar text a taller line-height (around 1.8) so stacked characters are not cut off. Unicode only, never
+   Myanmar text a taller line-height (around 1.7) so stacked characters are not cut off. Unicode only, never
    Zawgyi.
 6. **Layout:** header (logo, navigation, theme toggle, language switcher, user menu for apps), footer, mobile
    menu, `app/not-found.tsx`, `app/error.tsx`, and a `loading.tsx` for slow routes.

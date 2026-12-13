@@ -42,8 +42,10 @@ Judge screenshots, not code. What looks fine in code often looks wrong on a scre
 **Myanmar**
 - No clipped stacked characters (line-height), no text overflowing buttons, tabs or menus (Myanmar strings are
   often longer), no missing translations, no mixed fonts in one sentence.
-- Myanmar text doesn't look bigger or heavier than the English next to it (set at about 92%, headings at weight
+- Myanmar text doesn't look bigger or heavier than the English next to it (set at about 94%, headings at weight
   600), and Myanmar body is not under 14px.
+- A Myanmar font is really loaded (not the phone's fallback), the page has `lang="my"`, no Myanmar text is baked
+  into images, and Myanmar menu labels don't wrap onto two lines.
 
 **Automated checks (optional):** if a Better Design MCP server is connected, also run its spacing and
 comprehension checks on each page and add their critical and serious findings to the report.

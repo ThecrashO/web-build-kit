@@ -62,7 +62,7 @@ Rules for the values:
   with light and dark values. One brand color for primary actions; everything else neutral. Text and controls
   reach 4.5:1 contrast (3:1 for large text and icons). Check each pair and write the ratio down.
 - **Type:** at most 5 sizes, 2 weights for body and headings. Body at least 16px. Myanmar text uses the preset's
-  Myanmar fonts (or the human's choice from `references/myanmar-fonts.md`) with line-height around 1.8.
+  Myanmar fonts (or the human's choice from `references/myanmar-fonts.md`) with line-height around 1.7.
 - **Spacing:** a 4px base scale (4, 8, 12, 16, 24, 32, 48, 64). Related things closer, groups further apart.
 - **Radius and shadow:** one radius family and at most 2 shadow levels.
 - **Layout:** content max width, page padding at each breakpoint, grid.

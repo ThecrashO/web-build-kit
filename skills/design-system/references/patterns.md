@@ -198,7 +198,9 @@ Wireframes show desktop; the **Phone** line says what changes at 375px.
 
 ## Myanmar-specific
 
-- Leave 30 to 40% extra room in buttons, tabs and menus for Myanmar labels; allow 2-line buttons on phone.
+- Leave 30 to 40% extra room in buttons, tabs and menus for Myanmar labels; allow 2-line buttons on phone, but
+  keep top menu labels on one line (shorter words or fewer items).
+- Hero and promo banners: real Myanmar text over the image, never text inside the image file.
 - Dates: show both formats where it helps (12 Dec 2026 / ၁၂ ဒီဇင်ဘာ ၂၀၂၆); currency "Ks" or "ကျပ်" with thousands
   separators.
 - Phone numbers: accept 09…, +959…; `tel:` links; Viber and Telegram are common contact channels.

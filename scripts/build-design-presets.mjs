@@ -264,7 +264,7 @@ header.top{padding:40px 0 16px}header.top h1{font-size:32px;margin:0 0 8px}heade
 .stage{background:var(--background);color:var(--foreground);font-family:var(--font-b);border-radius:16px;padding:8px 24px 24px;border:1px solid var(--border);margin-top:16px}
 .stage h4{color:var(--muted-foreground)}
 .type .d{font:700 48px/1.1 var(--font-h)}.type .h1{font:700 32px/1.2 var(--font-h);margin-top:8px}.type .h2{font:600 24px/1.3 var(--font-h);margin-top:8px}
-.type p{max-width:640px;line-height:1.6}.mm{font-family:var(--font-b);line-height:1.8;font-size:.92em}.mmh{line-height:1.6 !important;margin-top:12px;font-size:22px !important;font-weight:600 !important}
+.type p{max-width:640px;line-height:1.6}.mm{font-family:var(--font-b);line-height:1.7;font-size:.94em}.mmh{line-height:1.5 !important;margin-top:12px;font-size:22px !important;font-weight:600 !important}
 .muted{color:var(--muted-foreground)}
 .ui-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .ui-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.ui-cols{grid-template-columns:1fr}.dhead{flex-direction:column}}
@@ -318,9 +318,9 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
 .hide{display:none}
 .mmfonts{padding:8px 0 48px}.mmfonts h2{font-size:24px;margin:0 0 6px}.mmfonts .lead{color:#52525b;margin:0 0 16px;max-width:720px}
 .mmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.mmcard{background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:18px;line-height:1.8}
+.mmcard{background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:18px;line-height:1.7}
 .mmname{font:600 15px system-ui,sans-serif}.mmmeta{font:12px/1.5 system-ui,sans-serif;color:#71717a;margin-bottom:8px}
-.mmhead{font-size:26px;font-weight:600;line-height:1.6}.mmcard p{margin:6px 0;font-size:14.7px}
+.mmhead{font-size:26px;font-weight:600;line-height:1.5}.mmcard p{margin:6px 0;font-size:15px}
 .mmsize{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
 .mmsize .mmcard p{font-family:'Noto Sans Myanmar',system-ui;margin:4px 0}.mmsize .en{font:16px/1.6 system-ui,sans-serif;margin:0}
 .mmsize .tag{font:600 12px/1.5 system-ui,sans-serif;color:#71717a;margin-bottom:6px}
@@ -349,8 +349,8 @@ ${["calm", "bold", "warm", "serious", "dense", "elegant"].map((t) => `<button da
 <div class="mmbest"><b>Pyidaungsu:</b> the official standard font; host the file and load it with <code>next/font/local</code>. <b>Myanmar Text</b> (Windows) and <b>Myanmar Sangam MN</b> (Apple) are only fallbacks.</div></div>
 </div>
 <h2 style="margin-top:32px">Myanmar size</h2>
-<p class="lead">At the same size, Myanmar looks bigger and heavier than English. Set it a little smaller: 92% is the default (token <code>--mm-scale</code>), between 88% and 95%. Myanmar body never goes under 14px, and form fields stay at 16px.</p>
-<div class="mmsize"><div class="mmcard"><div class="tag">100% · same size as English (too big)</div><p class="en">Book a table in seconds. Fri 18 Dec · 2 guests</p><p style="font-size:16.0px">စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူပါ။ သောကြာ ၁၈ ဒီဇင်ဘာ · ၂ ယောက်</p></div><div class="mmcard"><div class="tag">92% · default</div><p class="en">Book a table in seconds. Fri 18 Dec · 2 guests</p><p style="font-size:14.7px">စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူပါ။ သောကြာ ၁၈ ဒီဇင်ဘာ · ၂ ယောက်</p></div><div class="mmcard"><div class="tag">88% · smallest allowed</div><p class="en">Book a table in seconds. Fri 18 Dec · 2 guests</p><p style="font-size:14.1px">စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူပါ။ သောကြာ ၁၈ ဒီဇင်ဘာ · ၂ ယောက်</p></div></div></section>
+<p class="lead">At the same size, Myanmar looks bigger and heavier than English. Set it a little smaller: 94% is the default (token <code>--mm-scale</code>), between 88% and 100%; that gives the 15px body text Myanmar news and telecom sites use. Line-height 1.7. Myanmar body never goes under 14px, and form fields stay at 16px.</p>
+<div class="mmsize"><div class="mmcard"><div class="tag">100% · same size as English (looks bigger)</div><p class="en">Book a table in seconds. Fri 18 Dec · 2 guests</p><p style="font-size:16.0px">စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူပါ။ သောကြာ ၁၈ ဒီဇင်ဘာ · ၂ ယောက်</p></div><div class="mmcard"><div class="tag">94% · default</div><p class="en">Book a table in seconds. Fri 18 Dec · 2 guests</p><p style="font-size:15px">စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူပါ။ သောကြာ ၁၈ ဒီဇင်ဘာ · ၂ ယောက်</p></div><div class="mmcard"><div class="tag">88% · smallest allowed</div><p class="en">Book a table in seconds. Fri 18 Dec · 2 guests</p><p style="font-size:14.1px">စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူပါ။ သောကြာ ၁၈ ဒီဇင်ဘာ · ၂ ယောက်</p></div></div></section>
 </div>
 ${presets.map(detailHtml).join("\n")}
 <script>

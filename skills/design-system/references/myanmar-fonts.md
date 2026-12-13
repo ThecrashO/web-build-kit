@@ -10,7 +10,7 @@ properly and mixes badly with Unicode content. If old content is in Zawgyi, conv
 | Noto Sans Myanmar | Clean sans | 100 to 900 | Body text and app UI. The safe default. |
 | Noto Serif Myanmar | Serif with stroke contrast | 100 to 900 | Headings on editorial, cultural and premium sites |
 | Padauk | Traditional book style, very readable | 400, 700 only | Long reading, education, religious and community sites |
-| Pyidaungsu | Official standard font | Not on Google Fonts | When the client or a government body requires it |
+| Pyidaungsu | Official standard font, familiar to Myanmar readers | Not on Google Fonts | Banks, telecoms, government and other "official" brands (common on Myanmar corporate sites), or when the client requires it |
 
 Each preset in [presets.md](presets.md) names a Myanmar heading font and body font. The human can swap them;
 compare them in the gallery's "Myanmar fonts" section.
@@ -19,8 +19,9 @@ Rules:
 
 - At most two Myanmar fonts (one for headings, one for body); one is often enough.
 - Load only the weights you use, usually 400 and 700 (Padauk has nothing else). Myanmar font files are large.
-- Line-height around 1.8 for Myanmar body text and 1.5 to 1.6 for Myanmar headings, so stacked characters
-  aren't clipped. Never set a fixed height on boxes that hold Myanmar text.
+- Line-height around 1.7 for Myanmar body text (1.6 to 1.85) and around 1.5 for Myanmar headings, so stacked
+  characters don't touch the next line. Noto Sans Myanmar is tall: keep it at 1.7 or more. Never set a fixed height
+  on boxes that hold Myanmar text.
 - Myanmar has no capital letters: never use `uppercase` or letter-spacing on Myanmar text.
 - Set Myanmar text a little smaller than Latin text; see "Size" below.
 
@@ -32,14 +33,14 @@ as a Latin x-height but rounder, and stacked vowels and medials reach far above 
 
 | | Value | Floor |
 |---|---|---|
-| Myanmar scale | **92%** of the Latin size (DESIGN.md token `--mm-scale`, range 88% to 95%) | never below 88% |
-| Body on phones | 16px Latin, so about 14.7px Myanmar | Myanmar body never under 14px |
-| Helper text, labels | 14px Latin, so about 12.9px Myanmar | never under 12.5px |
+| Myanmar scale | **94%** of the Latin size (DESIGN.md token `--mm-scale`, range 88% to 100%) | never below 88% |
+| Body | 16px Latin, so about 15px Myanmar (what Myanmar news and telecom sites use) | 15px on reading pages, 14px in dense app UI |
+| Helper text, labels, menus | 14px Latin, so about 13px Myanmar | never under 12.5px |
 | Headings | same scale, and weight 600 instead of 700 (Myanmar bold looks heavy) | |
 | Form fields | keep the computed font-size at 16px, or iPhones zoom in on focus | 16px |
 
 Tune the scale by eye with the human: put a Myanmar and an English line side by side and pick the scale where
-they look the same size. Then keep the line-height at 1.8; smaller text still needs the room.
+they look the same size. Then keep the line-height at about 1.7; smaller text still needs the room.
 
 **Best way: `size-adjust` on the Myanmar font.** It shrinks only the Myanmar glyphs, so English words, brand names
 and numbers in the same line keep their size, and the computed font-size stays the same (form fields stay at 16px).
@@ -57,7 +58,7 @@ export const mmSans = localFont({
   ],
   variable: "--font-mm",
   display: "swap",
-  declarations: [{ prop: "size-adjust", value: "92%" }],
+  declarations: [{ prop: "size-adjust", value: "94%" }],
 });
 ```
 
@@ -65,8 +66,8 @@ export const mmSans = localFont({
 pages, so prefer the way above for mixed text.
 
 ```css
-:lang(my) body { font-size: calc(1rem * var(--mm-scale, 0.92)); }
-:lang(my) :is(h1, h2, h3, h4) { font-size: calc(1em * var(--mm-scale, 0.92)); font-weight: 600; }
+:lang(my) body { font-size: calc(1rem * var(--mm-scale, 0.94)); }
+:lang(my) :is(h1, h2, h3, h4) { font-size: calc(1em * var(--mm-scale, 0.94)); font-weight: 600; }
 :lang(my) :is(input, textarea, select) { font-size: max(16px, 1em); }
 ```
 
@@ -98,8 +99,8 @@ export const mmSerif = Noto_Serif_Myanmar({
 --font-heading: var(--font-latin-heading, var(--font-latin)), var(--font-mm-heading, var(--font-mm)), system-ui, sans-serif;
 
 /* Myanmar line-height */
-:lang(my) { line-height: 1.8; }
-:lang(my) :is(h1, h2, h3) { line-height: 1.6; }
+:lang(my) { line-height: 1.7; }
+:lang(my) :is(h1, h2, h3) { line-height: 1.5; }
 ```
 
 - Add the font `variable` classes to `<html>` in the root layout and set `lang` from the current locale
@@ -107,9 +108,35 @@ export const mmSerif = Noto_Serif_Myanmar({
 - For Padauk use `Padauk({ subsets: ["myanmar"], weight: ["400", "700"], … })`.
 - Check the export names and options against the installed Next.js docs before writing.
 
+## What professional Myanmar sites do
+
+Measured in December 2026 on the Myanmar pages of a telecom with its own brand font, a state telecom, a private
+bank and two news sites. Learn from the numbers; don't copy their brand, fonts or layouts.
+
+| What | What they do | What the kit takes from it |
+|---|---|---|
+| Font | Pyidaungsu self-hosted (state telecom, bank), an older Unicode font self-hosted (news), a custom brand font that covers both Latin and Myanmar (telecom) | Always load a Myanmar font. Pyidaungsu is a familiar choice for official brands. A brand can pick a Latin and a Myanmar font that look alike. |
+| Body size | 15 to 16px | Myanmar body about 15px (94% of 16px) |
+| Body line-height | 1.5 (compact brand font) to 1.85 (Pyidaungsu); news sites 1.6 to 1.75 | 1.7 by default |
+| Headings | 24 to 36px, line-height 1.33 to 1.5, weight 500 to 700 | line-height about 1.5, weight 600 |
+| Menus, meta, captions | 12 to 14px | 13px or more |
+| Letter-spacing, uppercase | none on Myanmar text | the same rule |
+
+Mistakes seen on the same sites, which the kit forbids:
+
+- **Myanmar text baked into banner images.** It can't be searched, read aloud, translated or resized, and it is
+  blurry on sharp screens. Put real text over the image instead.
+- **No Myanmar font set**, only a Latin one. Myanmar text then falls back to whatever each phone has and looks
+  different on every device.
+- **`<html lang="en-US">` on Myanmar pages.** Screen readers read it wrongly and `:lang(my)` rules don't apply. Set
+  `lang="my"` on Myanmar pages.
+- **Menu labels wrapping onto two lines** because Myanmar labels are longer. Use shorter labels or fewer menu items,
+  and check the menu at every width in `my`.
+- **A "Zawgyi" switch.** Some older sites still offer one. Build Unicode only; don't add a Zawgyi version.
+
 ## Pyidaungsu (self-hosted)
 
-Use it only when required. It is not on Google Fonts.
+It is not on Google Fonts.
 
 1. Ask the human to download the Unicode Pyidaungsu font files from an official source and confirm the license
    allows web use. Don't download fonts from unknown sites.
