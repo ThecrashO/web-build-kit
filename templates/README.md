@@ -17,4 +17,4 @@ Copy a template into a new folder:
 npx giget@latest gh:ThecrashO/web-kit/templates/app my-new-app
 ```
 
-Until these exist, the `project-kickoff` skill starts projects with `create-next-app`.
+Until these exist, the `web-starter` skill builds the base project.

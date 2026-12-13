@@ -27,6 +27,8 @@ and say how to check it.
 - [ ] No sideways scrolling on a phone
 - [ ] Buttons and links are easy to tap (about 44px high); body text is at least 16px
 - [ ] Every link works; no 404s
+- [ ] Both languages: no missing translations, Myanmar text not clipped
+- [ ] Both themes: readable, nothing invisible in dark mode
 - [ ] A custom 404 page and error page exist (`app/not-found.tsx`, `app/error.tsx`)
 
 ## 3. Forms and flows
@@ -48,6 +50,8 @@ and say how to check it.
 
 - [ ] Images use `next/image`; no image file over about 300 KB
 - [ ] Fonts use `next/font`
+- [ ] Database: indexes on filtered and sorted columns, no queries inside loops, long lists paginated
+- [ ] No fetch waterfalls on the main pages; no development-only scripts or CDN builds in production
 - [ ] Lighthouse on mobile, run on the deployed URL (Chrome DevTools or PageSpeed Insights): Performance 90+,
       Accessibility 95+, SEO 95+
 
@@ -57,6 +61,8 @@ and say how to check it.
 - [ ] `git ls-files | grep -i env` shows only `.env.example`
 - [ ] Every Server Action and API route that changes data checks the logged-in user
 - [ ] Row Level Security is on for every Supabase table
+- [ ] Storage buckets are private unless their files are meant to be public
+- [ ] An `audit` report from the last 7 days has no open Critical or High findings
 - [ ] `npm audit` shows no high or critical issues
 - [ ] Public forms (contact, sign up) have rate limiting or bot protection
 
@@ -73,7 +79,8 @@ and say how to check it.
 - [ ] Custom domain connected, HTTPS works, `www` and non-`www` go to one address
 - [ ] Analytics is on
 - [ ] Error monitoring is on, so crashes are reported
-- [ ] Apps: database backups are on
+- [ ] Apps: database backups are on, and one restore has been tested
+- [ ] `docs/DEPLOYMENT.md` exists (see the `deploy` skill)
 - [ ] A privacy policy page exists if any personal data is collected; a terms page for apps; a cookie notice
       if tracking cookies are used
 - [ ] The owner can log in to the domain registrar, GitHub, hosting, database and email provider

@@ -2,14 +2,16 @@
 
 ## ဒီ repo က ဘာလဲ
 
-Website နဲ့ web app တွေကို AI coding agent နဲ့ ဆောက်တဲ့အခါ project တိုင်းမှာ ပြန်သုံးဖို့ skill တွေ၊ template တွေကို
-စုထားတဲ့ repo ဖြစ်ပါတယ်။
+Website နဲ့ web app တွေကို AI coding agent နဲ့ ဆောက်တဲ့အခါ project တိုင်းမှာ ပြန်သုံးဖို့ skill တွေ၊ MCP server
+တွေ၊ template တွေကို စုထားတဲ့ repo ဖြစ်ပါတယ်။ Idea ကနေ live တင်ပြီး စစ်ဆေးပြီးတဲ့အထိ အဆင့်တိုင်းကို ဖုံးထားပါတယ်။
 
-**Agent Plugins** ဆိုတဲ့ open standard နဲ့ ရေးထားပါတယ်။ ဒါကြောင့် Claude တစ်ခုတည်းအတွက် မဟုတ်ဘဲ Codex, Cursor,
-GitHub Copilot, VS Code, Gemini CLI, Claude Code စတဲ့ agent အများစုမှာ သုံးလို့ရပါတယ်။
+**Agent Plugins** open standard နဲ့ ရေးထားလို့ Codex, Cursor, GitHub Copilot, VS Code, Gemini CLI, Claude Code
+စတဲ့ agent အများစုမှာ သုံးလို့ရပါတယ်။
 
-- `plugin.json` — plugin ရဲ့ အမည်နဲ့ အချက်အလက် (ဒီဖိုင်ကြောင့် repo တစ်ခုလုံးကို plugin တစ်ခုအဖြစ် install လုပ်လို့ရတယ်)
-- `skills/<အမည်>/SKILL.md` — skill တစ်ခုချင်းစီ (Agent Skills standard)
+- `plugin.json` — plugin ရဲ့ အမည်နဲ့ version
+- `skills/<အမည်>/SKILL.md` — skill တစ်ခုချင်းစီ
+- `mcp.json` — agent သုံးမယ့် MCP server များ
+- `CLAUDE.md` — `AGENTS.md` ကို ညွှန်ပြတဲ့ စာကြောင်းတစ်ကြောင်းတည်း
 
 ## အစိတ်အပိုင်း ၃ မျိုး
 
@@ -19,55 +21,83 @@ GitHub Copilot, VS Code, Gemini CLI, Claude Code စတဲ့ agent အမျာ
 | Skill | ထပ်ခါထပ်ခါ လုပ်ရတဲ့ အလုပ်တစ်ခုအတွက် အဆင့်ဆင့် ညွှန်ကြားချက်။ အဲဒီအလုပ် ရောက်လာမှ agent က ဖတ်တယ် | `skills/` |
 | AGENTS.md | Project တစ်ခုထဲမှာ agent အမြဲ လိုက်နာရမယ့် စည်းမျဉ်း | Project ရဲ့ root folder |
 
-**အဓိက စည်းမျဉ်း:** AI သိပြီးသားအရာ (React, CSS, SQL ရေးနည်း) အတွက် skill မရေးပါနဲ့။
-**သင့်ရဲ့ ဆုံးဖြတ်ချက်** (ဘယ် stack သုံးမလဲ၊ folder ဘယ်လိုစီမလဲ)၊ **သင့်ရဲ့ လုပ်ငန်းစဉ်** (checklist, deploy အဆင့်)
-နဲ့ **AI ထပ်ခါထပ်ခါ မှားတဲ့အရာ** တွေကိုသာ ရေးပါ။
+**အဓိက စည်းမျဉ်း:** AI သိပြီးသားအရာအတွက် skill မရေးပါနဲ့။ **သင့်ရဲ့ ဆုံးဖြတ်ချက်**၊ **သင့်ရဲ့ လုပ်ငန်းစဉ်** နဲ့
+**AI ထပ်ခါထပ်ခါ မှားတဲ့အရာ** တွေကိုသာ ရေးပါ။ Skill ဆိုတာ ကျွမ်းကျင်သူ တစ်ယောက် ကိုယ်တိုင်လုပ်ရင် လုပ်မယ့်
+ပုံစံအတိုင်း AI ကို သင်ပေးထားတာပါ။
 
-## Skill တွေ
+## လုပ်ငန်းစဉ်
 
-ယခု ပါပြီးသား:
+```
+idea ─► project-kickoff ─► web-starter ─► add-feature ─┬─► test-changes
+                                              ▲         ├─► spec-maintainer
+                                              │         └─► verify
+                                              └── နောက် feature
+v1 ပြီး ─► test-review ─► audit ─► launch-checklist ─► deploy ─► live (လစဉ် audit)
+
+mentor: "အခု ဘယ်အဆင့်ရောက်နေလဲ၊ နောက် ဘာလုပ်ရမလဲ" မေးချင်တိုင်း
+```
+
+## Skill များ
 
 | Skill | ဘယ်အချိန် သုံးမလဲ |
 |---|---|
-| `project-kickoff` | Idea ရှိပြီး code မရှိသေးတဲ့အချိန်။ မေးခွန်းမေးမယ်၊ `SPEC.md` ရေးမယ်၊ project ကို စတင်ပေးမယ် |
-| `stack-rules` | Code ရေးတိုင်း။ သုံးမယ့် tool တွေ၊ folder ပုံစံ၊ code စည်းမျဉ်း |
-| `launch-checklist` | Live မတင်ခင်။ build, mobile, form, SEO, speed, security, setup အားလုံး စစ်မယ် |
+| `mentor` | ဘယ်အချိန်မဆို — ဘယ်အဆင့်ရောက်နေလဲ၊ နောက်ဘာလုပ်ရမလဲ၊ ရှင်းပြပါ၊ ဒါမှန်လား |
+| `project-kickoff` | Idea ရှိပြီး code မရှိသေးချိန်။ မေးခွန်းမေး → `PROJECT_SPEC.md` → project, Git, private GitHub repo |
+| `web-starter` | အခြေခံ app: layout, dark mode, English/မြန်မာ, login, form, test |
+| `stack-rules` | Code ရေးတိုင်း လိုက်နာရမယ့် tool, folder, performance, ဘာသာစကား စည်းမျဉ်း |
+| `add-feature` | Feature ဆောက်ချိန်: branch → plan → data → server → UI → test → review → merge |
+| `test-changes` | Code ပြင်ပြီးတိုင်း အရေးကြီးတဲ့ test အနည်းငယ် ရေးပြီး run |
+| `spec-maintainer` | `PROJECT_SPEC.md` ကို code နဲ့ ကိုက်ညီအောင် ထိန်းသိမ်း |
+| `verify` | သီးခြား code review (code မပြင်ဘူး၊ report ပဲ ပေး) |
+| `test-review` | Test အားလုံးကို သီးခြား စစ်ဆေး |
+| `audit` | Security, performance, reliability သီးခြားစစ်ဆေးပြီး `audits/` ထဲ report သိမ်း |
+| `launch-checklist` | Live မတင်ခင် |
+| `deploy` | Vercel + Supabase တင်ခြင်း၊ update၊ rollback၊ `docs/DEPLOYMENT.md` ရေးခြင်း |
 
-နောက်ထပ် ထည့်ရန် (project အစစ် တစ်ခုဆောက်ပြီးမှ): `design-system`, `add-feature`, `database`,
-`security-check`, `seo-performance`
+**သီးခြား (independent) စစ်ဆေးတဲ့ skill တွေ** (`verify`, `test-review`, `audit`) ကို code ရေးတဲ့ agent ကိုယ်တိုင်
+မဟုတ်ဘဲ တခြား agent၊ subagent ဒါမှမဟုတ် session အသစ်နဲ့ run ပါ။ ကိုယ်ရေးတဲ့ code ကို ကိုယ်တိုင်စစ်ရင် အမှား
+မမြင်တတ်တာ လူရော AI ရော အတူတူပါပဲ။
 
-## Stack (သုံးမယ့် tool များ)
+## MCP server များ
 
-Next.js + TypeScript + Tailwind CSS + shadcn/ui + Supabase (database, login, file) + Vercel (hosting)
+| Server | ဘာအတွက်လဲ |
+|---|---|
+| Context7 | Library docs အသစ်ဆုံး — AI က မှတ်ဉာဏ်ဟောင်းနဲ့ မရေးအောင် |
+| Vercel | Deploy, log, env variable |
+| Supabase | Database ကို ဖတ်ရုံသာ (read-only)။ ပြင်တာက migration ဖိုင်နဲ့ပဲ |
+| Playwright | ဖုန်းအရွယ်နဲ့ စစ်ဖို့ browser အစစ် |
 
-Website ရော web app ရော **stack တစ်ခုတည်း** သုံးပါ။ Framework အများကြီး မလိုပါ။
+Key တွေ ဒီ repo ထဲမှာ မသိမ်းထားပါ။ Vercel နဲ့ Supabase ကို ပထမအကြိမ်သုံးတဲ့အခါ sign in လုပ်ခိုင်းပါလိမ့်မယ်။
 
 ## ဘာတွေ သိထားရမလဲ
 
 ### ၁။ သင်ကိုယ်တိုင် လုပ်ရမယ် (AI မလုပ်ပေးနိုင်)
 
 - **ဘာဆောက်မလဲ၊ ဘာဖြုတ်မလဲ ဆုံးဖြတ်ခြင်း** — AI က feature အများကြီး ထည့်ချင်တတ်တယ်
+- **PROJECT_SPEC.md ကို အစအဆုံး ဖတ်ခြင်း** — session အသစ်တိုင်း ဒီ spec ကနေ စတာမို့ မှားနေရင် အကုန်မှားမယ်
 - **တကယ် အလုပ်လုပ်လား စစ်ခြင်း** — User တစ်ယောက်လို နှိပ်ကြည့်ပါ။ Build အောင်တာနဲ့ feature အလုပ်လုပ်တာ မတူပါ
-- **Git အခြေခံ** (commit, branch, revert) — AI က တစ်ခုခု ပျက်သွားရင် နောက်ပြန်ဆုတ်တဲ့ ခလုတ်ပါ
-- **Secret (key, password) တွေ ဘယ်မှာထားလဲ၊ ဘယ်သူ ဘယ် data မြင်ရလဲ** — ဒီနေရာမှာ မှားရင် ငွေကုန်တယ်၊ data ပေါက်တယ်
-- **Account တွေကို ကိုယ်ပိုင်ထားပါ** — domain, GitHub, Vercel, Supabase, Stripe ကို ကိုယ့်နာမည်နဲ့ ဖွင့်ပြီး လစဉ် ကုန်ကျငွေကို သိထားပါ
-- **ဒီဇိုင်း ကောင်း/မကောင်း ဆုံးဖြတ်ခြင်း** — AI ရဲ့ default ဒီဇိုင်းက ရိုးရိုးပဲ ဖြစ်တတ်တယ်
+- **Git အခြေခံ** (commit, branch, merge, revert) — AI က တစ်ခုခု ပျက်သွားရင် နောက်ပြန်ဆုတ်တဲ့ ခလုတ်ပါ
+- **Secret (key, password) တွေ ဘယ်မှာထားလဲ၊ ဘယ်သူ ဘယ် data မြင်ရလဲ**
+- **Account တွေကို ကိုယ်ပိုင်ထားပါ** — domain, GitHub, Vercel, Supabase ကို ကိုယ့်နာမည်နဲ့ ဖွင့်ပြီး ကုန်ကျငွေကို သိထားပါ
+- **ဒီဇိုင်း ကောင်း/မကောင်း ဆုံးဖြတ်ခြင်း**
+- **တာဝန်ယူခြင်း** — AI မှားရင် AI ကို အပြစ်ပုံချလို့ မရပါ။ ခိုင်းတဲ့သူက တာဝန်ယူရတယ်
 
-### ၂။ သင်ရော AI ရော နှစ်ဦးစလုံး သိရမယ် (အခေါ်အဝေါ် တူဖို့)
+### ၂။ သင်ရော AI ရော နှစ်ဦးစလုံး သိရမယ်
 
-သင်က **concept (အယူအဆ) အဆင့်** ထိ သိရမယ် — AI ရဲ့ plan ကို ဖတ်ပြီး မှားနေရင် သိနိုင်ဖို့။ Code အဆင့်ကိုတော့ AI က ကိုင်ပါမယ်။
+သင်က **concept (အယူအဆ) အဆင့်** ထိ သိရမယ် — AI ရဲ့ plan ကိုဖတ်ပြီး မှားနေရင် သိနိုင်ဖို့။
 
 - App တစ်ခု ဘယ်လို ချိတ်ဆက်ထားလဲ: frontend → server → database + login (auth)
-- Client code နဲ့ server code — browser က ဘယ် code ကို မြင်ရလဲ
-- Environment variables နဲ့ dev / preview / production ကွာခြားချက်
-- Table, relation, migration ဆိုတာ ဘာလဲ
-- သင့် template ရဲ့ folder ပုံစံ
+- Client code နဲ့ server code — browser က ဘယ် code ကို မြင်ရလဲ (frontend ထဲမှာ secret လုံးဝ မထည့်ရ)
+- Environment variables နဲ့ dev / preview / production
+- Table, relation, migration, index, RLS ဆိုတာ ဘာလဲ
+- Software Development Life Cycle: requirements → planning → design → coding → testing → deployment →
+  documentation → maintenance။ Code ရေးတာက အဆင့်တစ်ခုပဲ ရှိပါတယ်
 - Error message ကို ဖတ်ပြီး လိုအပ်တဲ့ အပိုင်းကို AI ဆီ ကူးပေးနိုင်ခြင်း
 
 ### ၃။ AI လွယ်လွယ် လုပ်ပေးနိုင်တယ် — အလွတ်မကျက်ပါနဲ့
 
-Syntax, CSS layout, component, form, config ဖိုင်, SQL query, regex, test, refactor,
-error ရှင်းပြခြင်း၊ design/screenshot ကို code ပြောင်းခြင်း
+Syntax, CSS layout, component, form, config ဖိုင်, SQL query, regex, test, refactor, error ရှင်းပြခြင်း၊
+design ကို code ပြောင်းခြင်း
 
 ### ၄။ မသင်လည်း ရတယ်
 
@@ -75,40 +105,39 @@ error ရှင်းပြခြင်း၊ design/screenshot ကို code �
 - webpack / Vite ရဲ့ အတွင်းပိုင်း
 - Framework အများကြီး — တစ်ခုတည်း လုံလောက်တယ်
 - LeetCode algorithm ပုစ္ဆာများ
-- အကုန်လုံး ကိုယ်တိုင် အစကနေ ရေးခြင်း — AI ရေးထားတာကို ဖတ်ပြီး "ဘာကြောင့် ဒီလိုရေးတာလဲ" လို့ မေးရင်း သင်ယူပါ
+- အကုန်လုံး ကိုယ်တိုင် အစကနေ ရေးခြင်း — AI ရေးထားတာကို ဖတ်ပြီး "ဘာကြောင့်လဲ" မေးရင်း သင်ယူပါ (`mentor` skill)
 
-### ၅။ AI အားနည်းတဲ့ နေရာ — အမြဲ ပြန်စစ်ပါ
+### ၅။ AI အားနည်းတဲ့ နေရာ — အမြဲ ပြန်စစ်ပါ (`audit` skill)
 
-- **Security နဲ့ login** — route တိုင်းမှာ user ကို စစ်ထားလား
-- **ငွေပေးချေမှု** — ငွေနဲ့ ပတ်သက်တာ အားလုံး
-- **တကယ့် data ပေါ်က migration** — data ပျက်သွားနိုင်တယ်
-- **Library version အဟောင်း** — AI က မနှစ်က API နဲ့ ရေးတတ်တယ်။ ဒါကြောင့် `stack-rules` skill က "docs အစစ်ကို အရင်ဖတ်ပါ" လို့ ညွှန်ကြားထားတယ်
+- **Secret** — frontend code ထဲမှာ API key, password မပါရ
+- **Database လုံခြုံရေး** — Supabase RLS ကို table တိုင်းမှာ ဖွင့်ထားရမယ်
+- **File လုံခြုံရေး** — storage bucket ကို private ထားပါ (public ဖြစ်ရမယ့် ဖိုင်ကလွဲရင်)
+- **Database index နဲ့ query performance** — N+1 query (loop ထဲမှာ query) မရှိရ
+- **UI performance** — မလိုအပ်တဲ့ re-render နဲ့ fetch waterfall
+- **Abuse** — sign up / contact form တွေမှာ rate limit, bot protection
+- **Backup နဲ့ monitoring** — data ပျက်ရင် ပြန်ယူနိုင်ရမယ်၊ error ဖြစ်ရင် သိရမယ်
+- **Library version အဟောင်း** — AI က မနှစ်က API နဲ့ ရေးတတ်တယ် (Context7 MCP နဲ့ docs အသစ် ဖတ်ခိုင်းပါ)
 
 ## သုံးပုံ
 
-1. ဒီ repo ကို GitHub ပေါ် တင်ပါ
-2. Agent တွေထဲ skill ထည့်ပါ:
+1. Agent တွေထဲ skill ထည့်ပါ:
 
    ```bash
    npx skills add ThecrashO/web-kit
    ```
 
-   ကွန်ပျူတာထဲက project အားလုံးမှာ သုံးချင်ရင် `-g` ထည့်ပါ
-3. Project အသစ်: folder အလွတ်မှာ agent ဖွင့်ပြီး *"project-kickoff skill ကို သုံးပါ။ ငါ … ဆောက်ချင်တယ်"* လို့ ပြောပါ
-4. Feature တွေကို တစ်ခုချင်း ဆောက်ပါ
-5. Live မတင်ခင်: *"launch-checklist ကို run ပါ"* လို့ ပြောပါ
+2. Project အသစ်: folder အလွတ်မှာ agent ဖွင့်ပြီး *"project-kickoff skill ကို သုံးပါ။ ငါ … ဆောက်ချင်တယ်"*
+3. Feature တစ်ခုချင်း: *"add-feature နဲ့ … ကို ဆောက်ပါ"*
+4. မသေချာရင်: *"mentor skill ကို သုံးပါ။ အခု ဘယ်အဆင့်ရောက်နေလဲ၊ နောက် ဘာလုပ်ရမလဲ"*
+5. Live မတင်ခင်: *"audit run ပြီး launch-checklist စစ်ပါ"* → *"deploy skill နဲ့ တင်ပါ"*
 
-## တည်ဆောက်မယ့် အစီအစဉ်
+## ကိုးကား
 
-1. **Kit မပါဘဲ project အစစ် တစ်ခု AI နဲ့ အရင်ဆောက်ပါ။** ထပ်ခါထပ်ခါ ပြင်ရတာ၊ ပြောရတာတွေကို မှတ်ထားပါ
-2. အဲဒီ project ကို ချုံ့ပြီး `templates/app/` ဖြစ်အောင် လုပ်ပါ
-3. မှတ်စုတွေကို skill အသစ်တွေအဖြစ် ပြောင်းပါ
-4. Project တိုင်းပြီးရင် `docs/lessons.md` ထဲ ထည့်ပြီး skill တွေကို update လုပ်ပါ
-
-Project အစစ် မဆောက်ခင် ကြိုစီစဉ်ထားတဲ့ kit က ခန့်မှန်းချက်တွေ များတယ်။ Project အစစ်ကနေ ထုတ်ယူထားတဲ့ kit က
-သင် တကယ်အလုပ်လုပ်ပုံနဲ့ ကိုက်ညီတယ်။
+ဒီ kit ရဲ့ လုပ်ငန်းစဉ်ကို ဆရာ အိမောင် (Fairway) ရဲ့ *Vibe Coding လိုတိုရှင်း* နဲ့ *Agentic Coding လိုတိုရှင်း*
+စာအုပ်များမှ နည်းလမ်းများကို ကိုယ်ပိုင်စကားနဲ့ ပြန်ရေးထားခြင်း ဖြစ်ပါတယ်။ အသေးစိတ်ကို စာအုပ်တွေမှာ ဖတ်ပါ:
+[eimaung.com](https://eimaung.com)
 
 ## မှတ်ချက်
 
 Skill ဖိုင်တွေကို အင်္ဂလိပ်လို ရေးထားပါတယ်။ AI agent တွေက အင်္ဂလိပ် ညွှန်ကြားချက်ကို အတိကျဆုံး လိုက်နာလို့ပါ။
-Agent ကို စကားပြောတဲ့အခါတော့ မြန်မာလို ပြောလို့ ရပါတယ်။
+Agent ကို စကားပြောတဲ့အခါတော့ မြန်မာလို ပြောလို့ရပါတယ်။ `mentor` skill က မြန်မာလို ပြန်ဖြေပါလိမ့်မယ်။

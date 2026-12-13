@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "web-kit",
-  "version": "0.1.0",
-  "description": "Skills and templates for building websites and web apps with any AI coding agent.",
+  "version": "0.2.0",
+  "description": "Skills, MCP servers and templates for building websites and web apps with any AI coding agent, from idea to deployment.",
   "repository": "https://github.com/ThecrashO/web-kit",
-  "keywords": ["website", "web-app", "nextjs", "supabase", "skills", "templates"]
+  "keywords": ["website", "web-app", "nextjs", "supabase", "skills", "templates", "myanmar"]
 }

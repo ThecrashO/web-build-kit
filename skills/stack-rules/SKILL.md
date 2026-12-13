@@ -17,8 +17,14 @@ blocks the task, stop and say which rule and why.
 | Styling | Tailwind CSS | No CSS-in-JS; no CSS files besides `globals.css` |
 | UI components | shadcn/ui | Add with `npx shadcn@latest add <component>` |
 | Icons | lucide-react | |
+| Forms | react-hook-form + Zod | shadcn Form component |
 | Validation | Zod | Validate on the server, always |
+| Theme | next-themes | Light, dark, system |
+| Languages | next-intl | `en` and `my`; text in `messages/*.json` |
+| Myanmar font | Noto Sans Myanmar via `next/font/google` | Unicode only, never Zawgyi |
 | Database, login, files | Supabase (Postgres) | `@supabase/ssr` for Next.js |
+| Unit and integration tests | Vitest + Testing Library | `npm test` |
+| Browser tests | Playwright | `npm run test:e2e` |
 | Hosting | Vercel | |
 | Package manager | npm | |
 | Node.js | current LTS | |
@@ -28,8 +34,9 @@ blocks the task, stop and say which rule and why.
 Your memory of these libraries may be out of date. Before writing framework code:
 
 - Next.js: read the version-matched docs in `node_modules/next/dist/docs/` when that folder exists.
-- Anything else: check the installed version in `package.json` and read that version's docs. Do not write APIs
-  from memory for fast-changing libraries (Next.js, Supabase, Tailwind CSS, shadcn/ui).
+- Anything else: check the installed version in `package.json` and read that version's docs, through a docs MCP
+  server such as Context7 when available, otherwise a web search. Do not write APIs from memory for
+  fast-changing libraries (Next.js, Supabase, Tailwind CSS, shadcn/ui, next-intl).
 
 ## Folder layout
 
@@ -75,6 +82,22 @@ Every file in `server/` starts with `import "server-only";`.
   `created_at timestamptz not null default now()`.
 - Table names are plural snake_case: `bookings`, `user_profiles`.
 - Change the schema only by adding a new migration file. Never edit an old one.
+- Add an index for every column used to filter, join or sort large tables.
+- Enforce limits that can race (capacity, stock, one-per-user) with constraints or transactions in the
+  database.
+- Storage buckets are private by default. Make one public only when its files are meant for everyone.
+
+## Performance
+
+- No queries inside loops (N+1): fetch related data in one query.
+- Select only the columns you need; paginate long lists.
+- Load independent data in parallel on the server (`Promise.all`), not one request after another.
+- Keep client components small so state changes don't re-render large parts of the page.
+
+## Languages
+
+- Every user-visible string comes from `messages/en.json` and `messages/my.json`. Add both when adding text.
+- Myanmar text uses the Myanmar font and a taller line-height (around 1.8).
 
 ## Code style
 
@@ -96,4 +119,5 @@ Every file in `server/` starts with `import "server-only";`.
 
 - `npm run build` passes with no errors.
 - `npm run lint` passes.
+- `npm test` passes, with tests for the change (see the `test-changes` skill).
 - The changed page was opened in a browser at phone width and works (or the human was asked to check it).

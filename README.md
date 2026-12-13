@@ -1,57 +1,87 @@
 # web-kit
 
-My kit for building websites and web apps with AI coding agents.
+My kit for building websites and web apps with AI coding agents, from idea to a live, checked deployment.
 
 It is an [Agent Plugin](https://agent-plugins.org/specification), so it works with any agent that supports
 [Agent Skills](https://agentskills.io) or Agent Plugins: Codex, Cursor, GitHub Copilot, VS Code, Gemini CLI,
-Claude Code and many more. Nothing in it is tied to one AI company.
+Claude Code and many more.
 
 မြန်မာလို လမ်းညွှန်: [docs/guide.my.md](docs/guide.my.md)
 
-## What's inside
+## The workflow
 
-| Path | What it is |
-|---|---|
-| `plugin.json` | Agent Plugins manifest. Makes this whole repo one installable plugin. |
-| `skills/` | Step-by-step instructions. An agent loads one when a matching job comes up. |
-| `templates/` | Starter projects to copy when a new project begins (filled in after the first real project). |
-| `docs/decisions.md` | Why each tool in the stack was chosen. |
-| `docs/lessons.md` | Mistakes agents made, and the rule each one turned into. |
-| `AGENTS.md` | Rules for an agent that edits this kit itself. |
+```
+idea ─► project-kickoff ─► web-starter ─► add-feature ─┬─► test-changes
+                                              ▲         ├─► spec-maintainer
+                                              │         └─► verify (independent)
+                                              └── next feature
+v1 done ─► test-review ─► audit ─► launch-checklist ─► deploy ─► live (audit monthly)
+
+mentor: ask any time "where are we / what next?"
+```
 
 ## Skills
 
 | Skill | Use it when |
 |---|---|
-| [`project-kickoff`](skills/project-kickoff/SKILL.md) | You have an idea and no code yet. Interviews you, writes `SPEC.md`, sets up the project. |
-| [`stack-rules`](skills/stack-rules/SKILL.md) | Any time code is written. The fixed stack, folder layout and coding rules. |
-| [`launch-checklist`](skills/launch-checklist/SKILL.md) | Before going live. Checks build, mobile, forms, SEO, speed, security and setup. |
+| [`mentor`](skills/mentor/SKILL.md) | Any time: where are we, what's next, explain this, is this right? |
+| [`project-kickoff`](skills/project-kickoff/SKILL.md) | You have an idea and no code. Questions → approved `PROJECT_SPEC.md` → project, Git, private GitHub repo. |
+| [`web-starter`](skills/web-starter/SKILL.md) | Base app: layout, dark mode, English/Myanmar, login, forms, tests. |
+| [`stack-rules`](skills/stack-rules/SKILL.md) | Any time code is written. The fixed stack, layout, performance and language rules. |
+| [`add-feature`](skills/add-feature/SKILL.md) | Building a feature: branch → plan → data → server → UI → tests → review → merge. |
+| [`test-changes`](skills/test-changes/SKILL.md) | After changing code: a few high-value tests, run only what's relevant. |
+| [`spec-maintainer`](skills/spec-maintainer/SKILL.md) | Keep `PROJECT_SPEC.md` true to the code. |
+| [`verify`](skills/verify/SKILL.md) | Independent code review against the spec. Doesn't edit code. |
+| [`test-review`](skills/test-review/SKILL.md) | Independent review of the whole test suite. |
+| [`audit`](skills/audit/SKILL.md) | Independent security, performance and reliability audit, saved in `audits/`. |
+| [`launch-checklist`](skills/launch-checklist/SKILL.md) | Before going live. |
+| [`deploy`](skills/deploy/SKILL.md) | Vercel + Supabase deployment, updates and rollbacks; writes `docs/DEPLOYMENT.md`. |
 
-Planned next, once a real project shows what they need: `design-system`, `add-feature`, `database`,
-`security-check`, `seo-performance`.
+**Independent** skills work best in a different agent, a subagent or a fresh session: the agent that wrote
+the code is a poor judge of it.
+
+## MCP servers
+
+[`mcp.json`](mcp.json) adds four servers when the kit is installed as a plugin:
+
+| Server | Why |
+|---|---|
+| Context7 | Current library docs, so the agent doesn't code from outdated memory |
+| Vercel | Deployments, logs, env variables |
+| Supabase | Read-only access to your database and docs (writes go through migration files) |
+| Playwright | A real browser to check pages at phone width |
+
+Vercel and Supabase ask you to sign in on first use. No keys are stored in this repo.
 
 ## Install
 
-**Skills into any agent** (detects the agents you have and asks which ones to install to):
+**Skills into any agent** (finds your agents and asks which to install to):
 
 ```bash
 npx skills add ThecrashO/web-kit
 ```
 
-Add `-g` to install for every project on this computer instead of only the current one.
+Add `-g` to install for every project on this computer. This installs skills only; add the MCP servers above in
+your agent's MCP settings.
 
-**As a whole plugin:** in an agent with Agent Plugins support, install from this repo's GitHub URL with that
-agent's own plugin installer. The spec leaves installing to each agent, so the steps differ.
+**As a whole plugin** (skills and MCP servers): in an agent with Agent Plugins support, install from this repo's
+GitHub URL with that agent's plugin installer.
 
-## Use it on a new project
+## Start a project
 
 1. Make an empty folder and open your agent in it.
 2. Say: *"Use the project-kickoff skill. I want to build …"*
-3. Answer its questions, approve `SPEC.md`, and it sets up the project.
-4. Build features one at a time. `stack-rules` keeps the code consistent.
-5. Before going live, say: *"Run the launch-checklist."*
+3. Then, for each feature: *"Use add-feature to build …"*
+4. Lost? *"Use the mentor skill: where are we and what's next?"*
 
 ## Keep it improving
 
-Every time an agent makes a mistake you have to correct, add a row to [`docs/lessons.md`](docs/lessons.md) and
-turn it into a rule in the matching skill. Bump `version` in `plugin.json` when skills change.
+When an agent makes the same mistake twice, add a row to [`docs/lessons.md`](docs/lessons.md) and turn it into a
+rule in the matching skill. Bump `version` in `plugin.json` when skills change.
+
+## Credits
+
+The workflow (spec-first planning, starter skills, spec maintenance, independent test, verify and audit
+reviews, deployment knowledge captured as a skill, post-launch safety checks) is adapted from Ei Maung's books
+*Vibe Coding လိုတိုရှင်း* and *Agentic Coding လိုတိုရှင်း* (Fairway, 2026). This kit is written in its own words
+and does not reproduce the books. Read them at [eimaung.com](https://eimaung.com).

@@ -2,7 +2,14 @@
 
 This repo is an Agent Plugin ([spec](https://agent-plugins.org/specification)): `plugin.json` at the root and
 skills in `skills/<name>/SKILL.md` ([Agent Skills format](https://agentskills.io/specification)).
-`templates/` and `docs/` are for humans; agents installing the plugin do not load them.
+MCP servers are in `mcp.json` (same spec). `templates/` and `docs/` are for humans; agents installing the
+plugin do not load them. `CLAUDE.md` only points to this file.
+
+## mcp.json
+
+- Only `streamable-http` servers (with `url`) or `stdio` servers (with a single `command` plus `args`).
+- Never put keys, tokens or passwords in `mcp.json`. Prefer servers that sign in with OAuth.
+- Database servers stay read-only.
 
 ## Editing skills
 
