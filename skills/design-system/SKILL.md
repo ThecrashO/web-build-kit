@@ -17,6 +17,8 @@ needs:
   search, personality tags, and for each preset its typography, components and sample screens, light and dark.
 - [references/patterns.md](references/patterns.md): layouts for common pages (landing, pricing, dashboard,
   list, detail, form, settings, sign in, booking) and the states every screen needs.
+- [references/myanmar-fonts.md](references/myanmar-fonts.md): the Myanmar font choices, setup with
+  `next/font`, Pyidaungsu, and line-height rules.
 - [references/inspiration.md](references/inspiration.md): outside resources, only when nothing here fits.
 
 ## Step 1: Ask three questions
@@ -58,8 +60,8 @@ Rules for the values:
 - **Color:** semantic names (background, foreground, primary, muted, accent, destructive, border, ring), each
   with light and dark values. One brand color for primary actions; everything else neutral. Text and controls
   reach 4.5:1 contrast (3:1 for large text and icons). Check each pair and write the ratio down.
-- **Type:** at most 5 sizes, 2 weights for body and headings. Body at least 16px. Myanmar text uses Noto Sans
-  Myanmar with line-height around 1.8.
+- **Type:** at most 5 sizes, 2 weights for body and headings. Body at least 16px. Myanmar text uses the preset's
+  Myanmar fonts (or the human's choice from `references/myanmar-fonts.md`) with line-height around 1.8.
 - **Spacing:** a 4px base scale (4, 8, 12, 16, 24, 32, 48, 64). Related things closer, groups further apart.
 - **Radius and shadow:** one radius family and at most 2 shadow levels.
 - **Layout:** content max width, page padding at each breakpoint, grid.

@@ -83,6 +83,11 @@ AI ရဲ့ UI ရိုးနေတာက ဒီဇိုင်း ဆုံ�
 | `references/patterns.md` | Landing, pricing, dashboard, list, detail, form, settings, login, onboarding, booking/checkout စာမျက်နှာ ပုံစံများ (wireframe နဲ့) |
 | `references/inspiration.md` | ဒီထဲမှာ မကိုက်မှသာ ကြည့်ရန် အပြင်က resource များ |
 
+**မြန်မာ font ၃ မျိုး** — Noto Sans Myanmar (ရိုးရှင်း၊ default)၊ Noto Serif Myanmar (ခေါင်းစဉ်အတွက် လှပ)၊ Padauk
+(ရိုးရာစာအုပ်ပုံစံ၊ စာရှည်ဖတ်ရလွယ်)။ Preset တိုင်းမှာ မြန်မာ font တစ်မျိုးစီ သတ်မှတ်ထားပြီး gallery ရဲ့
+"Myanmar fonts" အပိုင်းမှာ ယှဉ်ကြည့်နိုင်ပါတယ်။ Pyidaungsu လိုအပ်ရင် `references/myanmar-fonts.md` မှာ သုံးနည်း ပါပါတယ်။
+Zawgyi font လုံးဝ မသုံးပါနဲ့။
+
 သုံးပုံ: gallery ကိုဖွင့်ပြီး ကြိုက်တာရွေး → *"design-system skill ကို calm-wellness preset နဲ့ သုံးပါ"*။
 မရွေးတတ်ရင် skill က မေးခွန်း ၃ ခု (ခံစားချက်၊ အရောင်၊ သိပ်သည်းမှု) မေးပြီး preset ၂-၃ ခု အကြံပြုပါလိမ့်မယ်။
 

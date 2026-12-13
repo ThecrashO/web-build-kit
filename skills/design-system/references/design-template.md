@@ -19,7 +19,8 @@
 
 ## Typography
 
-Fonts: <Latin font>, Noto Sans Myanmar for `my`.
+Fonts: headings <Latin font> + <Myanmar font>, body <Latin font> + <Myanmar font> (see the design-system
+skill's references/myanmar-fonts.md).
 
 | Token | Size / line-height (en) | Line-height (my) | Weight | Used for |
 |---|---|---|---|---|

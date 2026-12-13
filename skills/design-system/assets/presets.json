@@ -9,7 +9,9 @@
       "avoidFor": "brands that must feel warm or playful",
       "fonts": {
         "heading": "Inter",
-        "body": "Inter"
+        "body": "Inter",
+        "myanmarHeading": "Noto Sans Myanmar",
+        "myanmarBody": "Noto Sans Myanmar"
       },
       "radius": "0.5rem",
       "density": "balanced",
@@ -69,7 +71,9 @@
       "avoidFor": "finance, legal, enterprise tools",
       "fonts": {
         "heading": "Nunito",
-        "body": "DM Sans"
+        "body": "DM Sans",
+        "myanmarHeading": "Padauk",
+        "myanmarBody": "Padauk"
       },
       "radius": "1rem",
       "density": "airy",
@@ -129,7 +133,9 @@
       "avoidFor": "playful or youth products",
       "fonts": {
         "heading": "IBM Plex Sans",
-        "body": "IBM Plex Sans"
+        "body": "IBM Plex Sans",
+        "myanmarHeading": "Noto Sans Myanmar",
+        "myanmarBody": "Noto Sans Myanmar"
       },
       "radius": "0.375rem",
       "density": "balanced",
@@ -189,7 +195,9 @@
       "avoidFor": "dense data screens, conservative audiences",
       "fonts": {
         "heading": "Space Grotesk",
-        "body": "Inter"
+        "body": "Inter",
+        "myanmarHeading": "Noto Sans Myanmar",
+        "myanmarBody": "Noto Sans Myanmar"
       },
       "radius": "0.75rem",
       "density": "airy",
@@ -249,7 +257,9 @@
       "avoidFor": "dashboards and form-heavy apps",
       "fonts": {
         "heading": "Fraunces",
-        "body": "Inter"
+        "body": "Inter",
+        "myanmarHeading": "Noto Serif Myanmar",
+        "myanmarBody": "Noto Sans Myanmar"
       },
       "radius": "0.25rem",
       "density": "airy",
@@ -309,7 +319,9 @@
       "avoidFor": "products that must feel fast or technical",
       "fonts": {
         "heading": "Manrope",
-        "body": "Manrope"
+        "body": "Manrope",
+        "myanmarHeading": "Noto Sans Myanmar",
+        "myanmarBody": "Noto Sans Myanmar"
       },
       "radius": "1.25rem",
       "density": "airy",
@@ -369,7 +381,9 @@
       "avoidFor": "marketing pages",
       "fonts": {
         "heading": "Inter",
-        "body": "Inter"
+        "body": "Inter",
+        "myanmarHeading": "Noto Sans Myanmar",
+        "myanmarBody": "Noto Sans Myanmar"
       },
       "radius": "0.375rem",
       "density": "compact",
@@ -429,7 +443,9 @@
       "avoidFor": "tools where red could be mistaken for errors",
       "fonts": {
         "heading": "Plus Jakarta Sans",
-        "body": "Plus Jakarta Sans"
+        "body": "Plus Jakarta Sans",
+        "myanmarHeading": "Noto Sans Myanmar",
+        "myanmarBody": "Noto Sans Myanmar"
       },
       "radius": "0.625rem",
       "density": "balanced",
@@ -489,7 +505,9 @@
       "avoidFor": "tech products and dense apps",
       "fonts": {
         "heading": "Playfair Display",
-        "body": "DM Sans"
+        "body": "DM Sans",
+        "myanmarHeading": "Noto Serif Myanmar",
+        "myanmarBody": "Padauk"
       },
       "radius": "0.5rem",
       "density": "airy",

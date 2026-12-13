@@ -26,9 +26,11 @@ The target folder layout is in [references/blueprint.md](references/blueprint.md
    `messages/en.json` and `messages/my.json`; none is hard-coded. Language switcher in the header.
    - Sites: put the locale in the URL (`/en/...`, `/my/...`) so search engines index both languages.
    - Apps: keep the locale in a cookie, without a URL prefix.
-5. **Myanmar font:** load Noto Sans Myanmar through `next/font/google` with the `myanmar` subset and use it when
-   the locale is `my`. Give Myanmar text a taller line-height (around 1.8) so stacked characters are not cut
-   off. Myanmar text must be Unicode, never Zawgyi.
+5. **Myanmar font:** load the Myanmar fonts that `DESIGN.md` names (default Noto Sans Myanmar) through
+   `next/font/google` with the `myanmar` subset, placed after the Latin font in each font stack, as the
+   `design-system` skill's `references/myanmar-fonts.md` shows. Set `<html lang>` from the locale and give
+   Myanmar text a taller line-height (around 1.8) so stacked characters are not cut off. Unicode only, never
+   Zawgyi.
 6. **Layout:** header (logo, navigation, theme toggle, language switcher, user menu for apps), footer, mobile
    menu, `app/not-found.tsx`, `app/error.tsx`, and a `loading.tsx` for slow routes.
 7. **Pages:**

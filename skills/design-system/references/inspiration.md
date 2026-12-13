@@ -30,7 +30,7 @@ site's design or content.
 | [UI Colors](https://uicolors.app) | Turn one brand color into a full 50 to 950 scale |
 | [WebAIM contrast checker](https://webaim.org/resources/contrastchecker/) | Check any text and background pair |
 | [Google Fonts](https://fonts.google.com) | Fonts that `next/font/google` can load |
-| [Noto Sans Myanmar](https://fonts.google.com/noto/specimen/Noto+Sans+Myanmar), [Padauk](https://fonts.google.com/specimen/Padauk) | Unicode Myanmar fonts |
+| [Noto Sans Myanmar](https://fonts.google.com/noto/specimen/Noto+Sans+Myanmar), [Noto Serif Myanmar](https://fonts.google.com/noto/specimen/Noto+Serif+Myanmar), [Padauk](https://fonts.google.com/specimen/Padauk) | Unicode Myanmar fonts (compare them in the gallery) |
 
 ## Images
 

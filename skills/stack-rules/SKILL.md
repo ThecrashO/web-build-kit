@@ -21,7 +21,7 @@ blocks the task, stop and say which rule and why.
 | Validation | Zod | Validate on the server, always |
 | Theme | next-themes | Light, dark, system |
 | Languages | next-intl | `en` and `my`; text in `messages/*.json` |
-| Myanmar font | Noto Sans Myanmar via `next/font/google` | Unicode only, never Zawgyi |
+| Myanmar font | The one `DESIGN.md` names: Noto Sans Myanmar (default), Noto Serif Myanmar or Padauk via `next/font/google`; Pyidaungsu via `next/font/local` | Unicode only, never Zawgyi |
 | Database, login, files | Supabase (Postgres) | `@supabase/ssr` for Next.js |
 | Unit and integration tests | Vitest + Testing Library | `npm test` |
 | Browser tests | Playwright | `npm run test:e2e` |
@@ -97,7 +97,8 @@ Every file in `server/` starts with `import "server-only";`.
 ## Languages
 
 - Every user-visible string comes from `messages/en.json` and `messages/my.json`. Add both when adding text.
-- Myanmar text uses the Myanmar font and a taller line-height (around 1.8).
+- Myanmar text uses the Myanmar font and a taller line-height (around 1.8). No `uppercase` or letter-spacing on
+  Myanmar text.
 
 ## Code style
 

@@ -28,6 +28,12 @@ const PAIRS = [
   ["destructive", "background", 4.5, "error text and delete button"],
   ["ring", "background", 3, "focus outline"],
 ];
+// Myanmar Unicode fonts on Google Fonts, with the weights they offer (checked 2026-12).
+const MM_FONTS = {
+  "Noto Sans Myanmar": { weights: "400;600;700", style: "clean sans", bestFor: "body text and app UI; the safe default" },
+  "Noto Serif Myanmar": { weights: "400;600;700", style: "serif with stroke contrast", bestFor: "headings on editorial, cultural and premium sites" },
+  Padauk: { weights: "400;700", style: "traditional book style, very readable", bestFor: "long reading, education, religious and community sites" },
+};
 const SHAPES = { pill: "pill buttons", rounded: "rounded buttons", square: "square buttons" };
 const SURFACES = {
   bordered: "cards with a thin border, no shadow",
@@ -52,6 +58,9 @@ for (const p of presets) {
   for (const k of ["id", "name", "description", "feel", "useFor", "avoidFor", "radius", "density"])
     if (!p[k]) fail(`${p.id}: missing ${k}`);
   if (!Array.isArray(p.personality) || !p.personality.length) fail(`${p.id}: missing personality`);
+  for (const k of ["heading", "body"]) if (!p.fonts?.[k]) fail(`${p.id}: missing fonts.${k}`);
+  for (const k of ["myanmarHeading", "myanmarBody"])
+    if (!MM_FONTS[p.fonts?.[k]]) fail(`${p.id}: fonts.${k} must be one of ${Object.keys(MM_FONTS).join(", ")}`);
   if (!SHAPES[p.buttonShape]) fail(`${p.id}: buttonShape must be ${Object.keys(SHAPES).join("|")}`);
   if (!SURFACES[p.surface]) fail(`${p.id}: surface must be ${Object.keys(SURFACES).join("|")}`);
   for (const mode of ["light", "dark"]) {
@@ -67,6 +76,7 @@ for (const p of presets) {
 if (failures) { console.error(`${failures} problem(s). Nothing written.`); process.exit(1); }
 
 const fontsOf = (p) => [...new Set([p.fonts.heading, p.fonts.body])];
+const mmFontsOf = (p) => [...new Set([p.fonts.myanmarHeading, p.fonts.myanmarBody])];
 const cssBlock = (p) =>
   [":root {", `  --radius: ${p.radius};`, ...TOKENS.map((t) => `  --${t}: ${p.light[t]};`), "}",
    ".dark {", ...TOKENS.map((t) => `  --${t}: ${p.dark[t]};`), "}"].join("\n");
@@ -81,18 +91,19 @@ const md = [
   "A catalog of ready-made design systems. Every color pair is checked for contrast (text 4.5:1, focus ring",
   "3:1) in light and dark. The human browses them in [../assets/gallery.html](../assets/gallery.html).",
   "",
-  "| Preset | Personality | Use for | Avoid for | Fonts | Shape | Density |",
-  "|---|---|---|---|---|---|---|",
+  "| Preset | Personality | Use for | Avoid for | Fonts | Myanmar fonts | Shape | Density |",
+  "|---|---|---|---|---|---|---|---|",
   ...presets.map((p) =>
-    `| \`${p.id}\` | ${p.personality.join(", ")} | ${p.useFor} | ${p.avoidFor} | ${fontsOf(p).join(" + ")} | ${p.radius}, ${p.buttonShape} buttons, ${p.surface} cards | ${p.density} |`),
+    `| \`${p.id}\` | ${p.personality.join(", ")} | ${p.useFor} | ${p.avoidFor} | ${fontsOf(p).join(" + ")} | ${mmFontsOf(p).join(" + ")} | ${p.radius}, ${p.buttonShape} buttons, ${p.surface} cards | ${p.density} |`),
   "",
   "## How to apply a preset",
   "",
   "1. Copy its CSS block into the `:root` and `.dark` rules of `app/globals.css`, replacing the values shadcn/ui",
   "   generated. Keep the rest of the file (the `@theme` mapping, chart and sidebar tokens). Derive `popover`",
   "   from `card`, and chart and sidebar colors from the palette.",
-  "2. Load the fonts with `next/font/google` and set them as the body and heading fonts. Always add Noto Sans",
-  "   Myanmar for `my`.",
+  "2. Load the Latin and Myanmar fonts with `next/font/google` and put the Myanmar font right after the Latin",
+  "   one in each font stack, so Myanmar text falls through to it. Setup, weights and Pyidaungsu:",
+  "   [myanmar-fonts.md](myanmar-fonts.md).",
   "3. Shape: `pill` buttons use `rounded-full` in the shadcn Button variants; `square` use `rounded-sm`;",
   "   `rounded` keep the default `rounded-md`.",
   "4. Surface: `bordered` cards keep the Card border and drop the shadow; `soft-shadow` cards drop the border",
@@ -109,7 +120,7 @@ const md = [
     p.description,
     "",
     `**Personality:** ${p.personality.join(", ")}. **Use for:** ${p.useFor}. **Avoid for:** ${p.avoidFor}.`,
-    `**Fonts:** headings ${p.fonts.heading}, body ${p.fonts.body}, Myanmar Noto Sans Myanmar. **Radius:** ${p.radius}.`,
+    `**Fonts:** headings ${p.fonts.heading}, body ${p.fonts.body}. **Myanmar:** headings ${p.fonts.myanmarHeading}, body ${p.fonts.myanmarBody}. **Radius:** ${p.radius}.`,
     `**Shape:** ${SHAPES[p.buttonShape]}, ${SURFACES[p.surface]}. **Density:** ${p.density}.`,
     "",
     "```css",
@@ -126,13 +137,15 @@ const md = [
 writeFileSync(join(skill, "references/presets.md"), md);
 
 // ---------- gallery.html ----------
-const families = [...new Set(presets.flatMap(fontsOf).concat("Noto Sans Myanmar"))]
-  .map((f) => `family=${f.replace(/ /g, "+")}:wght@400;600;700`).join("&");
+const latin = [...new Set(presets.flatMap(fontsOf))];
+const families = latin.map((f) => `family=${f.replace(/ /g, "+")}:wght@400;600;700`)
+  .concat(Object.entries(MM_FONTS).map(([f, m]) => `family=${f.replace(/ /g, "+")}:wght@${m.weights}`)).join("&");
 const PAD = { compact: "12px", balanced: "16px", airy: "24px" };
 const BTN = { pill: "999px", rounded: "var(--radius)", square: "2px" };
 const varsOf = (p, mode) => TOKENS.map((t) => `--${t}:${p[mode][t]}`).join(";");
 const baseVars = (p) => `--radius:${p.radius};--btn-radius:${BTN[p.buttonShape]};--pad:${PAD[p.density]};` +
-  `--font-h:'${p.fonts.heading}',system-ui,sans-serif;--font-b:'${p.fonts.body}','Noto Sans Myanmar',system-ui,sans-serif`;
+  `--font-h:'${p.fonts.heading}','${p.fonts.myanmarHeading}',system-ui,sans-serif;` +
+  `--font-b:'${p.fonts.body}','${p.fonts.myanmarBody}',system-ui,sans-serif`;
 const themeStyles = presets.map((p) =>
   `.t-${p.id}{${baseVars(p)};${varsOf(p, "light")}}.t-${p.id}.dark,.t-${p.id} .dark{${varsOf(p, "dark")}}`).join("\n");
 
@@ -198,12 +211,12 @@ const detailHtml = (p) => `<section class="detail t-${p.id}" id="${p.id}" data-s
   <div class="dhead">
     <div><a class="back" href="#top">← All presets</a><h2>${p.name} <code>${p.id}</code></h2><p>${esc(p.description)}</p>
     <div class="chips">${p.personality.map((t) => `<span>${t}</span>`).join("")}</div>
-    <p class="meta"><b>Use for:</b> ${p.useFor}<br><b>Avoid for:</b> ${p.avoidFor}<br><b>Fonts:</b> ${fontsOf(p).join(" + ")} · <b>Radius:</b> ${p.radius} · <b>Buttons:</b> ${p.buttonShape} · <b>Cards:</b> ${p.surface} · <b>Density:</b> ${p.density}</p></div>
+    <p class="meta"><b>Use for:</b> ${p.useFor}<br><b>Avoid for:</b> ${p.avoidFor}<br><b>Fonts:</b> ${fontsOf(p).join(" + ")} · <b>Myanmar:</b> ${mmFontsOf(p).join(" + ")} · <b>Radius:</b> ${p.radius} · <b>Buttons:</b> ${p.buttonShape} · <b>Cards:</b> ${p.surface} · <b>Density:</b> ${p.density}</p></div>
     <div class="modes"><button data-mode="light" class="on">Light</button><button data-mode="dark">Dark</button></div>
   </div>
   <div class="stage s-${p.surface}">
     <h4>Typography</h4>
-    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
+    <div class="type"><div class="d">Display 48</div><div class="h1">Heading 1 · 32</div><div class="h2">Heading 2 · 24</div><p>Body 16. Clear sentences, comfortable line length, and enough contrast to read anywhere.</p><div class="h2 mmh">မြန်မာ ခေါင်းစဉ် နမူနာ</div><p class="mm">မြန်မာစာ နမူနာ — စာကြောင်းအမြင့် 1.8 ဖြင့် ဖတ်ရလွယ်ကူစေသည်။</p><small class="muted">Small 14 · helper text and labels</small></div>
     <h4>Components</h4>${components}
     <h4>Showcase</h4>${showcase}
   </div>
@@ -246,7 +259,7 @@ header.top{padding:40px 0 16px}header.top h1{font-size:32px;margin:0 0 8px}heade
 .stage{background:var(--background);color:var(--foreground);font-family:var(--font-b);border-radius:16px;padding:8px 24px 24px;border:1px solid var(--border);margin-top:16px}
 .stage h4{color:var(--muted-foreground)}
 .type .d{font:700 48px/1.1 var(--font-h)}.type .h1{font:700 32px/1.2 var(--font-h);margin-top:8px}.type .h2{font:600 24px/1.3 var(--font-h);margin-top:8px}
-.type p{max-width:640px;line-height:1.6}.mm{font-family:'Noto Sans Myanmar',var(--font-b);line-height:1.8}
+.type p{max-width:640px;line-height:1.6}.mm{font-family:var(--font-b);line-height:1.8}.mmh{line-height:1.6 !important;margin-top:12px}
 .muted{color:var(--muted-foreground)}
 .ui-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
 .ui-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.ui-cols{grid-template-columns:1fr}.dhead{flex-direction:column}}
@@ -298,14 +311,35 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--border)}tr.sel td{backgroun
 .use{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:16px}.use p{margin:0 0 8px}
 .use pre{background:#18181b;color:#e4e4e7;padding:14px;border-radius:8px;overflow:auto;font-size:12px}
 .hide{display:none}
+.mmfonts{padding:8px 0 48px}.mmfonts h2{font-size:24px;margin:0 0 6px}.mmfonts .lead{color:#52525b;margin:0 0 16px;max-width:720px}
+.mmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.mmcard{background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:18px;line-height:1.8}
+.mmname{font:600 15px system-ui,sans-serif}.mmmeta{font:12px/1.5 system-ui,sans-serif;color:#71717a;margin-bottom:8px}
+.mmhead{font-size:28px;font-weight:700;line-height:1.6}.mmcard p{margin:6px 0;font-size:16px}
+.mmbest{font:13px/1.5 system-ui,sans-serif;color:#3f3f46;border-top:1px solid #f4f4f5;padding-top:10px;margin-top:10px}
 </style></head><body>
 <div class="wrap" id="top">
 <header class="top"><h1>Design presets</h1>
 <p>${presets.length} ready-made design systems for web-kit projects. Each has its own colors, fonts, shapes and density, in light and dark, with English and Myanmar text. Every color pair passes contrast checks.</p>
-<p>Open one to see its typography, components and sample screens. Then tell your agent the preset id.</p></header>
+<p>Open one to see its typography, components and sample screens. Then tell your agent the preset id. <a href="#myanmar-fonts">Compare Myanmar fonts ↓</a></p></header>
 <div class="find"><input id="q" placeholder="Search: calm, bold, shop, clinic, dashboard…">
 ${["calm", "bold", "warm", "serious", "dense", "elegant"].map((t) => `<button data-tag="${t}">${t}</button>`).join("")}</div>
 <div class="grid" id="grid">${presets.map(cardHtml).join("")}</div>
+<section class="mmfonts" id="myanmar-fonts"><h2>Myanmar fonts</h2>
+<p class="lead">Three Unicode Myanmar fonts that load from Google Fonts with <code>next/font/google</code>. Each preset picks one for headings and one for body text; any preset can switch.</p>
+<div class="mmgrid">${Object.entries(MM_FONTS).map(([f, m]) => `<div class="mmcard" style="font-family:'${f}',system-ui">
+<div class="mmname">${f}</div><div class="mmmeta">${m.style} · weights ${m.weights.replace(/;/g, ", ")}</div>
+<div class="mmhead">ကြိုဆိုပါတယ်</div>
+<p>စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူနိုင်ပါသည်။ အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်။ ၁၂ ဒီဇင်ဘာ ၂၀၂၆ · ၁၅,၀၀၀ ကျပ်</p>
+<p style="font-weight:700">ယခုပဲ မှာယူပါ</p>
+<div class="mmbest"><b>Best for:</b> ${m.bestFor}</div></div>`).join("")}
+<div class="mmcard" style="font-family:Pyidaungsu,'Myanmar Text','Myanmar Sangam MN','Myanmar MN',system-ui">
+<div class="mmname">Pyidaungsu and system fonts</div><div class="mmmeta">not on Google Fonts · shows here only if installed on this computer</div>
+<div class="mmhead">ကြိုဆိုပါတယ်</div>
+<p>စားပွဲကို စက္ကန့်ပိုင်းအတွင်း ကြိုတင်မှာယူနိုင်ပါသည်။ အတည်ပြုချက်ကို SMS ဖြင့် ပို့ပေးပါမည်။ ၁၂ ဒီဇင်ဘာ ၂၀၂၆ · ၁၅,၀၀၀ ကျပ်</p>
+<p style="font-weight:700">ယခုပဲ မှာယူပါ</p>
+<div class="mmbest"><b>Pyidaungsu:</b> the official standard font; host the file and load it with <code>next/font/local</code>. <b>Myanmar Text</b> (Windows) and <b>Myanmar Sangam MN</b> (Apple) are only fallbacks.</div></div>
+</div></section>
 </div>
 ${presets.map(detailHtml).join("\n")}
 <script>
