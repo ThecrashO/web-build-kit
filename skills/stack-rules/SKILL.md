@@ -99,6 +99,8 @@ Every file in `server/` starts with `import "server-only";`.
 - Every user-visible string comes from `messages/en.json` and `messages/my.json`. Add both when adding text.
 - Myanmar text uses the Myanmar font and a taller line-height (around 1.8). No `uppercase` or letter-spacing on
   Myanmar text.
+- Myanmar text is set a little smaller than Latin text (`--mm-scale` from DESIGN.md, usually 92%), preferably
+  with `size-adjust` on the Myanmar font. Myanmar body is never under 14px and form fields stay at 16px.
 
 ## Code style
 

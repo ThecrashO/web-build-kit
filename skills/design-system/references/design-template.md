@@ -22,11 +22,13 @@
 Fonts: headings <Latin font> + <Myanmar font>, body <Latin font> + <Myanmar font> (see the design-system
 skill's references/myanmar-fonts.md).
 
+Myanmar scale (`--mm-scale`): 92% of the Latin size, tuned by eye (88% to 95%). Myanmar headings use weight 600.
+
 | Token | Size / line-height (en) | Line-height (my) | Weight | Used for |
 |---|---|---|---|---|
-| display | | 1.8 | | hero headline |
-| h1 | | 1.8 | | page title |
-| h2 | | 1.8 | | section title |
+| display | | 1.6 | | hero headline |
+| h1 | | 1.6 | | page title |
+| h2 | | 1.6 | | section title |
 | body | 16px / 1.5 | 1.8 | 400 | text |
 | small | 14px / 1.4 | 1.7 | 400 | labels, helper text |
 

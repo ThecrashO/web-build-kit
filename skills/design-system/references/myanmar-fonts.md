@@ -22,6 +22,56 @@ Rules:
 - Line-height around 1.8 for Myanmar body text and 1.5 to 1.6 for Myanmar headings, so stacked characters
   aren't clipped. Never set a fixed height on boxes that hold Myanmar text.
 - Myanmar has no capital letters: never use `uppercase` or letter-spacing on Myanmar text.
+- Set Myanmar text a little smaller than Latin text; see "Size" below.
+
+## Size: set Myanmar a little smaller
+
+At the same font size, Myanmar text looks bigger and heavier than Latin text: a base consonant is about as tall
+as a Latin x-height but rounder, and stacked vowels and medials reach far above and below, so a line takes about
+1.5 times the height. Myanmar designers usually set it smaller, and it looks calmer and more polished.
+
+| | Value | Floor |
+|---|---|---|
+| Myanmar scale | **92%** of the Latin size (DESIGN.md token `--mm-scale`, range 88% to 95%) | never below 88% |
+| Body on phones | 16px Latin, so about 14.7px Myanmar | Myanmar body never under 14px |
+| Helper text, labels | 14px Latin, so about 12.9px Myanmar | never under 12.5px |
+| Headings | same scale, and weight 600 instead of 700 (Myanmar bold looks heavy) | |
+| Form fields | keep the computed font-size at 16px, or iPhones zoom in on focus | 16px |
+
+Tune the scale by eye with the human: put a Myanmar and an English line side by side and pick the scale where
+they look the same size. Then keep the line-height at 1.8; smaller text still needs the room.
+
+**Best way: `size-adjust` on the Myanmar font.** It shrinks only the Myanmar glyphs, so English words, brand names
+and numbers in the same line keep their size, and the computed font-size stays the same (form fields stay at 16px).
+`next/font/google` can't set it, so self-host the Myanmar font with `next/font/local`:
+
+```tsx
+// app/fonts.ts. Files from the Google Fonts download or the @fontsource package of the same font (SIL OFL);
+// check the file names that are actually installed.
+import localFont from "next/font/local";
+
+export const mmSans = localFont({
+  src: [
+    { path: "./fonts/NotoSansMyanmar-Regular.woff2", weight: "400" },
+    { path: "./fonts/NotoSansMyanmar-SemiBold.woff2", weight: "600" },
+  ],
+  variable: "--font-mm",
+  display: "swap",
+  declarations: [{ prop: "size-adjust", value: "92%" }],
+});
+```
+
+**Quick way (keeps `next/font/google`):** scale Myanmar pages with CSS. It also shrinks English words on those
+pages, so prefer the way above for mixed text.
+
+```css
+:lang(my) body { font-size: calc(1rem * var(--mm-scale, 0.92)); }
+:lang(my) :is(h1, h2, h3, h4) { font-size: calc(1em * var(--mm-scale, 0.92)); font-weight: 600; }
+:lang(my) :is(input, textarea, select) { font-size: max(16px, 1em); }
+```
+
+With Tailwind size classes on headings, apply the scale where the heading sizes are defined instead, so it isn't
+applied twice.
 
 ## Setup with next/font/google
 
@@ -88,6 +138,7 @@ as the chosen font.
 
 ## Check
 
+- Myanmar and English text on the same screen look about the same size; Myanmar body is not under 14px.
 - Open pages in `my` at 375px: no clipped characters, no overflowing buttons, the right font in DevTools
   (Computed → font-family → rendered fonts).
 - The `ui-review` skill checks this on every review.
