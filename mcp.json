@@ -16,7 +16,13 @@
     "playwright": {
       "type": "stdio",
       "command": "npx",
-      "args": ["@playwright/mcp@latest"]
+      "args": [
+        "@playwright/mcp@latest"
+      ]
+    },
+    "better-design": {
+      "type": "streamable-http",
+      "url": "https://better-design.com/api/mcp"
     }
   }
 }

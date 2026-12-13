@@ -47,8 +47,10 @@ Judge screenshots, not code. What looks fine in code often looks wrong on a scre
 - A Myanmar font is really loaded (not the phone's fallback), the page has `lang="my"`, no Myanmar text is baked
   into images, and Myanmar menu labels don't wrap onto two lines.
 
-**Automated checks (optional):** if a Better Design MCP server is connected, also run its spacing and
-comprehension checks on each page and add their critical and serious findings to the report.
+**Automated checks with Better Design:** if its MCP server is connected, load its review rules first (its
+`get-review-rules` tool) and check against them too. Then run its spacing and comprehension checks on each page
+(`inspect-spacing`, `check-comprehension`; `review-dashboard-structure` for dashboards) and add their critical
+and serious findings to the report. Without it, the checks above are the whole review.
 
 ## Step 3: Report
 

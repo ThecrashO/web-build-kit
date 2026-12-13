@@ -45,7 +45,15 @@ the code is a poor judge of it.
 
 ## Design library
 
-No need to search online for a look. The `design-system` skill ships a catalog:
+**Better Design first.** The kit connects to [Better Design](https://better-design.com/design-systems) through
+its MCP server: a large catalog of design systems with live previews and component kits, UI and UX principles,
+real product references, and automated spacing and comprehension checks. `design-system`, `add-feature` and
+`ui-review` use it whenever it is connected. Sign in once when your agent asks; the free plan has a monthly call
+limit and paid plans remove it (see [pricing](https://better-design.com/pricing)). Setup for other agents:
+[better-design.com/mcp/install](https://better-design.com/mcp/install).
+
+**Built-in fallback.** Without Better Design (offline, no account, or the monthly limit is used up), the
+`design-system` skill ships its own catalog:
 
 | | |
 |---|---|
@@ -60,7 +68,7 @@ New to design? Read the Burmese UI/UX course: [docs/ui-ux-course.my.md](docs/ui-
 
 ## MCP servers
 
-[`mcp.json`](mcp.json) adds four servers when the kit is installed as a plugin:
+[`mcp.json`](mcp.json) adds five servers when the kit is installed as a plugin:
 
 | Server | Why |
 |---|---|
@@ -68,8 +76,9 @@ New to design? Read the Burmese UI/UX course: [docs/ui-ux-course.my.md](docs/ui-
 | Vercel | Deployments, logs, env variables |
 | Supabase | Read-only access to your database and docs (writes go through migration files) |
 | Playwright | A real browser to check pages at phone width |
+| Better Design | Design systems, UI/UX principles, real references and UI checks |
 
-Vercel and Supabase ask you to sign in on first use. No keys are stored in this repo.
+Vercel, Supabase and Better Design ask you to sign in on first use. No keys are stored in this repo.
 
 ## Install
 

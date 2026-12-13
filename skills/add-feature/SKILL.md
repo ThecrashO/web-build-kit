@@ -21,7 +21,9 @@ Use the agent's plan mode if it has one. Write 3 to 8 steps covering:
 - server: reads and Server Actions, who may call them
 - UI: a short brief per screen: why the user comes here, the ONE primary action, what is shown first, and
   the empty, loading and error states. Start from the matching page pattern in the `design-system` skill's
-  `references/patterns.md`. Follow `DESIGN.md`.
+  `references/patterns.md`. If the Better Design MCP server is connected, also get real references for the
+  screen or flow (its `get-inspiration` tool) and the principle for the topic (forms, navigation, tables…);
+  learn from them, never copy a product's brand, text or images. Follow `DESIGN.md`.
 - tests to add
 - anything that will change the spec
 

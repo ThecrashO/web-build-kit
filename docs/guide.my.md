@@ -72,9 +72,19 @@ AI ရဲ့ UI ရိုးနေတာက ဒီဇိုင်း ဆုံ�
 5. **`ui-review` နဲ့ screenshot အစစ်ကို စစ်ပါ**
 6. **လူအစစ် ၃-၅ ယောက်နဲ့ စမ်းပါ** — ဘာမှ မကူညီဘဲ သုံးတာကို ကြည့်ပါ (`skills/ui-review/references/usability-test.md`)
 
-### Design library — online မှာ ရှာစရာမလို
+### Design library — Better Design ကို အဓိက သုံးမယ်
 
-`design-system` skill ထဲမှာ အဆင်သင့် ဒီဇိုင်း စုစည်းမှုတွေ ပါပြီးသားပါ:
+**Better Design (အဓိက):** kit က [Better Design](https://better-design.com/design-systems) ကို MCP server နဲ့ ချိတ်ထားပါတယ်။
+Design system အများကြီး (preview အစစ်၊ component kit)၊ UI/UX principle၊ product အစစ် reference တွေ၊ spacing နဲ့
+နားလည်လွယ်မှု အလိုအလျောက် စစ်ဆေးချက်တွေ ပါပါတယ်။ `design-system`၊ `add-feature`၊ `ui-review` skill တွေက ချိတ်ထားရင်
+အလိုအလျောက် သုံးပါတယ်။
+
+- ပထမဆုံးသုံးတဲ့အခါ agent က Better Design sign in စာမျက်နှာ ဖွင့်ပေးမယ် — **ကိုယ်တိုင် sign in လုပ်ပါ**။ API key ကို chat ထဲ မထည့်ပါနဲ့
+- **စျေးနှုန်း (၂၀၂၆ ဒီဇင်ဘာ):** Free plan — တစ်လ tool call 300 ခု၊ Pro — တစ်လ $24 (အကန့်အသတ်မရှိ)။ [pricing](https://better-design.com/pricing)
+- Agent တခြားဆိုရင် setup: [better-design.com/mcp/install](https://better-design.com/mcp/install)
+
+**ကိုယ်ပိုင် preset (အရန်):** Internet မရှိ၊ account မရှိ၊ ဒါမှမဟုတ် တစ်လစာ call ကုန်သွားရင် `design-system` skill ထဲက
+ကိုယ်ပိုင် catalog ကို သုံးပါတယ်:
 
 | ဖိုင် | ဘာပါလဲ |
 |---|---|
@@ -106,8 +116,9 @@ UX ဥပဒေသများ, form, ရှောင်ရမယ့်အမှ
 | Vercel | Deploy, log, env variable |
 | Supabase | Database ကို ဖတ်ရုံသာ (read-only)။ ပြင်တာက migration ဖိုင်နဲ့ပဲ |
 | Playwright | ဖုန်းအရွယ်နဲ့ စစ်ဖို့ browser အစစ် |
+| Better Design | Design system, UI/UX principle, reference အစစ်, UI စစ်ဆေးချက် |
 
-Key တွေ ဒီ repo ထဲမှာ မသိမ်းထားပါ။ Vercel နဲ့ Supabase ကို ပထမအကြိမ်သုံးတဲ့အခါ sign in လုပ်ခိုင်းပါလိမ့်မယ်။
+Key တွေ ဒီ repo ထဲမှာ မသိမ်းထားပါ။ Vercel, Supabase နဲ့ Better Design ကို ပထမအကြိမ်သုံးတဲ့အခါ sign in လုပ်ခိုင်းပါလိမ့်မယ်။
 
 ## ဘာတွေ သိထားရမလဲ
 

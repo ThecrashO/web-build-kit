@@ -335,9 +335,9 @@ brand ခံစားချက် ရပါတယ်။ (Error/success အရေ
 | 1 | **Project အစစ်နဲ့ မစမ်းရသေး** | Skill တွေ တကယ် အလုပ်ဖြစ်လား မသေချာ | ပထမ project ဆောက်ပြီး `docs/lessons.md` မှာ မှတ် |
 | 2 | ~~Preset ၆ ခုက "AI default" font သုံး~~ **ပြင်ပြီး (v0.6.0)** | Hanken Grotesk, Public Sans, Bricolage Grotesque + Onest, Newsreader + Schibsted Grotesk, Archivo, Lora နဲ့ အစားထိုးပြီး build script က default font တွေကို ပိတ်ထား | — |
 | 3 | **Gallery က အရောင်/font ပဲ ပြ** | shadcn component အစစ်နဲ့ အနည်းငယ် ကွာနိုင် | Style guide စာမျက်နှာ (`/design`) မှာ အစစ်နဲ့ စစ် |
-| 4 | **Component kit မပါ** | Better Design လို install command တစ်ခုနဲ့ component အားလုံး မရ | shadcn/ui + preset CSS နဲ့ပဲ ဆောက် |
+| 4 | ~~Component kit မပါ~~ **Better Design နဲ့ ဖြေရှင်းပြီး (v0.8.0)** | Better Design ချိတ်ထားရင် kit install command နဲ့ component အားလုံး ရ | ချိတ်မထားရင် shadcn/ui + preset CSS |
 | 5 | **မီးခိုးရောင်တွေ brand နဲ့ မရောရသေး** (preset အချို့) | နည်းနည်း အသက်မပါ | Preset ပြင်ရင် ထည့် |
-| 6 | **အလိုအလျောက် စစ်ဆေးမှု မရှိ** | `ui-review` က AI ရဲ့ အမြင်ပဲ၊ spacing ကို pixel တိုင်း မတိုင်း | Better Design connector ရှိရင် `inspect-spacing`, `check-comprehension` သုံး |
+| 6 | ~~အလိုအလျောက် စစ်ဆေးမှု မရှိ~~ **Better Design နဲ့ ဖြေရှင်းပြီး (v0.8.0)** | `ui-review` က Better Design ရဲ့ review rules, spacing, comprehension စစ်ဆေးချက်တွေ သုံး | ချိတ်မထားရင် AI ရဲ့ အမြင်ပဲ |
 | 7 | **ဓာတ်ပုံ၊ illustration မပါ** | Consumer app (စားသောက်ဆိုင်၊ ခရီးသွား) တွေမှာ ပုံအစစ် လို | ကိုယ်ပိုင်ပုံ ဒါမှမဟုတ် Unsplash |
 | 8 | **Animation လမ်းညွှန် မရှိ** | လှုပ်ရှားမှု မပါ ဒါမှမဟုတ် အလွန်အကျွံ | နောက်မှ ထည့် |
 | 9 | **Native mobile app (iOS/Android) မပါ** | Web ပဲ | လိုမှ `mobile-starter` ထည့် |
@@ -350,7 +350,13 @@ brand ခံစားချက် ရပါတယ်။ (Error/success အရေ
 
 ### Better Design ဆိုတာ
 Design system catalog, UI/UX principles, အစစ် product screen တွေကို code အဖြစ် ပြန်ဆောက်ထားတဲ့ reference library ပါ။
-Agent မှာ Better Design MCP connector ချိတ်ထားရင် AI က တိုက်ရိုက် သုံးလို့ရပါတယ်:
+**web-kit v0.8.0 ကစပြီး Better Design ကို အဓိက ဒီဇိုင်း source အဖြစ် တိုက်ရိုက် သုံးပါတယ်။** Kit ရဲ့ `mcp.json` ထဲ
+ထည့်ထားလို့ ပထမဆုံးအကြိမ် sign in လုပ်ရုံပါပဲ။ Free plan က တစ်လ tool call 300 ခု၊ Pro က တစ်လ $24 (၂၀၂၆ ဒီဇင်ဘာ)။
+`design-system` → Better Design catalog ကနေ ရွေး၊ kit install၊ `add-feature` → screen တိုင်းအတွက် reference နဲ့ principle ယူ၊
+`ui-review` → Better Design စစ်ဆေးချက်တွေ run။ မြန်မာစာ (font, 94%, line-height 1.7) ကိုတော့ web-kit က ထပ်ဖြည့်ပါတယ်။
+ချိတ်မထားရင် ကိုယ်ပိုင် preset ၉ ခုကို အရန်အဖြစ် သုံးပါတယ်။
+
+AI ကို ဒီလို ပြောလို့ရပါတယ်:
 
 | Tool | ဘာလုပ်လဲ | AI ကို ပြောရန် |
 |---|---|---|

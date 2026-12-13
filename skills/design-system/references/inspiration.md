@@ -15,8 +15,9 @@ site's design or content.
 ## Better Design
 
 [Better Design](https://better-design.com/design-systems) has a larger catalog of design systems, UI and UX
-principles, and real product screens and flows rebuilt as code. If a Better Design MCP server is connected to
-the agent, use it: find a design system for the brief, get references for the screen or flow being built
+principles, and real product screens and flows rebuilt as code. The kit's `mcp.json` adds its MCP server
+(`https://better-design.com/api/mcp`, sign in with OAuth on first use; a free plan with a monthly call limit,
+paid plans without it). When it is connected, use it: find a design system for the brief, get references for the screen or flow being built
 (websites, app screens, html flows), read the principle for the topic (forms, navigation, color, spacing…),
 and check finished screens with its spacing and comprehension checks. Learn from references; never copy a
 product's brand, text, photos or assets.
