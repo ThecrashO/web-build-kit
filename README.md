@@ -56,6 +56,8 @@ No need to search online for a look. The `design-system` skill ships a catalog:
 
 Say: *"Use the design-system skill with the `calm-wellness` preset."*
 
+New to design? Read the Burmese UI/UX course: [docs/ui-ux-course.my.md](docs/ui-ux-course.my.md).
+
 ## MCP servers
 
 [`mcp.json`](mcp.json) adds four servers when the kit is installed as a plugin:

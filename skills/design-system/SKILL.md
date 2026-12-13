@@ -19,7 +19,8 @@ needs:
   list, detail, form, settings, sign in, booking) and the states every screen needs.
 - [references/myanmar-fonts.md](references/myanmar-fonts.md): the Myanmar font choices, setup with
   `next/font`, Pyidaungsu, and line-height rules.
-- [references/inspiration.md](references/inspiration.md): outside resources, only when nothing here fits.
+- [references/inspiration.md](references/inspiration.md): outside resources, including Better Design; if its
+  MCP server is connected, use it for real product references and principles.
 
 ## Step 1: Ask three questions
 

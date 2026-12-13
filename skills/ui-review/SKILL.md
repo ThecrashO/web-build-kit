@@ -43,6 +43,9 @@ Judge screenshots, not code. What looks fine in code often looks wrong on a scre
 - No clipped stacked characters (line-height), no text overflowing buttons, tabs or menus (Myanmar strings are
   often longer), no missing translations, no mixed fonts in one sentence.
 
+**Automated checks (optional):** if a Better Design MCP server is connected, also run its spacing and
+comprehension checks on each page and add their critical and serious findings to the report.
+
 ## Step 3: Report
 
 ```

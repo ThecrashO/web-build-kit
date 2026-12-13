@@ -10,8 +10,21 @@ site's design or content.
 |---|---|
 | [shadcn/ui Blocks](https://ui.shadcn.com/blocks) | Dashboards, sidebars, login pages, ready to add with the CLI |
 | [shadcn/ui Themes](https://ui.shadcn.com/themes) | Preview color themes on real components |
-| [Better Design](https://better-design.com/design-systems) | A larger catalog of design systems with previews and install kits; also offers an MCP server |
 | [Lucide icons](https://lucide.dev/icons) | The icon set this stack uses |
+
+## Better Design
+
+[Better Design](https://better-design.com/design-systems) has a larger catalog of design systems, UI and UX
+principles, and real product screens and flows rebuilt as code. If a Better Design MCP server is connected to
+the agent, use it: find a design system for the brief, get references for the screen or flow being built
+(websites, app screens, html flows), read the principle for the topic (forms, navigation, color, spacing…),
+and check finished screens with its spacing and comprehension checks. Learn from references; never copy a
+product's brand, text, photos or assets.
+
+Systems worth a look for common briefs: [Paddock](https://better-design.com/design-systems/paddock) (calm
+clinic scheduling), [Marigold](https://better-design.com/design-systems/marigold) (friendly, warm orange),
+[Editorial Warm](https://better-design.com/design-systems/editorial-warm) (cream, serif),
+[Bold retail](https://better-design.com/design-systems/bold-retail) (high-contrast online shop).
 
 ## Real product screens (look, don't copy)
 
