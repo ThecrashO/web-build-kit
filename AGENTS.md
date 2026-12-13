@@ -1,0 +1,31 @@
+# web-kit: rules for agents editing this repo
+
+This repo is an Agent Plugin ([spec](https://agent-plugins.org/specification)): `plugin.json` at the root and
+skills in `skills/<name>/SKILL.md` ([Agent Skills format](https://agentskills.io/specification)).
+`templates/` and `docs/` are for humans; agents installing the plugin do not load them.
+
+## Editing skills
+
+- The folder name must equal `name` in the frontmatter: lowercase letters, numbers and single hyphens, at most
+  64 characters.
+- `description` (at most 1024 characters) says what the skill does AND when to use it, in words a person would
+  actually say. Agents read only this to decide whether to load the skill.
+- Keep `SKILL.md` under 500 lines. Move long material into `references/` (to read) or `assets/` (to copy) in the
+  same skill folder and link to it from `SKILL.md`.
+- A skill can only use files inside its own folder. After install, the rest of this repo is not there.
+- Write for any agent: plain steps and shell commands. Do not name one product's built-in tools or slash
+  commands.
+- Write decisions and process, not general knowledge every model already has.
+- No secrets, keys or personal data anywhere in this repo.
+
+## plugin.json
+
+- Only these fields are allowed: `$schema`, `name`, `version`, `description`, `author`, `homepage`,
+  `repository`, `license`, `keywords`, `extensions`.
+- Bump `version` when skills change: patch for wording fixes, minor for a new skill or step, major for a renamed
+  or removed skill.
+
+## Lessons loop
+
+When a row is added to `docs/lessons.md`, turn it into a rule in the skill it belongs to, and name that file in
+the row.
