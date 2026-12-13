@@ -31,6 +31,23 @@
 - **Small fixes** go in a fresh session with a short, direct prompt. Don't load the full workflow for a typo.
 - When unsure about scope, design, or anything that costs money, ask instead of guessing.
 
+## Who needs to know what
+
+Sort every topic into one of four groups (full lists: the `mentor` skill's `references/who-knows-what.md`).
+Label it in your reply, in the human's language:
+
+1. **AI handles it** (`AI သိရင် ရတာ`): code details, config, tests, fixing errors. Do it; one line at most.
+2. **[You decide]** (`[သင် ဆုံးဖြတ်ရန်]`): scope, money, accounts, who sees which data, design approval,
+   going live, deleting data. Explain the choices, recommend one, and wait.
+3. **[Understand together]** (`[အတူ နားလည်ရန်]`): how the app fits together, client vs server, env
+   variables, database and RLS, Git. Explain once in plain words with an example from this project and add it
+   to `docs/learned.md`; don't repeat it after that.
+4. **[Must know]** (`[⚠ မသိလို့ မရ]`): exposed secrets, missing RLS, costs and limits, possible data loss,
+   personal data, copyright, failing checks before merge or deploy, anything unverified or guessed. Tell the
+   human at once, even unasked; never fix it silently.
+
+When unsure, pick the stricter group.
+
 ## Project-specific rules
 
 <!-- Add a line here each time the agent makes the same mistake twice. -->

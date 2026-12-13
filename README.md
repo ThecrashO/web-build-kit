@@ -30,6 +30,10 @@ this in the project folder (an empty folder for a new project):
    `mentor` ("where are we?"). Read each skill's `SKILL.md` and follow its steps in order. Don't skip the
    steps where it says to wait for the human.
 4. Answer in the human's language (Burmese if they write in Burmese).
+5. During all the work, sort every topic by
+   [who needs to know what](skills/mentor/references/who-knows-what.md): do the AI-only parts quietly, stop
+   for the human's decisions, explain shared concepts once (logged in `docs/learned.md`), and always tell the
+   human about anything in "must never stay unknown".
 
 ## The workflow
 

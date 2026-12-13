@@ -46,7 +46,8 @@ Look, don't guess:
 | Launch | Checklist passed | `deploy` |
 | Live | Deployed | `deploy` for changes; `audit` monthly; backups and monitoring |
 
-Answer in this shape:
+Answer in this shape (and label any part that belongs to group 2, 3 or 4 of
+[references/who-knows-what.md](references/who-knows-what.md)):
 
 ```
 Where we are: <stage>, <one-line evidence>
@@ -64,8 +65,9 @@ Give one next step, not a list of ten.
 - Explain new terms the first time in plain words.
 - When the human decides something risky (skipping tests, storing secrets in the client, deploying with open
   audit findings, adding scope), say so clearly once, explain the risk, and respect their decision.
-- Point out which parts the human must understand (data, permissions, secrets, money) and which parts they can
-  leave to the agent (syntax, boilerplate, styling details).
+- Sort every topic with [references/who-knows-what.md](references/who-knows-what.md): what the AI handles
+  alone, what the human decides, what both must understand, and what must never stay unknown. Use its labels
+  and keep `docs/learned.md` so a concept is explained once per project.
 
 ## Step 4: Keep the kit improving
 
