@@ -8,6 +8,29 @@ Claude Code and many more.
 
 မြန်မာလို လမ်းညွှန်: [docs/guide.my.md](docs/guide.my.md)
 
+## For AI agents: start here
+
+If the human asks you to build a website or web app "with web-kit" or "using the web-kit repo as the guide", do
+this in the project folder (an empty folder for a new project):
+
+1. Get the skills. The repo is private, so this works only where the human has signed in to GitHub (`gh auth
+   status`); never ask them to paste a token.
+
+   ```bash
+   npx skills add ThecrashO/web-kit
+   ```
+
+   It asks which agents to install for: pick yours, project scope. If it fails, clone the repo outside the
+   project instead (`gh repo clone ThecrashO/web-kit ../web-kit`) and read each skill from
+   `../web-kit/skills/<name>/SKILL.md` when you need it.
+2. Connect the MCP servers in [`mcp.json`](mcp.json) if your agent doesn't have them yet, or tell the human
+   which ones are missing. Better Design and Playwright matter most for the UI; the skills still work without
+   them.
+3. Follow [the workflow](#the-workflow): a new idea starts with `project-kickoff`; existing code starts with
+   `mentor` ("where are we?"). Read each skill's `SKILL.md` and follow its steps in order. Don't skip the
+   steps where it says to wait for the human.
+4. Answer in the human's language (Burmese if they write in Burmese).
+
 ## The workflow
 
 ```
