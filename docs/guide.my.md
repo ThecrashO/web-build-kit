@@ -72,6 +72,20 @@ AI ရဲ့ UI ရိုးနေတာက ဒီဇိုင်း ဆုံ�
 5. **`ui-review` နဲ့ screenshot အစစ်ကို စစ်ပါ**
 6. **လူအစစ် ၃-၅ ယောက်နဲ့ စမ်းပါ** — ဘာမှ မကူညီဘဲ သုံးတာကို ကြည့်ပါ (`skills/ui-review/references/usability-test.md`)
 
+### Design library — online မှာ ရှာစရာမလို
+
+`design-system` skill ထဲမှာ အဆင်သင့် ဒီဇိုင်း စုစည်းမှုတွေ ပါပြီးသားပါ:
+
+| ဖိုင် | ဘာပါလဲ |
+|---|---|
+| `skills/design-system/assets/gallery.html` | Browser မှာဖွင့်ကြည့်ရန် — preset ၉ မျိုး၊ ရှာဖွေရန်၊ personality tag၊ font၊ ခလုတ်/form/card၊ နမူနာ screen (website, dashboard, booking) ကို light/dark၊ English/မြန်မာ နဲ့ |
+| `references/presets.md` | Preset ၉ မျိုး: Clean SaaS, Warm & Friendly, Trust & Finance, Bold Startup, Editorial, Calm Wellness, Compact Admin, Shop & Retail, **Myanmar Heritage** — အရောင်, font, ပုံသဏ္ဌာန်, CSS, contrast စစ်ဆေးချက် |
+| `references/patterns.md` | Landing, pricing, dashboard, list, detail, form, settings, login, onboarding, booking/checkout စာမျက်နှာ ပုံစံများ (wireframe နဲ့) |
+| `references/inspiration.md` | ဒီထဲမှာ မကိုက်မှသာ ကြည့်ရန် အပြင်က resource များ |
+
+သုံးပုံ: gallery ကိုဖွင့်ပြီး ကြိုက်တာရွေး → *"design-system skill ကို calm-wellness preset နဲ့ သုံးပါ"*။
+မရွေးတတ်ရင် skill က မေးခွန်း ၃ ခု (ခံစားချက်၊ အရောင်၊ သိပ်သည်းမှု) မေးပြီး preset ၂-၃ ခု အကြံပြုပါလိမ့်မယ်။
+
 သင်ကိုယ်တိုင် သင်ယူရမယ့် အခြေခံ ၆ ချက်: **Hierarchy** (အရေးကြီးတာ ပိုထင်ရှား), **Spacing** (နေရာလွတ် စည်းကမ်းရှိ),
 **Alignment** (တန်းညီ), **Contrast** (ဖတ်ရလွယ်), **Consistency** (တစ်ပုံစံတည်း), **Typography** (font size ၄-၅ မျိုးထက် မပို)။
 ကြိုက်တဲ့ website တွေကို "ဘာကြောင့် ဒီလိုလုပ်ထားလဲ" မေးရင်း လေ့လာပါ။

@@ -20,7 +20,8 @@ Use the agent's plan mode if it has one. Write 3 to 8 steps covering:
 - data: tables, fields, indexes, RLS policies
 - server: reads and Server Actions, who may call them
 - UI: a short brief per screen: why the user comes here, the ONE primary action, what is shown first, and
-  the empty, loading and error states. Follow `DESIGN.md`.
+  the empty, loading and error states. Start from the matching page pattern in the `design-system` skill's
+  `references/patterns.md`. Follow `DESIGN.md`.
 - tests to add
 - anything that will change the spec
 

@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Create or change the project's design system - DESIGN.md with colors, type scale, spacing, radius, component and layout rules, plus the matching theme tokens and a style-guide page - from the human's references and brand. Use before building any UI in a new project, when the human says the UI looks generic, plain or "AI-made", asks for a new look, rebrand, colors or fonts, or when screens look inconsistent.
+description: Create or change the project's design system - DESIGN.md with colors, type scale, spacing, radius, component and layout rules, plus the matching theme tokens and a style-guide page - from a catalog of 9 ready-made, contrast-checked presets (with a browsable gallery and page patterns) or the human's own references. Use before building any UI in a new project, when the human says the UI looks generic, plain or "AI-made", asks for a new look, rebrand, colors or fonts, or when screens look inconsistent.
 ---
 
 # Design system
@@ -8,32 +8,50 @@ description: Create or change the project's design system - DESIGN.md with color
 AI-made UI looks generic because nobody made the design decisions. Here the human makes them (with your
 help), you write them down once, and every screen follows them.
 
-Do not invent a look from scratch. Start from a proven base (the shadcn/ui default theme) and change only what
-the brand needs.
+Do not invent a look from scratch. Start from a preset in this skill's catalog and change only what the brand
+needs:
 
-## Step 1: Collect the human's taste
+- [references/presets.md](references/presets.md): 9 ready-made design systems (colors in light and dark,
+  fonts, radius, button shape, card style, density), all contrast-checked, each with its CSS.
+- [assets/gallery.html](assets/gallery.html): the same catalog as a page the human can open in a browser:
+  search, personality tags, and for each preset its typography, components and sample screens, light and dark.
+- [references/patterns.md](references/patterns.md): layouts for common pages (landing, pricing, dashboard,
+  list, detail, form, settings, sign in, booking) and the states every screen needs.
+- [references/inspiration.md](references/inspiration.md): outside resources, only when nothing here fits.
 
-Ask in one numbered message:
+## Step 1: Ask three questions
 
-1. Three words for how the product should feel (for example: calm, trustworthy, modern).
-2. 3 to 5 references: links or screenshots of real sites or apps they like, and what they like about each
-   (layout? colors? spacing? feel?).
-3. Brand color and logo, if any. Light, dark or both (default both)?
-4. Density: airy (marketing, consumer) or compact (dashboards, admin)?
-5. Corners: sharp, slightly rounded, or very rounded?
+Ask in one message, offering the suggested answers so the human can pick:
 
-Save the screenshots in `design/references/` with a one-line note per image in `design/references/README.md`.
-If they have no references, suggest 3 well-designed products in a similar field and ask them to pick.
+1. **Feel:** how should it feel to the people who use it? "Calm and trustworthy", "Bold and energetic",
+   "Warm and friendly", "Elegant", or their own words.
+2. **Colors:** a brand color or logo? "Light with one accent", "Dark with a bright accent", "Warm, earthy
+   colors", or their own. Light, dark or both (default both)?
+3. **Density:** "Airy: a few large items", "Balanced: cards in a grid", "Dense: tables and lists".
 
-## Step 2: Propose, then wait
+If the human has screenshots of sites they like, take them too and save them in `design/references/` with a
+one-line note each in `design/references/README.md`. They are optional.
 
-Show a short proposal: palette (with light and dark values), fonts, type scale, radius, density, and one
-sentence on how it follows the references. Offer at most two directions. Wait for approval.
+With no answers, choose from who uses the product and what they do there (a clinic is calm, a gym is bold, an
+admin tool is dense) and say what you chose.
+
+## Step 2: Recommend presets, then wait
+
+1. Match the answers and the spec's audience against the presets' personality, use-for and avoid-for. Pick by
+   who the users are, not by the product's subject.
+2. Recommend 2 or 3 presets, one line each: "Gain: …; lose: …; fits because: …". Name the best one first.
+3. Ask the human to open `assets/gallery.html` from the installed skill folder (or copy it to
+   `design/gallery.html` in the project) to compare them, and to pick one.
+4. Say what you would change for their brand: usually only `primary`, `ring` and the `accent` tints, or the
+   heading font.
+5. Wait for the choice. "Fully custom" is allowed: then build the palette from their references with the same
+   rules and contrast checks.
 
 ## Step 3: Write DESIGN.md
 
-Fill in [references/design-template.md](references/design-template.md) in the project root. Every value is a
-token with a name; screens use names, never raw values.
+Fill in [references/design-template.md](references/design-template.md) in the project root, starting from the
+chosen preset's values. Note the preset id and what changed. Every value is a token with a name; screens use
+names, never raw values.
 
 Rules for the values:
 
@@ -51,8 +69,9 @@ Rules for the values:
 
 ## Step 4: Put the tokens in code
 
-- Set the theme variables in `app/globals.css` the way the current shadcn/ui and Tailwind CSS theming docs
-  describe (read them first), for both light and dark.
+- Apply the preset as "How to apply a preset" in `references/presets.md` says: CSS tokens into
+  `app/globals.css` (read the current shadcn/ui and Tailwind CSS theming docs first), button shape, card
+  style and density in the shadcn components.
 - Load the fonts with `next/font`.
 - Build a style-guide page at `app/(dev)/design/page.tsx` that shows every color, type size, spacing step,
   button, input, card, empty state and loading state, with the theme and language switchers. Hide it in

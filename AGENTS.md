@@ -25,6 +25,13 @@ plugin do not load them. `CLAUDE.md` only points to this file.
 - Write decisions and process, not general knowledge every model already has.
 - No secrets, keys or personal data anywhere in this repo.
 
+## Design presets
+
+- Edit presets only in `skills/design-system/assets/presets.json`, then run
+  `node scripts/build-design-presets.mjs`. It rebuilds `references/presets.md` and `assets/gallery.html` and
+  refuses to write if any color pair fails its contrast check. Never edit the two generated files by hand.
+- Presets are our own. Don't copy another product's design system, screenshots or brand.
+
 ## plugin.json
 
 - Only these fields are allowed: `$schema`, `name`, `version`, `description`, `author`, `homepage`,
