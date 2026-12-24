@@ -6,7 +6,8 @@ It is an [Agent Plugin](https://agent-plugins.org/specification), so it works wi
 [Agent Skills](https://agentskills.io) or Agent Plugins: Codex, Cursor, GitHub Copilot, VS Code, Gemini CLI,
 Claude Code and many more.
 
-မြန်မာလို လမ်းညွှန်: [docs/guide.my.md](docs/guide.my.md)
+မြန်မာလို လမ်းညွှန်: [docs/guide.my.md](docs/guide.my.md) · အစအဆုံး process တစ်မျက်နှာ:
+[docs/process.my.md](docs/process.my.md)
 
 ## For AI agents: start here
 
@@ -25,8 +26,8 @@ this in the project folder (an empty folder for a new project):
 2. Connect the MCP servers in [`mcp.json`](mcp.json) if your agent doesn't have them yet, or tell the human
    which ones are missing. Better Design and Playwright matter most for the UI; the skills still work without
    them.
-3. Follow [the workflow](#the-workflow): a new idea starts with `project-kickoff`; existing code starts with
-   `mentor` ("where are we?"). Read each skill's `SKILL.md` and follow its steps in order. Don't skip the
+3. Follow [the workflow](#the-workflow): a website with no login or saved data uses
+   `build-site`; anything else uses `build-app`; existing code starts with `mentor` ("where are we?"). Read each skill's `SKILL.md` and follow its steps in order. Don't skip the
    steps where it says to wait for the human.
 4. Answer in the human's language (Burmese if they write in Burmese).
 5. During all the work, sort every topic by
@@ -37,21 +38,36 @@ this in the project folder (an empty folder for a new project):
 ## The workflow
 
 ```
-idea ─► project-kickoff ─► design-system ─► web-starter ─► add-feature ─┬─► test-changes
-                                                                ▲         ├─► ui-review
-                                                                │         ├─► spec-maintainer
-                                                                │         └─► verify (independent)
-                                                                └── next feature
-v1 done ─► test-review ─► audit ─► launch-checklist ─► deploy ─► live (audit monthly)
+Two tracks. Pick one and follow only its steps.
+
+SITE  no login, nothing saved        ─► build-site
+  brief ─► content ─► look ─► base ─► pages ─► launch ─► hand over
+
+APP   login, data, money, stock      ─► build-app
+  solution-design ─► spec ─► look ─► base ─► main flow ─► features ─► check ─► launch ─► run
 
 mentor: ask any time "where are we / what next?"
 ```
+
+## What it can build
+
+| | |
+|---|---|
+| **Fits** | Business sites, landing pages, portfolios, blogs; POS, inventory, booking, online store, CRM, dashboards, personal apps |
+| **Fits, with a condition** | ERP (module by module), SaaS, AI chatbots, offline apps, printers and scanners, online payments |
+| **Doesn't fit** | Native store apps, games, video calls, full accounting or banking, automation with no screen |
+
+Conditions and what to use instead: [scope.md](skills/solution-design/references/scope.md) · Burmese, with
+progress: [docs/scope.my.md](docs/scope.my.md)
 
 ## Skills
 
 | Skill | Use it when |
 |---|---|
+| **[`build-site`](skills/build-site/SKILL.md)** | **Start here for a website:** the short track, 7 steps. |
+| **[`build-app`](skills/build-app/SKILL.md)** | **Start here for an app or business system:** the full track, 9 steps. |
 | [`mentor`](skills/mentor/SKILL.md) | Any time: where are we, what's next, explain this, is this right? |
+| [`solution-design`](skills/solution-design/SKILL.md) | Before the spec: which kind of system (POS, ERP, booking, store, chatbot, SaaS…), which technology and why, and what can go wrong. |
 | [`project-kickoff`](skills/project-kickoff/SKILL.md) | You have an idea and no code. Questions → approved `PROJECT_SPEC.md` → project, Git, private GitHub repo. |
 | [`design-system`](skills/design-system/SKILL.md) | Before any UI, or when it looks generic: 3 questions → pick from 9 ready-made presets → `DESIGN.md`, theme tokens, style-guide page. Includes page patterns. |
 | [`web-starter`](skills/web-starter/SKILL.md) | Base app: layout, dark mode, English/Myanmar, login, forms, tests. |
@@ -123,11 +139,14 @@ GitHub URL with that agent's plugin installer.
 ## Start a project
 
 1. Make an empty folder and open your agent in it.
-2. Say: *"Use the project-kickoff skill. I want to build …"*
+2. Say: *"Use build-site. I want a website for …"* or *"Use build-app. I want a system that …"*
 3. Then, for each feature: *"Use add-feature to build …"*
 4. Lost? *"Use the mentor skill: where are we and what's next?"*
 
 ## Keep it improving
+
+While building, the agent keeps `docs/kit-notes.md` in the project. After the main flow and after launch, ask
+`mentor` to review it and pick what belongs in this kit.
 
 When an agent makes the same mistake twice, add a row to [`docs/lessons.md`](docs/lessons.md) and turn it into a
 rule in the matching skill. Bump `version` in `plugin.json` when skills change.

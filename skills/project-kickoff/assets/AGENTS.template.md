@@ -22,11 +22,14 @@
 - **Plan first.** For any feature or larger fix, write a short plan and wait for approval before coding. Use
   the `add-feature` skill.
 - **Git.** Start only from a clean working tree. One branch per feature (`feat/<name>`, `fix/<name>`). Small,
-  clear commits (`feat:`, `fix:`, `chore:`). Merge to `main` only after the human approves.
+  clear commits (`feat:`, `fix:`, `chore:`). Merge to `main` only after CI
+  passes and the human approves.
 - **Test what you change** with the `test-changes` skill. Never weaken a test to make it pass.
 - **Keep the spec true.** After a deliberate change from the plan, use the `spec-maintainer` skill.
 - **Independent checks.** Before merging bigger work, have a separate agent or fresh session run `verify`; run
   `audit` before launch and after auth, payment or data features.
+- **Notes for the kit.** When a web-kit step was missing, wrong or too heavy, or the human corrected the same thing
+  twice, add one line to `docs/kit-notes.md` (date, skill, what happened, suggested change) and keep working.
 - **Both languages.** Every text a user sees goes in `messages/en.json` and `messages/my.json`.
 - **Small fixes** go in a fresh session with a short, direct prompt. Don't load the full workflow for a typo.
 - When unsure about scope, design, or anything that costs money, ask instead of guessing.

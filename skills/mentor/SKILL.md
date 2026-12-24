@@ -36,7 +36,7 @@ Look, don't guess:
 
 | Stage | Signs | Next skill |
 |---|---|---|
-| Idea | No code, no spec | `project-kickoff` |
+| Idea | No code, no spec | `build-site` (no login, nothing saved) or `build-app` (anything else) |
 | Setup | Spec approved, no base app | `web-starter` (runs `design-system`) |
 | Building | Milestones open | `add-feature` (then `test-changes`, `ui-review`) |
 | Looks generic | Human unhappy with the UI, or screens inconsistent | `design-system`, then `ui-review` |
@@ -71,5 +71,24 @@ Give one next step, not a list of ten.
 
 ## Step 4: Keep the kit improving
 
-When the same mistake happens twice, suggest a new rule for the project's `AGENTS.md` or for the web-kit skill
-it belongs to, and a row in web-kit's `docs/lessons.md`.
+Projects improve the kit; the kit must not slow the project down.
+
+**While building,** add one line to the project's `docs/kit-notes.md` when a step was missing, a rule was wrong, a
+step was too heavy, the human had to correct the same thing twice, or something built here is worth reusing:
+
+```
+| Date | Skill or step | What happened | Suggested change |
+```
+
+**At a review** (main flow done, launch done, or when the human asks), sort each line:
+
+| The line is about | Put it |
+|---|---|
+| Only this project | This project's `AGENTS.md` |
+| Any project of this kind | The web-kit skill it belongs to, plus a row in web-kit's `docs/lessons.md` |
+| Working code worth reusing | A note to extract it into web-kit's `templates/` once this project is live |
+| A step nobody needed | Remove or shorten it in the skill |
+
+Show the human the sorted list and recommend at most three changes to web-kit. Change web-kit only after they
+agree, on its own branch, never inside the project's branch. Leave out client names, data and keys: the kit may be
+public. Then clear the reviewed lines.

@@ -6,6 +6,8 @@ Why each tool was chosen. To change a decision, change it here first, then updat
 | Area | Choice | Why | Revisit when |
 |---|---|---|---|
 | Framework | Next.js (App Router) | One framework for both sites and apps; AI agents know it well; ships version-matched docs for agents. | A project is pure content with no interactivity (consider Astro) |
+| Content-only sites | Astro allowed instead of Next.js | Static and cheap to host; `web-starter` doesn't cover it, so record the choice in the spec. | The site needs login or saved data |
+| CI | GitHub Actions on every pull request | Catches a broken build before a person has to. | Never |
 | Language | TypeScript | Type errors catch agent mistakes before users see them. | Never |
 | Styling | Tailwind CSS | Styles sit next to the markup; agents write it reliably. | Never |
 | Components | shadcn/ui | The code is copied into the project, so you own it and can change it. | Never |

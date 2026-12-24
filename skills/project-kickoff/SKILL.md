@@ -1,6 +1,6 @@
 ---
 name: project-kickoff
-description: Start a new website or web app from an idea. Use when the human wants to build a new site, app, landing page, portfolio, SaaS, dashboard or store and there is no code yet, or says "new project" or "I have an idea". Asks targeted questions until the requirements are clear, writes an approved PROJECT_SPEC.md, then sets up the project with web-starter, Git and a private GitHub repo.
+description: Write the spec and set up the project folder, Git and GitHub repo - one stage of the build-site and build-app tracks. Use when one of those tracks reaches this step, or when the human asks only for a project spec or project setup. For a new idea ("I want to build a website / an app"), start with build-site or build-app instead.
 ---
 
 # Project kickoff
@@ -8,6 +8,9 @@ description: Start a new website or web app from an idea. Use when the human wan
 Goal: turn an idea into an approved `PROJECT_SPEC.md` and a running, empty project. Write no feature code here.
 
 ## Step 1: Ask until it's clear
+
+For anything beyond a simple site (a business system, saved data, payments, AI), run the `solution-design`
+skill first and carry its decisions over. Ask only what it left open.
 
 Ask in one numbered message. Skip anything the human already said.
 
@@ -30,6 +33,8 @@ needed for the main job into "Later" (extra roles, payments, apps) and say so.
 
 Fill in [references/project-spec-template.md](references/project-spec-template.md).
 
+- Decisions from `solution-design` go in the data model, architecture and decision log; its high risks become
+  numbered requirements.
 - v1 is the smallest version that does the ONE main thing end to end. Everything else goes under "Later".
 - Plain language the human can check. Code-level detail only in the data model and architecture sections.
 - Tell the human to read the WHOLE spec before approving: it steers every later session. If it is long, offer

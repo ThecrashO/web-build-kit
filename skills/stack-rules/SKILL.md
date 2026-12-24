@@ -12,7 +12,7 @@ blocks the task, stop and say which rule and why.
 
 | Need | Use | Notes |
 |---|---|---|
-| Framework | Next.js, App Router, latest stable | No Pages Router |
+| Framework | Next.js, App Router, latest stable | No Pages Router. A content-only site may use Astro if the spec says so |
 | Language | TypeScript, strict mode | No `any`: use `unknown` and narrow it |
 | Styling | Tailwind CSS | No CSS-in-JS; no CSS files besides `globals.css` |
 | UI components | shadcn/ui | Add with `npx shadcn@latest add <component>` |
