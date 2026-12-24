@@ -4,7 +4,7 @@ AI နဲ့ website/app ဆောက်တဲ့သူအတွက် UI/UX အ
 ကြည့်ပြီး "ဒါ မှားနေတယ်၊ ဒီလိုပြင်" လို့ ပြောနိုင်ဖို့** ပါ။
 
 > ဒီသင်ခန်းစာက Better Design ([better-design.com](https://better-design.com/design-systems)) ရဲ့ UI/UX principles
-> တွေနဲ့ web-kit ရဲ့ အတွေ့အကြုံကို ကိုယ်ပိုင်စကားနဲ့ အနှစ်ချုပ်ထားတာပါ။ မူရင်းကို မကူးထားပါ။
+> တွေနဲ့ web-build-kit ရဲ့ အတွေ့အကြုံကို ကိုယ်ပိုင်စကားနဲ့ အနှစ်ချုပ်ထားတာပါ။ မူရင်းကို မကူးထားပါ။
 
 ---
 
@@ -220,7 +220,7 @@ Screen က ရှုပ်နေရင် — sidebar, card, ခေါင်း�
 brand ခံစားချက် ရပါတယ်။ (Error/success အရောင်တွေကိုတော့ မရောရ)
 
 ### ၅.၅ Contrast နဲ့ သတိထားရမယ့် အချက်များ
-- စာ နဲ့ နောက်ခံ — **4.5:1** အနည်းဆုံး (web-kit preset တွေ စစ်ပြီးသား)
+- စာ နဲ့ နောက်ခံ — **4.5:1** အနည်းဆုံး (web-build-kit preset တွေ စစ်ပြီးသား)
 - **အမည်းစစ်စစ် (#000) မသုံးပါနဲ့** — မျက်စိကျိန်း၊ အရမ်းနက်တဲ့ မီးခိုးရောင် သုံးပါ
 - Placeholder စာကို ဖြည့်ထားတဲ့ စာထက် ဖျော့ထားပါ
 - Disabled ခလုတ် — 60% opacity
@@ -303,7 +303,7 @@ brand ခံစားချက် ရပါတယ်။ (Error/success အရေ
 
 ---
 
-## အပိုင်း ၁၀ — web-kit နဲ့ ဘယ်လို သုံးမလဲ
+## အပိုင်း ၁၀ — web-build-kit နဲ့ ဘယ်လို သုံးမလဲ
 
 ### လုပ်ငန်းစဉ်
 ```
@@ -328,7 +328,7 @@ brand ခံစားချက် ရပါတယ်။ (Error/success အရေ
 
 ---
 
-## အပိုင်း ၁၁ — web-kit မှာ မပြည့်စုံသေးတာများ (ရိုးရိုးသားသား)
+## အပိုင်း ၁၁ — web-build-kit မှာ မပြည့်စုံသေးတာများ (ရိုးရိုးသားသား)
 
 | # | ပြဿနာ | အကျိုးဆက် | ဖြေရှင်းနည်း |
 |---|---|---|---|
@@ -350,10 +350,10 @@ brand ခံစားချက် ရပါတယ်။ (Error/success အရေ
 
 ### Better Design ဆိုတာ
 Design system catalog, UI/UX principles, အစစ် product screen တွေကို code အဖြစ် ပြန်ဆောက်ထားတဲ့ reference library ပါ။
-**web-kit v0.8.0 ကစပြီး Better Design ကို အဓိက ဒီဇိုင်း source အဖြစ် တိုက်ရိုက် သုံးပါတယ်။** Kit ရဲ့ `mcp.json` ထဲ
+**web-build-kit v0.8.0 ကစပြီး Better Design ကို အဓိက ဒီဇိုင်း source အဖြစ် တိုက်ရိုက် သုံးပါတယ်။** Kit ရဲ့ `mcp.json` ထဲ
 ထည့်ထားလို့ ပထမဆုံးအကြိမ် sign in လုပ်ရုံပါပဲ။ Free plan က တစ်လ tool call 300 ခု၊ Pro က တစ်လ $24 (၂၀၂၆ ဒီဇင်ဘာ)။
 `design-system` → Better Design catalog ကနေ ရွေး၊ kit install၊ `add-feature` → screen တိုင်းအတွက် reference နဲ့ principle ယူ၊
-`ui-review` → Better Design စစ်ဆေးချက်တွေ run။ မြန်မာစာ (font, 94%, line-height 1.7) ကိုတော့ web-kit က ထပ်ဖြည့်ပါတယ်။
+`ui-review` → Better Design စစ်ဆေးချက်တွေ run။ မြန်မာစာ (font, 94%, line-height 1.7) ကိုတော့ web-build-kit က ထပ်ဖြည့်ပါတယ်။
 ချိတ်မထားရင် ကိုယ်ပိုင် preset ၉ ခုကို အရန်အဖြစ် သုံးပါတယ်။
 
 AI ကို ဒီလို ပြောလို့ရပါတယ်:

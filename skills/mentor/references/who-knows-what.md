@@ -1,6 +1,6 @@
 # Who needs to know what
 
-Apply this rule during all web-kit work, not only when the mentor is asked. Every topic that comes up belongs
+Apply this rule during all web-build-kit work, not only when the mentor is asked. Every topic that comes up belongs
 to one of four groups, and each group changes how you report it. Use the group labels in your replies, in the
 human's language (Burmese labels in brackets).
 

@@ -53,8 +53,8 @@ Say which one and why, in one line.
 
 ## Step 4: Set up the project
 
-1. If the web-kit repo (https://github.com/ThecrashO/web-kit) has a starter in `templates/<type>/`, copy it:
-   `npx giget@latest gh:ThecrashO/web-kit/templates/<type> <folder-name>`. Otherwise follow the `web-starter`
+1. If the web-build-kit repo (https://github.com/ThecrashO/web-build-kit) has a starter in `templates/<type>/`, copy it:
+   `npx giget@latest gh:ThecrashO/web-build-kit/templates/<type> <folder-name>`. Otherwise follow the `web-starter`
    skill to build the base project.
 2. Copy [assets/AGENTS.template.md](assets/AGENTS.template.md) into the project root as `AGENTS.md` and fill in
    its placeholders. If an `AGENTS.md` already exists (Next.js can create one), keep its content and add ours

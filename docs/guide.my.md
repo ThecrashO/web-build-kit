@@ -1,9 +1,27 @@
-# web-kit လမ်းညွှန် (မြန်မာဘာသာ)
+# web-build-kit လမ်းညွှန် (မြန်မာဘာသာ)
 
 ## ဒီ repo က ဘာလဲ
 
-Website နဲ့ web app တွေကို AI coding agent နဲ့ ဆောက်တဲ့အခါ project တိုင်းမှာ ပြန်သုံးဖို့ skill တွေ၊ MCP server
-တွေ၊ template တွေကို စုထားတဲ့ repo ဖြစ်ပါတယ်။ Idea ကနေ live တင်ပြီး စစ်ဆေးပြီးတဲ့အထိ အဆင့်တိုင်းကို ဖုံးထားပါတယ်။
+**လုပ်ငန်းတစ်ခုရဲ့ ပြဿနာကို တကယ်သုံးလို့ရတဲ့ website ဒါမှမဟုတ် web system အဖြစ် idea ကနေ live အထိ AI နဲ့ စနစ်တကျ
+ဆောက်ပေးတဲ့ Build Kit** ဖြစ်ပါတယ်။
+
+လူက ဘာလိုလဲနဲ့ လက်ခံ/မခံ ဆုံးဖြတ်တယ်။ AI က နည်းပညာရွေး၊ ဆောက်၊ စစ်ပြီး ရှင်းပြတယ်။ Project တစ်ခုပြီးတိုင်း ရလာတဲ့
+သင်ခန်းစာက နောက် project ကို ပိုမြန်၊ ပိုကောင်းစေတယ်။
+
+နာမည်: **ThecrashO Web Build Kit** (install နာမည် `web-build-kit`၊ v0.13.0 မတိုင်ခင်က `web-kit`)
+
+### Build Kit ဆိုတာ ဘာလဲ
+
+| Type | ဘာလဲ | ဥပမာ |
+|---|---|---|
+| MCP | AI ရဲ့ လက် — အပြင်က tool တွေ ချိတ်ပေး | Supabase, Vercel |
+| Skill | AI ရဲ့ ကျွမ်းကျင်မှု — အလုပ်တစ်ခု လုပ်နည်း | `add-feature` |
+| Plugin | ထုပ်ပိုးပုံ — skill နဲ့ MCP ကို တစ်ခါတည်း install | `plugin.json` |
+| **Build Kit** | လုပ်ငန်းစဉ်တစ်ခုလုံး — idea ကနေ live အထိ | **web-build-kit** |
+
+နည်းပညာအရ Agent Plugin ဖြစ်ပြီး "Build Kit" က ကိုယ်ပိုင် အမျိုးအစားနာမည်ပါ။ တရားဝင် standard မဟုတ်ပါ။
+Build Kit မှာ ၅ ချက် ပါရမယ်: **လမ်းကြောင်း**၊ **skill နဲ့ MCP**၊ **နယ်နိမိတ်** (ဘာရ/ဘာမရ)၊ **template**၊ **တိုးတက်မှု စက်ဝိုင်း**။
+Template ကိုတော့ ဒီ kit နဲ့ ဆောက်တဲ့ project အစစ် live ဖြစ်မှ ထည့်မယ်။
 
 **Agent Plugins** open standard နဲ့ ရေးထားလို့ Codex, Cursor, GitHub Copilot, VS Code, Gemini CLI, Claude Code
 စတဲ့ agent အများစုမှာ သုံးလို့ရပါတယ်။
@@ -110,7 +128,7 @@ Zawgyi font လုံးဝ မသုံးပါနဲ့။
 မရွေးတတ်ရင် skill က မေးခွန်း ၃ ခု (ခံစားချက်၊ အရောင်၊ သိပ်သည်းမှု) မေးပြီး preset ၂-၃ ခု အကြံပြုပါလိမ့်မယ်။
 
 **UI/UX အပြည့်အစုံ သင်ခန်းစာ:** [ui-ux-course.my.md](ui-ux-course.my.md) — hierarchy, spacing, စာလုံး, အရောင်,
-UX ဥပဒေသများ, form, ရှောင်ရမယ့်အမှားများ, လေ့ကျင့်နည်း, web-kit မှာ မပြည့်စုံသေးတာများ, Better Design reference များ။
+UX ဥပဒေသများ, form, ရှောင်ရမယ့်အမှားများ, လေ့ကျင့်နည်း, web-build-kit မှာ မပြည့်စုံသေးတာများ, Better Design reference များ။
 
 သင်ကိုယ်တိုင် သင်ယူရမယ့် အခြေခံ ၆ ချက်: **Hierarchy** (အရေးကြီးတာ ပိုထင်ရှား), **Spacing** (နေရာလွတ် စည်းကမ်းရှိ),
 **Alignment** (တန်းညီ), **Contrast** (ဖတ်ရလွယ်), **Consistency** (တစ်ပုံစံတည်း), **Typography** (font size ၄-၅ မျိုးထက် မပို)။
@@ -187,7 +205,7 @@ design ကို code ပြောင်းခြင်း
 1. Agent တွေထဲ skill ထည့်ပါ:
 
    ```bash
-   npx skills add ThecrashO/web-kit
+   npx skills add ThecrashO/web-build-kit
    ```
 
 2. Project အသစ်: folder အလွတ်မှာ agent ဖွင့်ပြီး *"build-site ကို သုံးပါ။ … အတွက် website လိုချင်တယ်"*

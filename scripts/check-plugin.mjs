@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks web-kit against the rules in AGENTS.md: plugin.json fields, skill names and descriptions, skill
+// Checks web-build-kit against the rules in AGENTS.md: plugin.json fields, skill names and descriptions, skill
 // length, links between files, mcp.json server shapes, and no secrets. Exits 1 if anything fails.
 // Run: node scripts/check-plugin.mjs
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";

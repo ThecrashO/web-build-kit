@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "web-kit",
-  "version": "0.12.0",
-  "description": "Skills, MCP servers and templates for building websites and web apps with any AI coding agent, from idea to deployment.",
-  "repository": "https://github.com/ThecrashO/web-kit",
-  "keywords": ["website", "web-app", "nextjs", "supabase", "skills", "templates", "myanmar"]
+  "name": "web-build-kit",
+  "version": "0.13.0",
+  "description": "ThecrashO Web Build Kit: turns a business problem into a live website or web system with any AI coding agent. Site and app tracks, skills, MCP servers and a loop that improves the kit with every project.",
+  "repository": "https://github.com/ThecrashO/web-build-kit",
+  "keywords": ["build-kit", "website", "web-app", "nextjs", "supabase", "skills", "templates", "myanmar"]
 }

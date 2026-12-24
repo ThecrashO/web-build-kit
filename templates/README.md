@@ -14,7 +14,7 @@ copy its pattern), `.env.example`, and a passing `npm run build`.
 Copy a template into a new folder:
 
 ```bash
-npx giget@latest gh:ThecrashO/web-kit/templates/app my-new-app
+npx giget@latest gh:ThecrashO/web-build-kit/templates/app my-new-app
 ```
 
 Until these exist, the `web-starter` skill builds the base project.
