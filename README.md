@@ -49,6 +49,17 @@ APP   login, data, money, stock      ─► build-app
 mentor: ask any time "where are we / what next?"
 ```
 
+## What it can build
+
+| | |
+|---|---|
+| **Fits** | Business sites, landing pages, portfolios, blogs; POS, inventory, booking, online store, CRM, dashboards, personal apps |
+| **Fits, with a condition** | ERP (module by module), SaaS, AI chatbots, offline apps, printers and scanners, online payments |
+| **Doesn't fit** | Native store apps, games, video calls, full accounting or banking, automation with no screen |
+
+Conditions and what to use instead: [scope.md](skills/solution-design/references/scope.md) · Burmese, with
+progress: [docs/scope.my.md](docs/scope.my.md)
+
 ## Skills
 
 | Skill | Use it when |
@@ -133,6 +144,9 @@ GitHub URL with that agent's plugin installer.
 4. Lost? *"Use the mentor skill: where are we and what's next?"*
 
 ## Keep it improving
+
+While building, the agent keeps `docs/kit-notes.md` in the project. After the main flow and after launch, ask
+`mentor` to review it and pick what belongs in this kit.
 
 When an agent makes the same mistake twice, add a row to [`docs/lessons.md`](docs/lessons.md) and turn it into a
 rule in the matching skill. Bump `version` in `plugin.json` when skills change.

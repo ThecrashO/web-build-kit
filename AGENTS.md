@@ -46,6 +46,11 @@ plugin do not load them. `CLAUDE.md` only points to this file.
 Before every commit, run `node scripts/check-plugin.mjs` and fix what it reports. If presets changed, also run
 `node scripts/build-design-presets.mjs` and commit its output. GitHub Actions runs both on every push.
 
+## Scope list
+
+`skills/solution-design/references/scope.md` (for agents) and `docs/scope.my.md` (Burmese, with progress) must say the
+same thing. Change both together. Mark an item ✅ only when a real project built with the kit is live.
+
 ## Lessons loop
 
 When a row is added to `docs/lessons.md`, turn it into a rule in the skill it belongs to, and name that file in

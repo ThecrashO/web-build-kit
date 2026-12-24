@@ -24,6 +24,9 @@ Skip for sites: `solution-design`, `add-feature`, `spec-maintainer`, `test-revie
 browser check that each page loads and the contact link or form works. A form also needs server validation and
 bot protection.
 
+When a step of this kit is missing, wrong or too heavy, add one line to the project's `docs/kit-notes.md` and carry
+on. Review the notes with `mentor` after step 6.
+
 Where this track and another skill disagree (languages, tests, audit), this track wins.
 
 Say which step you are on at the start of each reply: `Site 3/7: Look`.

@@ -7,7 +7,9 @@ description: The full track for a web app or business system - anything with log
 
 The whole track. Each step names the skill to follow; finish one before starting the next.
 
-**Wrong track?** No login and nothing saved: use `build-site`.
+**Wrong track?** No login and nothing saved: use `build-site`. A native store app, game, video call, full
+accounting system or automation with no screen doesn't fit this kit: `solution-design` lists what does and what
+to offer instead.
 
 | # | Step | Skill | Go on when |
 |---|---|---|---|
@@ -25,6 +27,8 @@ The whole track. Each step names the skill to follow; finish one before starting
 - After each merge, tell the human in up to five lines: what was chosen, why, what was not chosen, how it could
   fail.
 - An existing project joins at the first step whose "go on when" is not true yet.
-- After launch, move what the next project can reuse into a template, and repeated mistakes into rules.
+- When a step of this kit is missing, wrong or too heavy, add one line to the project's `docs/kit-notes.md` and
+  carry on. Review the notes with `mentor` after steps 5 and 8.
+- After launch, move what the next project can reuse into a template.
 
 Say which step you are on at the start of each reply: `App 5/9: Main flow`.

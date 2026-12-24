@@ -19,7 +19,9 @@ Write down, from what the human said:
 - the ONE result that would make the system worth paying for, as a number where possible
 - what already works and should stay
 
-If a spreadsheet, a form or an existing product solves it, say so first.
+If a spreadsheet, a form or an existing product solves it, say so first. Then check
+[references/scope.md](references/scope.md): if the kit doesn't fit the request, say it now and offer the
+alternative listed there.
 
 ## Step 2: Pick the system type
 
