@@ -1,6 +1,12 @@
-# web-kit
+# ThecrashO Web Build Kit
 
-My kit for building websites and web apps with AI coding agents, from idea to a live, checked deployment.
+**A Build Kit that helps one person and an AI agent turn a business problem into a live website or web system,
+and gets better with every project.**
+
+The human decides what is needed and accepts or rejects the result. The AI chooses the technology, builds, checks
+and explains.
+
+Install name: `web-build-kit` (called `web-kit` before v0.13.0).
 
 It is an [Agent Plugin](https://agent-plugins.org/specification), so it works with any agent that supports
 [Agent Skills](https://agentskills.io) or Agent Plugins: Codex, Cursor, GitHub Copilot, VS Code, Gemini CLI,
@@ -11,18 +17,19 @@ Claude Code and many more.
 
 ## For AI agents: start here
 
-If the human asks you to build a website or web app "with web-kit" or "using the web-kit repo as the guide", do
+If the human asks you to build a website or web app "with web-build-kit" (or its old name, web-kit) or "using the
+web-build-kit repo as the guide", do
 this in the project folder (an empty folder for a new project):
 
 1. Get the skills (the repo is public; no sign-in needed). Never ask the human to paste a token.
 
    ```bash
-   npx skills add ThecrashO/web-kit
+   npx skills add ThecrashO/web-build-kit
    ```
 
    It asks which agents to install for: pick yours, project scope. If it fails, clone the repo outside the
-   project instead (`gh repo clone ThecrashO/web-kit ../web-kit`) and read each skill from
-   `../web-kit/skills/<name>/SKILL.md` when you need it.
+   project instead (`gh repo clone ThecrashO/web-build-kit ../web-build-kit`) and read each skill from
+   `../web-build-kit/skills/<name>/SKILL.md` when you need it.
 2. Connect the MCP servers in [`mcp.json`](mcp.json) if your agent doesn't have them yet, or tell the human
    which ones are missing. Better Design and Playwright matter most for the UI; the skills still work without
    them.
@@ -48,6 +55,21 @@ APP   login, data, money, stock      ─► build-app
 
 mentor: ask any time "where are we / what next?"
 ```
+
+## What is a Build Kit?
+
+Our own name for this kind of kit, not an official standard. Technically it is an Agent Plugin.
+
+| Type | What it is | Example |
+|---|---|---|
+| MCP server | The agent's hands: connects it to outside tools | Supabase, Vercel |
+| Skill | Know-how for one job | `add-feature` |
+| Plugin | The package that installs skills and MCP servers together | `plugin.json` |
+| **Build Kit** | The whole way of working, from idea to live | **web-build-kit** |
+
+A Build Kit has five parts: **tracks** from start to finish, **skills and MCP servers**, a **scope** (what fits and
+what doesn't), **templates**, and an **improvement loop**. This one has four so far: `templates/` stays empty until
+a real project built with the kit is live.
 
 ## What it can build
 
@@ -127,7 +149,7 @@ Vercel, Supabase and Better Design ask you to sign in on first use. No keys are 
 **Skills into any agent** (finds your agents and asks which to install to):
 
 ```bash
-npx skills add ThecrashO/web-kit
+npx skills add ThecrashO/web-build-kit
 ```
 
 Add `-g` to install for every project on this computer. This installs skills only; add the MCP servers above in

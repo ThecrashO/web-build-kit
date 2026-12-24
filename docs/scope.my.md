@@ -1,4 +1,4 @@
-# web-kit နဲ့ ဘာတွေ ဆောက်လို့ရလဲ
+# web-build-kit နဲ့ ဘာတွေ ဆောက်လို့ရလဲ
 
 Project အသစ်မစခင် ဒီစာမျက်နှာကို အရင်ကြည့်ပါ။ AI ဖတ်တဲ့ စာရင်းက
 [scope.md](../skills/solution-design/references/scope.md) ဖြစ်ပြီး နှစ်ခုကို အတူပြင်ပါ။
@@ -44,12 +44,12 @@ Project အသစ်မစခင် ဒီစာမျက်နှာကို �
 ## ဆောက်ရင်း kit ကို မြှင့်နည်း
 
 ```
-Project ဆောက် ─► docs/kit-notes.md မှာ မှတ် ─► Project အဆင့်ပြီး ─► web-kit မှာ ပြင် ─► နောက် project
+Project ဆောက် ─► docs/kit-notes.md မှာ မှတ် ─► Project အဆင့်ပြီး ─► web-build-kit မှာ ပြင် ─► နောက် project
 ```
 
 1. **ဆောက်နေတုန်း:** AI က project ထဲက `docs/kit-notes.md` မှာ တစ်ကြောင်းစီ မှတ်တယ်။ Project ကို မရပ်ဘူး။
-2. **အဓိက flow ပြီးချိန်နဲ့ launch ပြီးချိန်:** *"mentor: kit-notes ကို စစ်ပြီး web-kit မှာ ဘာပြင်သင့်လဲ"* လို့ ပြောပါ။
-3. **ပြင်မယ့်ဟာ ရွေး:** တခြား project မှာလည်း အသုံးဝင်မှ web-kit ထဲ ထည့်ပါ။ Project တစ်ခုတည်းအတွက်ဆိုရင် အဲဒီ project ရဲ့ `AGENTS.md` မှာပဲ ထားပါ။
+2. **အဓိက flow ပြီးချိန်နဲ့ launch ပြီးချိန်:** *"mentor: kit-notes ကို စစ်ပြီး web-build-kit မှာ ဘာပြင်သင့်လဲ"* လို့ ပြောပါ။
+3. **ပြင်မယ့်ဟာ ရွေး:** တခြား project မှာလည်း အသုံးဝင်မှ web-build-kit ထဲ ထည့်ပါ။ Project တစ်ခုတည်းအတွက်ဆိုရင် အဲဒီ project ရဲ့ `AGENTS.md` မှာပဲ ထားပါ။
 4. **ထည့်:** Skill ကို ပြင်၊ [lessons.md](lessons.md) မှာ မှတ်၊ အပေါ်က အခြေအနေကို ပြောင်း။
 5. **Template:** Project ပြီးပြီး တကယ်အလုပ်လုပ်မှ ထုတ်ပါ။
 

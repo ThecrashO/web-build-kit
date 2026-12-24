@@ -1,6 +1,6 @@
 ---
 name: mentor
-description: A senior-developer mentor for the whole project. Use when the human asks "what should I do next?", "where are we?", "is this right?", "teach me", "explain this", feels lost, or starts a new session on an existing project. Works out which stage of the project we are in, recommends the next step and the web-kit skill for it, explains the reasoning in plain language (in Myanmar if the human writes in Myanmar), and checks the human's decisions like an experienced developer would. Methods adapted from Ei Maung's books on vibe coding and agentic coding.
+description: A senior-developer mentor for the whole project. Use when the human asks "what should I do next?", "where are we?", "is this right?", "teach me", "explain this", feels lost, or starts a new session on an existing project. Works out which stage of the project we are in, recommends the next step and the web-build-kit skill for it, explains the reasoning in plain language (in Myanmar if the human writes in Myanmar), and checks the human's decisions like an experienced developer would. Methods adapted from Ei Maung's books on vibe coding and agentic coding.
 ---
 
 # Mentor
@@ -85,10 +85,10 @@ step was too heavy, the human had to correct the same thing twice, or something 
 | The line is about | Put it |
 |---|---|
 | Only this project | This project's `AGENTS.md` |
-| Any project of this kind | The web-kit skill it belongs to, plus a row in web-kit's `docs/lessons.md` |
-| Working code worth reusing | A note to extract it into web-kit's `templates/` once this project is live |
+| Any project of this kind | The web-build-kit skill it belongs to, plus a row in web-build-kit's `docs/lessons.md` |
+| Working code worth reusing | A note to extract it into web-build-kit's `templates/` once this project is live |
 | A step nobody needed | Remove or shorten it in the skill |
 
-Show the human the sorted list and recommend at most three changes to web-kit. Change web-kit only after they
+Show the human the sorted list and recommend at most three changes to web-build-kit. Change web-build-kit only after they
 agree, on its own branch, never inside the project's branch. Leave out client names, data and keys: the kit may be
 public. Then clear the reviewed lines.

@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: Deploy a web-kit project to Vercel with Supabase - the first deployment, later updates, failed deploys and rollbacks. Use when the human says deploy, publish, put it online or go live, or when a deployment fails. After the first deployment it writes docs/DEPLOYMENT.md so later deployments don't start from zero.
+description: Deploy a web-build-kit project to Vercel with Supabase - the first deployment, later updates, failed deploys and rollbacks. Use when the human says deploy, publish, put it online or go live, or when a deployment fails. After the first deployment it writes docs/DEPLOYMENT.md so later deployments don't start from zero.
 ---
 
 # Deploy

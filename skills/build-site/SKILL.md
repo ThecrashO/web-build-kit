@@ -5,7 +5,7 @@ description: The short track for a website with no login and no saved user data 
 
 # Build a site
 
-The whole track. Other web-kit skills are used only where named here, and only the parts named.
+The whole track. Other web-build-kit skills are used only where named here, and only the parts named.
 
 **Wrong track?** If it needs login, saved records, online payment or an admin screen, stop and switch to
 `build-app`. A contact form alone is still a site.

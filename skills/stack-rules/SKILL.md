@@ -1,6 +1,6 @@
 ---
 name: stack-rules
-description: The fixed tech stack, folder layout and coding rules for every website and web app built with web-kit (Next.js, TypeScript, Tailwind, shadcn/ui, Supabase, Vercel). Use whenever writing, changing or reviewing code in such a project, adding a package, deciding where a file goes, or handling env vars and secrets.
+description: The fixed tech stack, folder layout and coding rules for every website and web app built with web-build-kit (Next.js, TypeScript, Tailwind, shadcn/ui, Supabase, Vercel). Use whenever writing, changing or reviewing code in such a project, adding a package, deciding where a file goes, or handling env vars and secrets.
 ---
 
 # Stack rules

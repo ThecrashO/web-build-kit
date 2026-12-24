@@ -1,4 +1,4 @@
-# web-kit: rules for agents editing this repo
+# web-build-kit: rules for agents editing this repo
 
 This repo is an Agent Plugin ([spec](https://agent-plugins.org/specification)): `plugin.json` at the root and
 skills in `skills/<name>/SKILL.md` ([Agent Skills format](https://agentskills.io/specification)).

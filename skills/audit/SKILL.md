@@ -1,6 +1,6 @@
 ---
 name: audit
-description: Independent security, performance, reliability and scalability audit of a web-kit project, saved as a timestamped report in audits/. Use before launch, after features that touch login, permissions, payments, uploads or personal data, monthly for live projects, or when the human asks for a security review or audit. Best run by a different agent, a subagent or a fresh session.
+description: Independent security, performance, reliability and scalability audit of a web-build-kit project, saved as a timestamped report in audits/. Use before launch, after features that touch login, permissions, payments, uploads or personal data, monthly for live projects, or when the human asks for a security review or audit. Best run by a different agent, a subagent or a fresh session.
 ---
 
 # Audit

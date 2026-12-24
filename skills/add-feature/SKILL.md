@@ -1,6 +1,6 @@
 ---
 name: add-feature
-description: Build one feature in a web-kit project, from plan to merge - clean Git branch, approved plan, data then server then UI, commercial-quality UI states, tests, spec update and independent review. Use when the human asks to add, build, implement or change a feature, page, flow or screen.
+description: Build one feature in a web-build-kit project, from plan to merge - clean Git branch, approved plan, data then server then UI, commercial-quality UI states, tests, spec update and independent review. Use when the human asks to add, build, implement or change a feature, page, flow or screen.
 ---
 
 # Add a feature
