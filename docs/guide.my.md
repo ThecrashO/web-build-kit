@@ -30,12 +30,13 @@ Website နဲ့ web app တွေကို AI coding agent နဲ့ ဆော
 အဆင့်တိုင်းမှာ သင်နဲ့ AI ဘယ်သူဘာလုပ်ရမလဲ: [process.my.md](process.my.md)
 
 ```
-idea ─► solution-design ─► project-kickoff ─► design-system ─► web-starter ─► add-feature ─┬─► test-changes
-                                                                                  ▲        ├─► ui-review
-                                                                                  │        ├─► spec-maintainer
-                                                                                  │        └─► verify
-                                                                                  └── နောက် feature
-v1 ပြီး ─► test-review ─► audit ─► launch-checklist ─► deploy ─► live (လစဉ် audit)
+လမ်းကြောင်း ၂ ခု — တစ်ခုပဲ ရွေးပြီး အဲဒီအဆင့်တွေကိုပဲ လိုက်ပါ
+
+SITE  login မပါ၊ data မသိမ်း          ─► build-site
+  brief ─► content ─► look ─► base ─► pages ─► launch ─► hand over
+
+APP   login, data, ငွေ, stock ပါ      ─► build-app
+  solution-design ─► spec ─► look ─► base ─► main flow ─► features ─► check ─► launch ─► run
 
 mentor: "အခု ဘယ်အဆင့်ရောက်နေလဲ၊ နောက် ဘာလုပ်ရမလဲ" မေးချင်တိုင်း
 ```
@@ -45,6 +46,8 @@ mentor: "အခု ဘယ်အဆင့်ရောက်နေလဲ၊ နေ
 | Skill | ဘယ်အချိန် သုံးမလဲ |
 |---|---|
 | `mentor` | ဘယ်အချိန်မဆို — ဘယ်အဆင့်ရောက်နေလဲ၊ နောက်ဘာလုပ်ရမလဲ၊ ရှင်းပြပါ၊ ဒါမှန်လား |
+| **`build-site`** | **Website ဆောက်ရင် ဒီကစ** — အတိုလမ်း၊ ၇ ဆင့် |
+| **`build-app`** | **App / POS / ERP ဆောက်ရင် ဒီကစ** — အပြည့်လမ်း၊ ၉ ဆင့် |
 | `solution-design` | Spec မရေးခင် — system အမျိုးအစား (POS, ERP, booking, store, chatbot…)၊ နည်းပညာ၊ data နဲ့ risk ကို အကြောင်းရင်းနဲ့ ရွေး |
 | `project-kickoff` | Idea ရှိပြီး code မရှိသေးချိန်။ မေးခွန်းမေး → `PROJECT_SPEC.md` → project, Git, private GitHub repo |
 | `design-system` | UI မဆောက်ခင် (ဒါမှမဟုတ် UI ရိုးနေရင်) — သင်ကြိုက်တဲ့ reference ပုံတွေကနေ `DESIGN.md`, အရောင်, font, spacing, style guide စာမျက်နှာ |
@@ -185,7 +188,8 @@ design ကို code ပြောင်းခြင်း
    npx skills add ThecrashO/web-kit
    ```
 
-2. Project အသစ်: folder အလွတ်မှာ agent ဖွင့်ပြီး *"project-kickoff skill ကို သုံးပါ။ ငါ … ဆောက်ချင်တယ်"*
+2. Project အသစ်: folder အလွတ်မှာ agent ဖွင့်ပြီး *"build-site ကို သုံးပါ။ … အတွက် website လိုချင်တယ်"*
+   ဒါမှမဟုတ် *"build-app ကို သုံးပါ။ … အတွက် system ဆောက်ချင်တယ်"*
 3. Feature တစ်ခုချင်း: *"add-feature နဲ့ … ကို ဆောက်ပါ"*
 4. မသေချာရင်: *"mentor skill ကို သုံးပါ။ အခု ဘယ်အဆင့်ရောက်နေလဲ၊ နောက် ဘာလုပ်ရမလဲ"*
 5. Live မတင်ခင်: *"audit run ပြီး launch-checklist စစ်ပါ"* → *"deploy skill နဲ့ တင်ပါ"*

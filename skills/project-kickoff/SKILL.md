@@ -1,6 +1,6 @@
 ---
 name: project-kickoff
-description: Start a new website or web app from an idea. Use when the human wants to build a new site, app, landing page, portfolio, SaaS, dashboard or store and there is no code yet, or says "new project" or "I have an idea". Asks targeted questions until the requirements are clear, writes an approved PROJECT_SPEC.md, then sets up the project with web-starter, Git and a private GitHub repo.
+description: Write the spec and set up the project folder, Git and GitHub repo - one stage of the build-site and build-app tracks. Use when one of those tracks reaches this step, or when the human asks only for a project spec or project setup. For a new idea ("I want to build a website / an app"), start with build-site or build-app instead.
 ---
 
 # Project kickoff

@@ -1,6 +1,6 @@
 ---
 name: solution-design
-description: Decide what kind of system to build and with which technology, before the spec is written. Use when the human wants a business system (POS, ERP, inventory, booking, online store, CRM, chatbot, sales agent, automation, internal tool) or asks "which technology should I use?", "how should this be built?", "is this secure?", "what could go wrong?". Picks the system type, the smallest fitting stack, the data model and rules that matter, and lists the security and failure risks, with a short reason for each choice.
+description: Decide what kind of system to build and with which technology, before the spec is written. First stage of the build-app track. Use when that track reaches it, or when the human asks "which technology should I use?", "how should this be built?", "is this secure?", "what could go wrong?". Picks the system type, the smallest fitting stack, the data model and rules that matter, and lists the security and failure risks, with a short reason for each choice.
 ---
 
 # Solution design
