@@ -36,7 +36,7 @@ Look, don't guess:
 
 | Stage | Signs | Next skill |
 |---|---|---|
-| Idea | No code, no spec | `project-kickoff` |
+| Idea | No code, no spec | `solution-design` for a business system or a technology question, then `project-kickoff` |
 | Setup | Spec approved, no base app | `web-starter` (runs `design-system`) |
 | Building | Milestones open | `add-feature` (then `test-changes`, `ui-review`) |
 | Looks generic | Human unhappy with the UI, or screens inconsistent | `design-system`, then `ui-review` |

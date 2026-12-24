@@ -24,6 +24,9 @@ Use the agent's plan mode if it has one. Write 3 to 8 steps covering:
   `references/patterns.md`. If the Better Design MCP server is connected, also get real references for the
   screen or flow (its `get-inspiration` tool) and the principle for the topic (forms, navigation, tables…);
   learn from them, never copy a product's brand, text or images. Follow `DESIGN.md`.
+- risks: who may do this, can they reach someone else's data, what if it runs twice or two people do it at once,
+  what if a service is down, what if it is used 1,000 times. State what the design does about each that applies
+  (full list: the `solution-design` skill)
 - tests to add
 - anything that will change the spec
 

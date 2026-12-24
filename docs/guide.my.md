@@ -27,12 +27,14 @@ Website နဲ့ web app တွေကို AI coding agent နဲ့ ဆော
 
 ## လုပ်ငန်းစဉ်
 
+အဆင့်တိုင်းမှာ သင်နဲ့ AI ဘယ်သူဘာလုပ်ရမလဲ: [process.my.md](process.my.md)
+
 ```
-idea ─► project-kickoff ─► design-system ─► web-starter ─► add-feature ─┬─► test-changes
-                                                                ▲         ├─► ui-review
-                                                                │         ├─► spec-maintainer
-                                                                │         └─► verify
-                                                                └── နောက် feature
+idea ─► solution-design ─► project-kickoff ─► design-system ─► web-starter ─► add-feature ─┬─► test-changes
+                                                                                  ▲        ├─► ui-review
+                                                                                  │        ├─► spec-maintainer
+                                                                                  │        └─► verify
+                                                                                  └── နောက် feature
 v1 ပြီး ─► test-review ─► audit ─► launch-checklist ─► deploy ─► live (လစဉ် audit)
 
 mentor: "အခု ဘယ်အဆင့်ရောက်နေလဲ၊ နောက် ဘာလုပ်ရမလဲ" မေးချင်တိုင်း
@@ -43,6 +45,7 @@ mentor: "အခု ဘယ်အဆင့်ရောက်နေလဲ၊ နေ
 | Skill | ဘယ်အချိန် သုံးမလဲ |
 |---|---|
 | `mentor` | ဘယ်အချိန်မဆို — ဘယ်အဆင့်ရောက်နေလဲ၊ နောက်ဘာလုပ်ရမလဲ၊ ရှင်းပြပါ၊ ဒါမှန်လား |
+| `solution-design` | Spec မရေးခင် — system အမျိုးအစား (POS, ERP, booking, store, chatbot…)၊ နည်းပညာ၊ data နဲ့ risk ကို အကြောင်းရင်းနဲ့ ရွေး |
 | `project-kickoff` | Idea ရှိပြီး code မရှိသေးချိန်။ မေးခွန်းမေး → `PROJECT_SPEC.md` → project, Git, private GitHub repo |
 | `design-system` | UI မဆောက်ခင် (ဒါမှမဟုတ် UI ရိုးနေရင်) — သင်ကြိုက်တဲ့ reference ပုံတွေကနေ `DESIGN.md`, အရောင်, font, spacing, style guide စာမျက်နှာ |
 | `web-starter` | အခြေခံ app: layout, dark mode, English/မြန်မာ, login, form, test |

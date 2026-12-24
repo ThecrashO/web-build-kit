@@ -43,6 +43,9 @@ The target folder layout is in [references/blueprint.md](references/blueprint.md
 9. **Tests:** Vitest and Testing Library for unit and integration tests (`npm test`). Playwright for one smoke
    test (`npm run test:e2e`): the home page loads in both languages; for apps, sign up then log in.
 10. **Env:** `.env.example` with every variable name and no values.
-11. **Check:** `npm run build`, `npm run lint`, `npm test` and `npm run test:e2e` pass. Run the `ui-review`
+11. **CI:** `.github/workflows/ci.yml` runs `npm ci`, lint, `npm test` and `npm run build` on every pull request
+    and on pushes to `main`, with read-only permissions and placeholder env values, never real secrets. Tell the
+    human how to require this check before merging, if their GitHub plan allows it.
+12. **Check:** `npm run build`, `npm run lint`, `npm test` and `npm run test:e2e` pass. Run the `ui-review`
     skill on the base pages and fix its High findings.
-12. **Commit:** `chore: base setup`.
+13. **Commit:** `chore: base setup`.

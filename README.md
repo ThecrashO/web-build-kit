@@ -6,7 +6,8 @@ It is an [Agent Plugin](https://agent-plugins.org/specification), so it works wi
 [Agent Skills](https://agentskills.io) or Agent Plugins: Codex, Cursor, GitHub Copilot, VS Code, Gemini CLI,
 Claude Code and many more.
 
-မြန်မာလို လမ်းညွှန်: [docs/guide.my.md](docs/guide.my.md)
+မြန်မာလို လမ်းညွှန်: [docs/guide.my.md](docs/guide.my.md) · အစအဆုံး process တစ်မျက်နှာ:
+[docs/process.my.md](docs/process.my.md)
 
 ## For AI agents: start here
 
@@ -25,7 +26,8 @@ this in the project folder (an empty folder for a new project):
 2. Connect the MCP servers in [`mcp.json`](mcp.json) if your agent doesn't have them yet, or tell the human
    which ones are missing. Better Design and Playwright matter most for the UI; the skills still work without
    them.
-3. Follow [the workflow](#the-workflow): a new idea starts with `project-kickoff`; existing code starts with
+3. Follow [the workflow](#the-workflow): a new idea starts with `solution-design` (a simple
+   site can go straight to `project-kickoff`); existing code starts with
    `mentor` ("where are we?"). Read each skill's `SKILL.md` and follow its steps in order. Don't skip the
    steps where it says to wait for the human.
 4. Answer in the human's language (Burmese if they write in Burmese).
@@ -37,11 +39,11 @@ this in the project folder (an empty folder for a new project):
 ## The workflow
 
 ```
-idea ─► project-kickoff ─► design-system ─► web-starter ─► add-feature ─┬─► test-changes
-                                                                ▲         ├─► ui-review
-                                                                │         ├─► spec-maintainer
-                                                                │         └─► verify (independent)
-                                                                └── next feature
+idea ─► solution-design ─► project-kickoff ─► design-system ─► web-starter ─► add-feature ─┬─► test-changes
+                                                                                  ▲        ├─► ui-review
+                                                                                  │        ├─► spec-maintainer
+                                                                                  │        └─► verify (independent)
+                                                                                  └── next feature
 v1 done ─► test-review ─► audit ─► launch-checklist ─► deploy ─► live (audit monthly)
 
 mentor: ask any time "where are we / what next?"
@@ -52,6 +54,7 @@ mentor: ask any time "where are we / what next?"
 | Skill | Use it when |
 |---|---|
 | [`mentor`](skills/mentor/SKILL.md) | Any time: where are we, what's next, explain this, is this right? |
+| [`solution-design`](skills/solution-design/SKILL.md) | Before the spec: which kind of system (POS, ERP, booking, store, chatbot, SaaS…), which technology and why, and what can go wrong. |
 | [`project-kickoff`](skills/project-kickoff/SKILL.md) | You have an idea and no code. Questions → approved `PROJECT_SPEC.md` → project, Git, private GitHub repo. |
 | [`design-system`](skills/design-system/SKILL.md) | Before any UI, or when it looks generic: 3 questions → pick from 9 ready-made presets → `DESIGN.md`, theme tokens, style-guide page. Includes page patterns. |
 | [`web-starter`](skills/web-starter/SKILL.md) | Base app: layout, dark mode, English/Myanmar, login, forms, tests. |

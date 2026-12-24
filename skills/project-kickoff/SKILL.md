@@ -9,6 +9,9 @@ Goal: turn an idea into an approved `PROJECT_SPEC.md` and a running, empty proje
 
 ## Step 1: Ask until it's clear
 
+For anything beyond a simple site (a business system, saved data, payments, AI), run the `solution-design`
+skill first and carry its decisions over. Ask only what it left open.
+
 Ask in one numbered message. Skip anything the human already said.
 
 1. What is it, in one sentence? Who is it for?
@@ -30,6 +33,8 @@ needed for the main job into "Later" (extra roles, payments, apps) and say so.
 
 Fill in [references/project-spec-template.md](references/project-spec-template.md).
 
+- Decisions from `solution-design` go in the data model, architecture and decision log; its high risks become
+  numbered requirements.
 - v1 is the smallest version that does the ONE main thing end to end. Everything else goes under "Later".
 - Plain language the human can check. Code-level detail only in the data model and architecture sections.
 - Tell the human to read the WHOLE spec before approving: it steers every later session. If it is long, offer
